@@ -1,0 +1,45 @@
+const { chromium } = require('playwright');
+(async()=>{
+ const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
+ const page=await browser.newPage({viewport:{width:1440,height:1000}});
+ const errors=[]; page.on('pageerror',e=>errors.push(e.message)); page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
+ await page.goto('http://127.0.0.1:8000/recruit-forge.html');
+ await page.waitForSelector('#nav');
+ const tests=await page.evaluate(()=>runTests());
+ console.log('built-in',tests.pass+'/'+tests.total);
+ if(tests.pass!==tests.total) throw new Error(JSON.stringify(tests.rows.filter(r=>!r.ok)));
+ await page.click('[data-page="char"]');
+ await page.waitForSelector('#sheet');
+ await page.click('[data-sheettab="equipment"]');
+ await page.fill('[data-sheet-q]','болтер');
+ console.log('equipment search cards',await page.locator('.entry-card').count());
+ if(await page.locator('.entry-card').count()<1)throw new Error('search failed');
+ await page.click('[data-sheet-reset]');
+ await page.click('[data-sheettab="keywords"]');
+ await page.fill('[data-sheet-q]','кибернетика');
+ console.log('keyword search cards',await page.locator('.entry-card').count());
+ await page.click('[data-sheettab="all"]');
+ await page.fill('[data-sheet-q]','меч');
+ console.log('all search cards',await page.locator('.entry-card').count());
+ await page.screenshot({path:'ui-explorer.png',fullPage:true});
+ await page.evaluate(()=>{sheetTab='sheet';render();objForm(pack.objects.find(o=>o.name==='Силовой меч'));});
+ await page.waitForSelector('.win.editor');
+ await page.selectOption('.md-strength-source','owner');
+ await page.fill('.md-offset','2');
+ await page.click('#o-save');
+ const sword=await page.evaluate(()=>{const o=pack.objects.find(o=>o.name==='Силовой меч');return o.modes[0];});
+ console.log('edited sword',sword.strengthSource,sword.strengthMod);
+ if(sword.strengthSource!=='owner'||sword.strengthMod!==2)throw new Error('editor strength failed');
+ await page.evaluate(()=>objForm(pack.objects.find(o=>o.name==='Плазма-ган')));
+ for(const width of [1440,1024,390]){
+   await page.setViewportSize({width,height:900});
+   await page.waitForTimeout(150);
+   const overflow=await page.evaluate(()=>{const w=document.querySelector('.win.editor .win-body');return {doc:document.documentElement.scrollWidth-innerWidth,editor:w?w.scrollWidth-w.clientWidth:0};});
+   console.log('width',width,overflow);
+   if(overflow.doc>1||overflow.editor>1)throw new Error('overflow '+JSON.stringify(overflow));
+ }
+ await page.screenshot({path:'ui-editor-mobile.png',fullPage:true});
+ console.log('page errors',errors);
+ if(errors.length)throw new Error(errors.join('\n'));
+ await browser.close();
+})().catch(e=>{console.error(e);process.exit(1)});

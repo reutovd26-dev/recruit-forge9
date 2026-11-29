@@ -1,0 +1,890 @@
+# Space Marines
+
+Ferocious warriors from the death world of Fenris, the Space Wolves are dauntless, tenacious, and possess an insatiable hunger for battle. With a temper like the wrath of a winter storm, they hunt all those who defy the Imperium with a swift fury akin to a crackling fire-bolt.
+
+## Books
+
+| Book | Kind | Edition | Version | Last update | 
+|---|---|---|---|---|
+| ![](https://wahapedia.ru/wh40k11ed/img/expansions/Indomitus_logo2.png) Space Marines | ||||
+| ![](https://wahapedia.ru/wh40k11ed/img/expansions/Indomitus_logo2.png) Space Marines | App | 11 | 2.8.1 | October 2026 | 
+| ![](https://wahapedia.ru/wh40k11ed/img/expansions/SpaceWolves_logo2.png) Space Wolves | ||||
+| ![](https://wahapedia.ru/wh40k11ed/img/expansions/SpaceWolves_logo2.png) Space Wolves | App | 11 | 2.8.1 | October 2026 | 
+| ![](https://wahapedia.ru/wh40k11ed/img/expansions/Deathwatch_logo2.png) Deathwatch | ||||
+| ![](https://wahapedia.ru/wh40k11ed/img/expansions/Deathwatch_logo2.png) Deathwatch | App | 11 | 2.8.1 | October 2026 | 
+| ![](https://wahapedia.ru/wh40k11ed/img/expansions/BA_logo2.png) Boarding Actions | ||||
+| ![](https://wahapedia.ru/wh40k11ed/img/expansions/BA_logo2.png) Boarding Actions | Expansion | 10 | 1.1 | July 2025 | 
+
+## Keywords
+
+## Legendary Proxies
+
+## Army Rules
+
+### Combat Doctrines
+
+The Space Marines draw upon the combat doctrines of the Codex Astartes as they flow through each phase of battle: first hammering the enemy with devastating firepower, then raking them with close-ranged volleys while manoeuvring to deliver a final, crushing assault.
+
+At the start of your Command phase, you can select one#### ASSAULT DOCTRINE
+
+When this unit is selected to make an#### DEVASTATOR DOCTRINE
+
+This unit’s ranged attacks have [ASSAULT].#### TACTICAL DOCTRINE
+
+When this unit is selected to make a### Transhuman Strategist
+
+Those Space Marines who rise to positions of command are exceptional strategists and tacticians.
+
+At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.### Librarius
+
+Space Marine Librarians advance through the ranks of Lexicanum, then Codicier, then Epistolary, their psychic might and repertoire of powers increasing with their hardwon experience.
+
+ADEPTUS ASTARTES PSYKER units with this ability have a#### Space Marine Chapters
+
+The many Chapters of Space Marines are spread perilously thin across the Imperium’s countless war zones. Though it is not unheard of for them to fight alongside one another on the same battlefield, far more commonly their strike forces operate alone to defeat seemingly impossible odds.
+
+If an ADEPTUS ASTARTES unit has a second Faction keyword on its datasheet, that Faction keyword is the name of that unit’s Chapter. For example, Marneus Calgar has both the ADEPTUS ASTARTES and ULTRAMARINES Faction keywords,and is therefore from the Ultramarines Chapter.### Special Move Types
+
+The following are special![App. Space Wolves (11th edition)](https://wahapedia.ru/wh40k11ed/img/expansions/SpaceWolves_logo3.png) Curse of the Wulfen
+
+Curse of the Wulfen
+
+Only while fighting at the side of their battle-brothers can the feral Wulfen control their frenzied aggression.
+
+While this unit is within 6" of a friendly SPACE WOLVES CHARACTER model (excluding WULFEN models) or within 12" of a friendly WOLF PRIEST model, if this unit is not## Gladius Task Force![Force Disposition: Priority Assets](https://wahapedia.ru/wh40k11ed/img/fdPriorityAssets.png)
+
+![Force Disposition: Take and Hold](https://wahapedia.ru/wh40k11ed/img/fdTakeAndHold.png) 3DP
+
+3DP
+
+THE PERFECTLY BALANCED BLADE OF A GLADIUS TASK FORCE CAN SLAY ANY FOE
+
+### Codex Discipline
+
+Deployed as a mutually supportive strike force that epitomises the flexibility and martial wisdom of the Codex Astartes, Space Marines have the answer to any strategic or tactical challenge.
+
+You can select one## Enhancements
+
+| 
+ This venerable banner was carried in the Great Crusade, and its presence is a constant inspiration. ANCIENT model only. This model has: 
+ | 
+|---|
+
+| 
+ A rare honour, the Laurels of Triumph mark out a truly accomplished warrior even amongst the Angels of Death. ADEPTUS ASTARTES model only. This model’s melee attacks have: 
+ | 
+|---|
+
+| 
+ An ardent student of the Codex Astartes, this commander epitomises its tactical genius. CAPTAIN model only. The  | 
+|---|
+
+| 
+ Crafted by the Chapter’s finest artificers, this suit of armour provides superior protection. ADEPTUS ASTARTES model only. This model has: 
+ | 
+|---|
+
+## Stratagems
+
+### Errata
+
+## Assault Brethren![Force Disposition: Take and Hold](https://wahapedia.ru/wh40k11ed/img/fdTakeAndHold.png) 1DP
+
+1DP
+
+THE CHAPTER’S CLOSE-COMBAT SPECIALISTS TEAR INTO THE FOE WITH LETHAL INTENT
+
+### Assault Mastery
+
+Space Marines who specialise in close-quarters brutality truly embody their sobriquet ‘Angels of Death’.
+
+You can select the## Enhancements
+
+| 
+ This champion hurls himself forwards with unbridled ferocity, cutting down the foe like a reaping whirlwind. ADEPTUS ASTARTES model only. This model has the following weapon: 
+ | ||||||||||||||||||||
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+
+| 
+ Bellicose temperament and advanced training combine to make this unit especially terrifying on the charge. ADEPTUS ASTARTES INFANTRY unit only. This unit’s melee attacks have [Sustained Hits 1: non-Monster/Vehicle]. | 
+|---|
+
+## Stratagems
+
+## Tactical Brethren![Force Disposition: Priority Assets](https://wahapedia.ru/wh40k11ed/img/fdPriorityAssets.png) 1DP
+
+1DP
+
+A CORE OF TACTICALLY VERSATILE WARRIORS STRENGTHENS THE SPACE MARINE BATTLE LINE
+
+### Tactical Mastery
+
+Rarely are the Adeptus Astartes deadlier than when they bring to bear the most fundamental teachings of the Codex Astartes.
+
+You can select the## Enhancements
+
+| 
+ Those awarded this prestigious honour are ever vigilant, responding swiftly and with measured force to enemy threats. ADEPTUS ASTARTES model only.(Once per battle round, per army) When you use the  | 
+|---|
+
+| 
+ This champion understands the deeper flow of battle, and is always prepared to discern the course of action that will bring assured victory. CAPTAIN model only. The  | 
+|---|
+
+## Stratagems
+
+## Devastator Brethren![Force Disposition: Purge the Foe](https://wahapedia.ru/wh40k11ed/img/fdPurgeTheFoe.png) 1DP
+
+1DP
+
+HEAVILY ARMED SPACE MARINES RAIN THUNDEROUS DEATH UPON THE EMPEROR’S FOES
+
+### Devastator Mastery
+
+Unceasing and unmerciful, Adeptus Astartes fire support formations lay waste to all that falls under their gunsights.
+
+You can select the## Enhancements
+
+| 
+ The finest ballistic armaments the Chapter’s artificers can create, these weapons reap a grievous tally of foes. ADEPTUS ASTARTES INFANTRY/MOUNTED model only. This model’s ranged attacks (excluding [Psychic] attacks) have +1  | 
+|---|
+
+| 
+ A savant of applied firepower, this warrior ensures their comrades’ big guns are always optimally positioned and targeted. ADEPTUS ASTARTES model only. 
+ | 
+|---|
+
+## Stratagems
+
+## Terminator Storm Force![Force Disposition: Priority Assets](https://wahapedia.ru/wh40k11ed/img/fdPriorityAssets.png) 1DP
+
+1DP
+
+TERMINATOR-ARMOURED FIRST COMPANY VETERANS UNLEASH THEIR MIGHT UPON THE BATTLEFIELD
+
+### Death Blow
+
+Veterans of a hundred decapitating strikes, these First Company warriors know that if they land their first blow with sufficiently furious momentum, they will need no second.
+
+Friendly ADEPTUS ASTARTES TERMINATOR units have +1 to## Enhancements
+
+| 
+ Few are the enemies this warrior has not faced and bested, and they remember the vulnerabilities of every defeated foe. ADEPTUS ASTARTES TERMINATOR model only. This unit’s melee attacks have [Lethal Hits]. | 
+|---|
+
+| 
+ This archeotech teleportation stabiliser is unique, a relic of Dark Age technology that spirits its bearer swiftly through the tides of the Warp. ADEPTUS ASTARTES TERMINATOR model only. In your first Movement phase, this unit can make an  | 
+|---|
+
+## Stratagems
+
+## Tacticus Attack Force![Force Disposition: Take and Hold](https://wahapedia.ru/wh40k11ed/img/fdTakeAndHold.png) 1DP
+
+1DP
+
+CHARGING INTO BATTLE, TACTICUS-ARMOURED BATTLE-BROTHERS CUT A BLOODY PATH THROUGH THE FOE
+
+### Wrath of the Chapter
+
+When the Space Marines are roused to true martial fury, they bring their vengeance to their adversaries with the inescapable speed of a lightning strike.
+
+Friendly TACTICUS units can re-roll## Enhancements
+
+| 
+ Leading his battle-brothers by example, this champion of the Chapter strives to embody the martial teachings of the Codex Astartes. TACTICUS model only. This unit’s attacks can: 
+ | 
+|---|
+
+| 
+ Once the enemy are sighted, this warrior leads the attack from the very front, striving to be first in amongst the foe’s ranks. TACTICUS model only. This unit has  | 
+|---|
+
+## Stratagems
+
+## Tacticus Firestorm Force![Force Disposition: Priority Assets](https://wahapedia.ru/wh40k11ed/img/fdPriorityAssets.png) 1DP
+
+1DP
+
+TACTICUS-ARMOURED WARRIORS LAY DOWN DISCIPLINED FIRE TO DOMINATE THE BATTLEFIELD
+
+### Codex Fire-patterns
+
+Faced with multiple threats that must be efficiently eliminated, the Space Marines employ time-honoured ballistic doctrines to great effect.
+
+Friendly TACTICUS units’ [Rapid Fire] attacks benefit from [Rapid Fire] when targeting units up to that attack’s maximum range.## Enhancements
+
+| 
+ Hovering high overhead on grav-impellers, this small cyber-creature cogitates emergent threats and alerts its master to tactical openings. TACTICUS model only. When both players have deployed their armies, you can redeploy up to three friendly ADEPTUS ASTARTES INFANTRY units. When doing so, you can set those units up in  | 
+|---|
+
+| 
+ The stonewrought reputation and unfaltering determination of this commander serve as a linchpin for even the most hard-pressed strike force. TACTICUS model only. Friendly ADEPTUS ASTARTES units within 6" of this model can re-roll  | 
+|---|
+
+## Stratagems
+
+## Phobos Shadow Force![Force Disposition: Disruption](https://wahapedia.ru/wh40k11ed/img/fdDisruption.png) 1DP
+
+1DP
+
+PHOBOS-ARMOURED STEALTH ADEPTS HUNT THEIR ENEMIES UNSEEN
+
+### Shadow Masters
+
+Holding to the shadows and choosing victims with care, Phobos-armoured Astartes winnow the enemy ranks without ever revealing their positions.
+
+When a friendly PHOBOS or SCOUT SQUAD unit has shot:## Enhancements
+
+| 
+ Constantly detecting and analysing viable targets, this artefact feeds advanced combat data directly into the bearer’s autosenses. PHOBOS model only. This unit’s attacks that target a  
+ | 
+|---|
+
+| 
+ This war leader excels in harrying tactics, wielding their strike force like a weapon of utmost stealth and cunning. PHOBOS model only. In your Shooting phase, after this unit has shot, if this unit is  | 
+|---|
+
+## Stratagems
+
+## Phobos Shock Force![Force Disposition: Disruption](https://wahapedia.ru/wh40k11ed/img/fdDisruption.png) 1DP
+
+1DP
+
+EXPLODING FROM THE SHADOWS, PHOBOS-ARMOURED KILLERS CATCH THE FOE IN A BLOODY AMBUSH
+
+### Vanguard Ambushers
+
+Few experiences are so terrifying for Mankind’s enemies as finding themselves the victims of Phobos-armoured ambushers.
+
+At the end of your Movement phase, if a friendly PHOBOS unit is## Enhancements
+
+| 
+ Built into what appears a simple wax purity seal, this device scrambles enemy targeting when the bearer is on the move. PHOBOS model only. Enemy units cannot target this unit with  | 
+|---|
+
+| 
+ Constantly detecting and analysing viable targets, this artefact feeds advanced combat data directly into the bearer’s autosenses. PHOBOS model only. This unit’s attacks that target a  
+ | 
+|---|
+
+## Stratagems
+
+## Gravis Linebreaker Force![Force Disposition: Take and Hold](https://wahapedia.ru/wh40k11ed/img/fdTakeAndHold.png) 1DP
+
+1DP
+
+RELENTLESS AND UNSTOPPABLE, GRAVIS-ARMOURED WARRIORS MARCH OUT ON THE ATTACK
+
+### Walking Fortress
+
+With their plan in motion and targets designated, Gravis-armoured warriors stride unstoppably into battle as they lay down withering hails of firepower.
+
+In a turn a friendly GRAVIS unit made a## Enhancements
+
+| 
+ Renowned for being a living engine of war, this warrior inspires his comrades to shrug off even the most devastating attacks. GRAVIS model only. Attacks that target this unit with a  | 
+|---|
+
+| 
+ Ever on the move, this warrior leads his battle-brothers in a tireless crusade across the battlefields of the 41st millennium. GRAVIS model only. This unit has  | 
+|---|
+
+## Stratagems
+
+## Gravis Siege Force![Force Disposition: Take and Hold](https://wahapedia.ru/wh40k11ed/img/fdTakeAndHold.png) 1DP
+
+1DP
+
+GRAVIS-ARMOURED SPACE MARINES SEIZE AND HOLD VITAL STRATEGIC SITES AGAINST ANY THREAT
+
+### Indomitable Defence
+
+The Adeptus Astartes stand as an adamantine wall against any who would assail the Emperor’s realm.
+
+While a friendly GRAVIS unit is within range of an## Enhancements
+
+| 
+ Once these Gravis-armoured warriors have planted their feet and braced for battle, no force in the galaxy can move them. GRAVIS unit only. This unit has +1  | 
+|---|
+
+| 
+ This rare supplementary medicae suite allows this Apothecary to provide support to their battle-brothers despite being outfitted for a different role. APOTHECARY BIOLOGIS model only. in your Command phase, this unit  | 
+|---|
+
+## Stratagems
+
+## Stormlance Task Force![Force Disposition: Reconnaissance](https://wahapedia.ru/wh40k11ed/img/fdReconnaissance.png) 1DP
+
+1DP
+
+SPACE MARINE BIKE SQUADRONS, SPEEDERS AND LIGHT ARMOUR RACE INTO BATTLE
+
+### Lightning-fast Strike
+
+Racing into battle at breakneck speeds, Space Marine fast-attack squadrons often punch into the enemy lines before the foe even realises their peril.
+
+Friendly ADEPTUS ASTARTES MOUNTED/SPEEDER units have +2"## Enhancements
+
+| 
+ Built from ancient and dimly understood designs, these engines generate incredible power and torque. ADEPTUS ASTARTES MOUNTED unit only. This unit can re-roll  | 
+|---|
+
+| 
+ Fitted to the Chapter’s swift grav-speeders, these vigilant devices runelock the positions of enemy forces, laying them bare to the Space Marines’ wrath. ADEPTUS ASTARTES SPEEDER unit only. At the start of your Shooting phase, select one  
+ | 
+|---|
+
+## Stratagems
+
+## Ironclad Champions![Force Disposition: Priority Assets](https://wahapedia.ru/wh40k11ed/img/fdPriorityAssets.png) 1DP
+
+1DP
+
+THE CHAPTER’S DEATHLESS DREADNOUGHT CHAMPIONS STRIDE OUT TO WAR
+
+### Enduring Vengeance
+
+Those who pilot Dreadnoughts combine the skill of undying champions with a cold and vengeful hatred of the Emperor’s countless enemies.
+
+Friendly ADEPTUS ASTARTES DREADNOUGHT units can re-roll## Enhancements
+
+| 
+ Fashioned by an artificer of exceptional skill over an entire lifetime, this sarcophagus resists even the most grievous blows. DREADNOUGHT unit only. Attacks that target this unit have -1  | 
+|---|
+
+| 
+ Having won innumerable triumphs, this timeless warrior confers the boon of their martial wisdom upon their battle-brothers. DREADNOUGHT unit only. While a friendly ADEPTUS ASTARTES INFANTRY/MOUNTED unit is within 6" of this unit, that unit’s attacks can re-roll  | 
+|---|
+
+## Stratagems
+
+## Gauntlet Task Force![Force Disposition: Reconnaissance](https://wahapedia.ru/wh40k11ed/img/fdReconnaissance.png) 1DP
+
+1DP
+
+SQUADS OF BATTLE-BROTHERS RACE INTO BATTLE ABOARD INDOMITABLE ARMOURED TRANSPORTS
+
+### Combined Deployment
+
+Space Marine crews train to provide armoured fire support to their debarked passengers while on the attack.
+
+In your Shooting phase, when a friendly ADEPTUS ASTARTES TRANSPORT unit has shot, you can select one enemy unit hit by those attacks. That enemy unit is## Enhancements
+
+| 
+ These battle-brothers excel in bursting from the cover of their transport and straight into the enemy lines. ADEPTUS ASTARTES INFANTRY model only. If this unit disembarked this turn: 
+ | 
+|---|
+
+| 
+ This portable strat-shrine plugs directly into the bearer’s armour, enhancing their command and control abilities. CAPTAIN model only. In your Movement phase, if this unit is embarked within a TRANSPORT unit, you can select one friendly ADEPTUS ASTARTES INFANTRY unit within 6" of that TRANSPORT unit and select one  | 
+|---|
+
+## Stratagems
+
+## Ironstorm Spearhead![Force Disposition: Purge the Foe](https://wahapedia.ru/wh40k11ed/img/fdPurgeTheFoe.png) 1DP
+
+1DP
+
+SPACE MARINE TANKS DEPLOY AT SQUADRON STRENGTH TO PUNCH THROUGH ENEMY LINES
+
+### Ironstorm Auto-targeters
+
+Space Marine armoured formations rapidly share cogitated targeting data to augment their already superb marksmanship and reaction times.
+
+Friendly ADEPTUS ASTARTES VEHICLE units’ (excluding WALKER units) ranged attacks can:## Enhancements
+
+| 
+ This ancient war machine has endured millennia of battle, and its belligerent machine spirit has only become more obdurant. ADEPTUS ASTARTES VEHICLE unit only (excluding DEDICATED TRANSPORT/FLY/WALKER units). This unit: 
+ | 
+|---|
+
+| 
+ The crew of this war machine demonstrate exemplary gunnery and have earned the highest honours for their craft. ADEPTUS ASTARTES VEHICLE unit only (excluding DEDICATED TRANSPORT/FLY/WALKER units). This unit’s ranged attacks have [Heavy]. | 
+|---|
+
+## Stratagems
+
+![App. Space Wolves (11th edition)](https://wahapedia.ru/wh40k11ed/img/expansions/SpaceWolves_logo3.png) Champions of Fenris
+
+Champions of Fenris![Force Disposition: Priority Assets](https://wahapedia.ru/wh40k11ed/img/fdPriorityAssets.png) 1DP
+
+1DP
+
+THE HAND‑PICKED CHAMPIONS OF THE SPACE WOLVES CHAPTER STRIDE OUT TO LAY THEIR ENEMIES LOW
+
+### The Great Wolf Watches
+
+The battle‑brothers of this Great Company know what their lord expects of them and stand ready to pounce the moment the foe are fool enough to stray within range.
+
+Friendly ADEPTUS ASTARTES CHARACTER units have the following ability:## Enhancements
+
+| 
+ Possessed of a ferocious predatory instinct, this warrior leads swift and deadly encirclements and ambushes with peerless skill. ADEPTUS ASTARTES INFANTRY model only. This unit can re-roll  | 
+|---|
+
+| 
+ Likened to a walking pinnacle of Fenrisian granite come to life, this hulking champion is an echo of Russ himself. ADEPTUS ASTARTES INFANTRY model only. 
+ | 
+|---|
+
+## Stratagems
+
+![App. Space Wolves (11th edition)](https://wahapedia.ru/wh40k11ed/img/expansions/SpaceWolves_logo3.png) Saga of the Beastslayer
+
+Saga of the Beastslayer![Force Disposition: Purge the Foe](https://wahapedia.ru/wh40k11ed/img/fdPurgeTheFoe.png) 1DP
+
+1DP
+
+### Legendary Slayers
+
+Some Space Wolves seek only to bring down the most monstrous and deadly foes. With hunting packs of Fenrisian wolves, Thunderwolf Cavalry and rampaging bands of Wulfen, they seek to hunt down and slay mighty champions, towering monstrosities and rumbling war machines, demoralising the foe and earning glorious victories.
+
+Attacks made by friendly BLOOD CLAWS/THUNDERWOLF CAVALRY/WULFEN units have [Lethal Hits: Character/Monster/Vehicle].## Enhancements
+
+| 
+ 
+ ADEPTUS ASTARTES model only. When both players have deployed their armies, you can redeploy up to three friendly BLOOD CLAWS/Thunderwolf Cavalry/WULFEN units. When doing so, you can set those units up in  | 
+|---|
+
+| 
+ Whilst the Canis Helix has yet to overcome this champion fully, it is stirred to life by the thrill of battle and the scent of blood. ADEPTUS ASTARTES model only. This unit has: 
+ | 
+|---|
+
+## Stratagems
+
+![App. Space Wolves (11th edition)](https://wahapedia.ru/wh40k11ed/img/expansions/SpaceWolves_logo3.png) Saga of the Great Wolf
+
+Saga of the Great Wolf![Force Disposition: Take and Hold](https://wahapedia.ru/wh40k11ed/img/fdTakeAndHold.png) 2DP
+
+2DP
+
+### Master of Wolves
+
+When the Great Wolf Logan Grimnar leads his packs to war, it is certain that mighty deeds will be done and epic verses added to the sagas of many a Space Wolf. There is none amongst the sons of Russ who can command such instinctive authority throughout his Chapter, none who so deftly wields warrior and war engine like a single great pack. In the sight of their lord, every Space Wolf aspires to be a champion of Fenris and strives with ever-greater determination to prove themselves worthy of his regard. Grimnar masterfully directs the hunt from its very heart, orchestrating every element like an apex predator herding its prey to destruction. Where restraint is needed, he sees it exercised. Where focused fury must be unleashed, he is its master and embodiment both. So does the saga of Logan Grimnar grow ever greater for the telling.
+
+HOWLING ONSLAUGHT
+
+When the Great Wolf gives the command, his packs descend upon the foe in a coordinated and utterly devastating strike.
+
+## Enhancements
+
+| 
+ An ancient hunting horn with a built-in vox amplification unit, this relic’s stirring howl can be heard even through the wild clangour of battle. WOLF PRIEST model only. (Once per turn, per unit) At the start of the fight phase, you can select one enemy unit within 6" of this model. That unit makes a  | 
+|---|
+
+| 
+ This moonsilver wolf-talisman is bestowed by the Great Wolf himself before battle, a mark of favour that fills the bearer with an eagerness to slay the foe. ADEPTUS ASTARTES TERMINATOR CAPTAIN model only. (Once per battle round, per army) You can target this unit with the  
+ | 
+|---|
+
+| 
+ This dedicated flight of gunships attends the Great Wolf and his packs, and can be called in to rapidly reposition his forces in the moments before battle is joined. ADEPTUS ASTARTES model only. When both players have deployed their armies, you can redeploy up to three friendly ADEPTUS ASTARTES units. When doing so, you can set those units up in  | 
+|---|
+
+| 
+ Great deeds have been prophesied for this champion, such that those who fight alongside him do so all the harder as they play out the self-fulfilling prophecy. Wolf Guard Battle Leader model only. This unit’s melee attacks have [Lance]. | 
+|---|
+
+## Stratagems
+
+![App. Deathwatch (11th edition)](https://wahapedia.ru/wh40k11ed/img/expansions/Deathwatch_logo3.png) Deathwatch Support
+
+Deathwatch Support![Force Disposition: Disruption](https://wahapedia.ru/wh40k11ed/img/fdDisruption.png) 1DP
+
+1DP
+
+### Mission Tactics
+
+Thousands of years of collated strategic data and hard-won combat experience have provided the Deathwatch with the ultimate battlefield tactics to combat almost any foe.
+
+Friendly KILL TEAM units with this ability have the following abilities:When the enemy horde grows close, the Deathwatch will be tasked with the decimation of their core. Aiming not for clinical kills but for maximum destruction over a wide area, they tear the heart from the enemy army.
+
+If theWhen the giants of war lumber forth, the Deathwatch will adopt Malleus tactics. Even the largest behemoth has a weak point, and the archives of the Deathwatch number them all.
+
+If theBy adopting Purgatus tactics, the Deathwatch focus their deadly ire upon the commanders of the enemy host, assassinating them one after another with pitiless head shots and killing thrusts of the blade.
+
+If the## Enhancements
+
+| 
+ The Beacon Angelis was devised to guide the Deathwatch to the threshold of the alien adversary. Housed within a reliquary, it calls out to the warriors’ augur arrays with the voices of a hundred electric cherubim, its summons so strong that it draws the righteous unto its locale regardless of what darkness may surround it. ADEPTUS ASTARTES model only. If this unit is a KILL TEAM unit, this unit has: 
+ | 
+|---|
+
+## Stratagems
+
+![Expansion. Boarding Actions (10th edition, version 1.1)](https://wahapedia.ru/wh40k11ed/img/expansions/BA_logo3.png) Boarding Actions
+
+Boarding Actions
+
+## Introduction
+
+### Boarding Strike
+
+**Space Marines excel in the sort of fast-paced, ferociously violent battles that erupt during voidship boarding assaults. Moving fast and hitting hard, they swiftly secure enemy vessels, or else sweep impertinent foes from their own warships’ decks.** 
+
+### Mustering a Boarding Patrol
+
+All of the ADEPTUS ASTARTES models in your Boarding Patrol must be drawn from the same Chapter.### Rules Adaptations
+
+Units that can FLY lose the Deep Strike ability.### Detachment Rule
+
+#### Drive Home the Blade
+
+The Adeptus Astartes launch their shipboard strikes with precision and lethal momentum, sweeping aside each new obstruct ion to their progress and pressing ever forward.
+
+Each time an ADEPTUS ASTARTES unit from your army is selected to shoot, if one or more models from that unit are within 1" of an open Hatchway and every model in that unit is on the same side of that Hatchway, select one enemy unit on the opposite side of that Hatchway from your unit. Until the end of the phase, ranged weapons equipped by models in your unit have the [sustained hits 1] ability while targeting that enemy unit.### Enhancements
+
+| Adamantine Mantle Bestowed as a mark of honour, this venerated relic lends an extra layer of armour protection that proves especially useful amidst vicious void war. Each time an attack is allocated to the bearer, subtract 1 from the Damage characteristic of that attack. | 
+|---|
+
+| Clavitine Reliquary A timeless and unique example of Chapter artifice, this device rapidly synchronises with the data spirits of locking devices and renders them quiescent. In your Movement phase, each time the bearer is selected to make a  | 
+|---|
+
+## Stratagems
+
+### Pilum Strike Team
+
+**Comprising veterans in the theatre of ship-to-ship void war, pilum strike teams are cast through the void like a spear aboard shrouded boarding torpedoes to infiltrate key enemy warships. Once aboard, the Phobos-armoured Space Marines wage a terror campaign to destabilise the target vessel from within.** 
+
+### Mustering a Boarding Patrol
+
+All of the ADEPTUS ASTARTES models in your Boarding Patrol must be drawn from the same Chapter.### Rules Adaptations
+
+### Detachment Rule
+
+#### Relentless Salvoes
+
+These vanguard specialists stay on the move, laying down hails of fire to harass and disrupt their foes even as they hit-and-fade through chambers and corridors.
+
+ADEPTUS ASTARTES units from your army are eligible to shoot in a turn in which they Advanced or Fell Back.### Enhancements
+
+| Omni-Structural Auspex A rare device with a potent and knowledgeable machine spirit, this implement analyses the integrity of foes’ armour and isolates weaknesses to exploit. In your Shooting phase, after the bearer has shot, select one enemy unit hit by one or more of those attacks. Until the end of the phase, each time a friendly ADEPTUS ASTARTES model (excluding CHARACTER models) makes an attack that targets that unit, improve the Armour Penetration characteristic of that attack by 1. | 
+|---|
+
+| Void Warrior Having mastered the arts of shipboard warfare over many battles, this warrior moves swiftly through them and strikes with unerring skill. You can re-roll  | 
+|---|
+
+## Stratagems
+
+### Terminator Assault
+
+**The Imperium has no finer or more perfectly suited warriors for cleansing the claustrophobic decks of voidships than Terminators. Each battle-brother is an army unto themself. Their armoured resilience is second to none, while their massive firepower allows them to turn gloomy corridors into killing grounds.** 
+
+### Mustering a Boarding Patrol
+
+All of the ADEPTUS ASTARTES models in your Boarding Patrol must be drawn from the same Chapter.### Rules Adaptations
+
+### Detachment Rule
+
+#### Sacred Oath
+
+Space Marine Chapters do not lightly commit their precious suits of Terminator armour to battle, nor the storied veterans who wear them. When they go to war, they always do so with a vital duty and a crucial target.
+
+Once per battle, at the start of your Command phase, when you select a target for Oath of Moment, you can use this Detachment rule. If you do, until the start of your next Command phase, each time an ADEPTUS ASTARTES model from your army makes an attack that targets your Oath of Moment target, you can re-roll the### Enhancements
+
+| Seal of Indomitability This ancient honour is said to fortify the machine spirit of a suit of Terminator plate against even the most dolorous of blows. Once per battle, when the bearer’s unit is selected as the target of one or more attacks, it can use this Enhancement. If it does, until the end of the phase, the bearer has a 3+ invulnerable save. | 
+|---|
+
+| Resolute Allowing nothing to bar his path, this champion of the Chapter ploughs a bloody path through the foe. The bearer is eligible to declare a charge in a turn in which it Fell Back. In addition, Desperate Escape tests taken for the bearer are automatically passed, and each time the bearer makes a  | 
+|---|
+
+## Stratagems
+
+The ADEPTUS ASTARTES keyword is used in the following Space Marines datasheets:
+
+The AIRCRAFT keyword is used in the following Space Marines datasheets:
+
+The ANCIENT keyword is used in the following Space Marines datasheets:
+
+The ARTILLERY keyword is used in the following Space Marines datasheets:
+
+The BATTLELINE keyword is used in the following Space Marines datasheets:
+
+The BEASTS keyword is used in the following Space Marines datasheets:
+
+The CAPTAIN keyword is used in the following Space Marines datasheets:
+
+The CENTURION keyword is used in the following Space Marines datasheets:
+
+The CHAMPION keyword is used in the following Space Marines datasheets:
+
+The CHAPLAIN keyword is used in the following Space Marines datasheets:
+
+The CHAPTER MASTER keyword is used in the following Space Marines datasheets:
+
+The CHARACTER keyword is used in the following Space Marines datasheets:
+
+The DEATHWATCH keyword is used in the following Space Marines datasheets:
+
+The DEATHWING keyword is used in the following Space Marines datasheets:
+
+The DEDICATED TRANSPORT keyword is used in the following Space Marines datasheets:
+
+The DREADNOUGHT keyword is used in the following Space Marines datasheets:
+
+The EPIC HERO keyword is used in the following Space Marines datasheets:
+
+The EXPLOSIVES keyword is used in the following Space Marines datasheets:
+
+The FLY keyword is used in the following Space Marines datasheets:
+
+The FORTIFICATION keyword is used in the following Space Marines datasheets:
+
+### FAQ
+
+| Q: | Are models that are within the boundary of a , but not on the ground floor of aterrain areaterrain area(e.g. overhanging parts of FRAME VEHICLES or models onthat are within thatterrain featuresterrain area) within thatterrain area? | 
+|---|---|
+| A: | Yes | 
+
+### FAQ
+
+| Q: | Are models that are within the boundary of a , but not on the ground floor of aterrain areaterrain area(e.g. overhanging parts of FRAME VEHICLES or models onthat are within thatterrain featuresterrain area) within thatterrain area? | 
+|---|---|
+| A: | Yes | 
+
+The FRAME keyword is used in the following Space Marines datasheets:
+
+The GRAVIS keyword is used in the following Space Marines datasheets:
+
+The IMPERIUM keyword is used in the following Space Marines datasheets:
+
+The INFANTRY keyword is used in the following Space Marines datasheets:
+
+The JUMP PACK keyword is used in the following Space Marines datasheets:
+
+The KILL TEAM keyword is used in the following Space Marines datasheets:
+
+The MOUNTED keyword is used in the following Space Marines datasheets:
+
+The PHOBOS keyword is used in the following Space Marines datasheets:
+
+The PSYKER keyword is used in the following Space Marines datasheets:
+
+The RAVENWING keyword is used in the following Space Marines datasheets:
+
+The SMOKE keyword is used in the following Space Marines datasheets:
+
+The SPACE WOLVES keyword is used in the following Space Marines datasheets:
+
+The SPEEDER keyword is used in the following Space Marines datasheets:
+
+The TACTICUS keyword is used in the following Space Marines datasheets:
+
+The TERMINATOR keyword is used in the following Space Marines datasheets:
+
+The TITANIC keyword is used in the following Space Marines datasheets:
+
+The TRANSPORT keyword is used in the following Space Marines datasheets:
+
+The VEHICLE keyword is used in the following Space Marines datasheets:
+
+The WALKER keyword is used in the following Space Marines datasheets:
+
+The WULFEN keyword is used in the following Space Marines datasheets:
+
+### FAQ
+
+| Q: | Does my model or unit become while moving through a enemy unitsengagedduring a move?engagement range | 
+|---|---|
+| A: | No | 
+
+Folding stocks, shortened barrels or lightweight construction enable some weapons to be easily fired on the move.
+
+Units containing one or more models with an [ASSAULT] weapon can shoot usingWeapons powered by unstable and dangerous energy sources pose a substantial risk to the wielder and those that stand beside them.
+
+Each time a unit is| 
+ | 
+|---|
+
+### FAQ
+
+| Q: | I have a rule that triggers when a is allocated to a model, when does this happen?mortal wound | 
+|---|---|
+| A: | 
+
+### FAQ
+
+| Q: | I failed from [Hazardous] weapons, do thosehazard rollshave to be allocated to the models with the [HAZARDOUS] weapons?mortal wounds | 
+|---|---|
+| A: | No, you allocate the  mortal woundsto the unit as perMortal Wounds(06.02). (This represents Bob the guardsmen picking up his fallen squad mates plasma gun or that the twisting power of James the Chaos Sorcerer pulling his followers into the warp.) | 
+
+| Q: | If a rule says my unit must make a does every model in the unit make ahazard rollhazard roll? | 
+|---|---|
+| A: | No, the unit would make 1 single  hazard roll. | 
+
+The ADEPTUS ASTARTES and PSYKER keywords are used in the following Space Marines datasheets:
+
+### FAQ
+
+| Q: | Do rules that affect a keyword include multi-word keywords that contain that keyword? For example, would rules that affect COMMISSAR units affect a unit that has the COMMISSAR GRAVES keyword? | 
+|---|---|
+| A: | No. | 
+
+The SPACE WOLVES and CHARACTER keywords are used in the following Space Marines datasheets:
+
+The WOLF PRIEST keyword is used in the following Space Marines datasheets:
+
+The Space Marines draw upon the combat doctrines of the Codex Astartes as they flow through each phase of battle: first hammering the enemy with devastating firepower, then raking them with close-ranged volleys while manoeuvring to deliver a final, crushing assault.
+
+At the start of your Command phase, you can select one#### ASSAULT DOCTRINE
+
+When this unit is selected to make an#### DEVASTATOR DOCTRINE
+
+This unit’s ranged attacks have [ASSAULT].#### TACTICAL DOCTRINE
+
+When this unit is selected to make aThe hardiest warriors refuse to be laid low, even by wounds that should by all rights prove lethal.
+
+This ability always takes the formThe most potent weapons strike with such power that they make a mockery of armour and can cleave through several foes.
+
+Each time an attack made with a [DEVASTATING WOUNDS] weapon results in a| 
+ | ||||||||||||||||||||||||||||||
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+
+With the momentum of a warrior at full-tilt, lance weapons are deadly on the charge.
+
+Each time an attack is made with a [LANCE] weapon, if the attacking model’s unit made a### FAQ
+
+| Q: | When checking line of sightfrom one model to another, is this drawn between the bases of those models, or between any part of them? | 
+|---|---|
+| A: | Line of sightis drawn from any part of the observing model to any part of the model being observed. | 
+
+| Q: | When a model overhangs the edge of the battlefield, how does that affect its visibility? | 
+|---|---|
+| A: | That model’s controlling player can draw  line of sightfrom any part of that model that is not overhanging the edge of the battlefield. Their opponent can drawline of sightto any part of that model. | 
+
+### FAQ
+
+| Q: | When my unit shoots at another unit, how does it work if somemodels in the target unit arefully visibletosomemodels in my unit, while others are within a/notterrain areafully visible? | 
+|---|---|
+| A: | For each attacking model in your unit, determine whether the target unit has the  benefit of cover, as described in Terrain and Visibility. In this scenario, the target unit will likely have thebenefit of coveragainstsomeof the attacking models, but not all.This means that, in an example unit where all attacking models are using the same weapon, when you get to the Resolve Attacks step of the Attack Sequence, you will collect dice for attacks made by models against which the target unit has the benefit of coverseparately from the dice for attacks made by models against which the target unit does not have thebenefit of cover. | 
+
+The stealthiest warriors can evade the attentions, and the bullets, of their foes.
+
+If every model in a unit has this ability, each time a ranged attack targets that unit, that unit has theSome weapons are designed to root enemy formations out of entrenched positions.
+
+Each time an attack is made with an [IGNORES COVER] weapon, the target cannot have theThe ADEPTUS ASTARTES and INFANTRY keywords are used in the following Space Marines datasheets:
+
+The ADEPTUS ASTARTES and MOUNTED keywords are used in the following Space Marines datasheets:
+
+The DOCTRINES tag is used in the following Space Marines detachments:
+
+Many deadly weapons can inflict fatal injuries on any foe, no matter their resilience.
+
+Each time an attack made with a [LETHAL HITS] weapon results in a| 
+ | 
+|---|
+
+### FAQ
+
+| Q: | My attack has a rule that means it results in a critical hiton ahit rollof 4+. Does this work when?snap shooting | 
+|---|---|
+| A: | Unless otherwise stated, no: when  snap shooting, each attack only hits on a roll of 6. | 
+
+| Q: | My attack has a rule that means it results in a critical hiton ahit rollof 4+, and I would otherwise need a 5+ to hit. Does a 4+ hit? | 
+|---|---|
+| A: | Yes, except when  : whensnap shootingsnap shooting, each attack only hits on a roll of 6. | 
+
+Some weapons possess a punishing rate of fire, or can land devastating flurries of blows, tearing the foe apart with relentless ferocity.
+
+This ability always takes the form [SUSTAINED HITS X]. Each time an attack made with a [SUSTAINED HITS] weapon results in aThe BATTLELINE and ADEPTUS ASTARTES keywords are used in the following Space Marines datasheets:
+
+Some weapons can channel the bearer’s psychic might to empower their blows.
+
+Each time an attack is made with a [PSYCHIC] weapon, you can ignore any or all modifiers to that attack’sThe TERMINATOR tag is used in the following Space Marines detachments:
+
+The ADEPTUS ASTARTES and TERMINATOR keywords are used in the following Space Marines datasheets:
+
+The TACTICUS tag is used in the following Space Marines detachments:
+
+Scouts form the vanguard of many armies. Unnoticed by the enemy, they range ahead of the main force.
+
+This ability always takes the formThose possessed of lightning-fast reactions may strike before the opponent can react.
+
+While every model in a unit has this ability, that unit is aRapid fire weapons are capable of long-ranged precision shots or controlled bursts at nearby targets.
+
+This ability always takes the form [RAPID FIRE X]. Each time you gatherHigh-explosive rounds can fell several warriors in a single blast, but firing them too close to comrades is unwise.
+
+Each time you gatherWeapons designed for close-quarters fighting can be wielded effectively even in the press of melee combat.
+
+Units containing one or more models with a [CLOSE-QUARTERS] weapon can shoot usingThe PHOBOS tag is used in the following Space Marines detachments:
+
+### Errata
+
+The GRAVIS tag is used in the following Space Marines detachments:
+
+Heavy weapons are amongst the biggest guns on the battlefield, but require bracing to fire at full effect.
+
+In your Shooting phase, each time an attack is made with a [HEAVY] weapon, add 1 to theSome weapons are so rare, or so complex and slow to reload, that they can only be used once.
+
+Each weapon with this ability can only be selected to make attacks with once per battle.Some transports have dedicated platforms or firing ports from which embarked passengers can lay down a withering hail of munitions.
+
+This ability always takes the form### FAQ
+
+| Q: | Do a unit's abilities continue to function while they are embarked within a TRANSPORT? | 
+|---|---|
+| A: | Yes, within the restrictions specified by the ability itself.  Embarked units are Not On The Battlefield (01.02.04), so any ability requiring  or measurement to another unit will fail.visibilityExample:Azrael is attachedto an Intercessor Squad unit and embarked within a TRANSPORT, and that TRANSPORT is making a shooting attack using theFiring Deckability.  While Azrael’s Supreme Grand Master ability is still technically active, it will have no effect, as the requirements of the ability are not met (the ability affects ‘weapons equipped by models’ in Azrael’s unit, and for the purposes ofFiring Deck, the TRANSPORT itself is equipped with those weapons instead). | 
+
+### FAQ
+
+| Q: | If my unit has taken control of an objectiveat the end of my movement phase and that unit has as an ability thatsecuresan objective they control, can theysecurethat objective? | 
+|---|---|
+| A: | Yes | 
+
+### FAQ
+
+| Q: | If a unit has a rule that allows it to when it isstart an actioncan it also continue doing that action if it becomesbattle-shockedbattle-shockedafter starting anaction? | 
+|---|---|
+| A: | Yes | 
+
+| Q: | If a unit becomes afterbattle-shockedstarting an actiondoes it stop performing thataction? | 
+|---|---|
+| A: | Yes | 
+
+The ADEPTUS ASTARTES and SPEEDER keywords are used in the following Space Marines datasheets:
+
+The ADEPTUS ASTARTES and DREADNOUGHT keywords are used in the following Space Marines datasheets:
+
+The ADEPTUS ASTARTES and TRANSPORT keywords are used in the following Space Marines datasheets:
+
+### FAQ
+
+| Q: | If a unit makes any disembark movein a turn (i.e. Disembark move, Emergency Disembark move etc.) has it disembarked that turn? | 
+|---|---|
+| A: | Yes. | 
+
+The IRONSTORM tag is used in the following Space Marines detachments:
+
+The ADEPTUS ASTARTES and VEHICLE keywords are used in the following Space Marines datasheets:
+
+### FAQ
+
+| Q: | When declaring the allocation order of groups in my unit I have more than one non-CHARACTER groups that contain a model with a missing wound, how must I select the order? | 
+|---|---|
+| A: | Those groups can be selected in an order of your choosing but must be in an order that makes them come before any non-CHARACTER groups that do not contain a model with a missing wound. | 
+
+| Q: | I have a unit being attacked with weapons that will modify some of their to be worse then 6 should I make thosesave rollssave rolls? | 
+|---|---|
+| A: | Yes, because other models in your unit may have  Sv’s that are better those models you’ve mentioned, this means that enoughsave rollscould be allocated to the those models that the rest of the results are not greater then theSv’s of the other models in your unit. | 
+
+| Q: | Can I group or allocate a wound to a model?destroyed | 
+|---|---|
+| A: | No. | 
+
+The ADEPTUS ASTARTES and CHARACTER keywords are used in the following Space Marines datasheets:
+
+The many Chapters of Space Marines are spread perilously thin across the Imperium’s countless war zones. Though it is not unheard of for them to fight alongside one another on the same battlefield, far more commonly their strike forces operate alone to defeat seemingly impossible odds.
+
+If an ADEPTUS ASTARTES unit has a second Faction keyword on its datasheet, that Faction keyword is the name of that unit’s Chapter. For example, Marneus Calgar has both the ADEPTUS ASTARTES and ULTRAMARINES Faction keywords,and is therefore from the Ultramarines Chapter.Precision attacks can pick high-value targets out in a crowd.
+
+While resolving attacks made with one or more [PRECISION] weapons, at the start of the Allocation Order step (05.03), if the target unit contains one or more CHARACTER modelsThe ADEPTUS ASTARTES and WALKER keywords are used in the following Space Marines datasheets:
+
+There are many ways by which to deploy troops to the field of battle including tunnels, teleportation devices and other esoteric means of transportation.
+
+Each time this unit makes anCertain weapons are the bane of particular foes.
+
+This ability always takes the form [ANTI-X Y+]. Each time an attack is made with an [ANTI] weapon, if the target unit has the keyword denoted byThe INFANTRY and CHARACTER keywords are used in the following Space Marines datasheets:
+
+The CHARACTER and TERMINATOR keywords are used in the following Space Marines datasheets:
+
+The APOTHECARY keyword is used in the following Space Marines datasheets:

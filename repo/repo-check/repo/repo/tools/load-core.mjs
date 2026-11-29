@@ -1,0 +1,10 @@
+import fs from 'node:fs';
+const html = fs.readFileSync(process.argv[2] || 'recruit-forge.html', 'utf8');
+const script = html.split('<script>')[1].split('</script>')[0];
+const uiMarker = script.indexOf('   UI — состояние');
+const corePart = script.slice(0, script.lastIndexOf('/* ====', uiMarker));
+const tStart = script.indexOf('function runTests()');
+const tEnd = script.indexOf('/* ---------- init ---------- */');
+const code = corePart + '\n' + script.slice(tStart, tEnd) + '\nglobalThis.Core=Core; globalThis.presetPack=presetPack; globalThis.runTests=runTests;\n';
+new Function(code)();
+export const { Core, presetPack, runTests } = globalThis;

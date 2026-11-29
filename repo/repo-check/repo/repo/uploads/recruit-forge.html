@@ -1,0 +1,2140 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RECRUIT FORGE — 40k-mod</title>
+<style>
+:root{
+  --bg:#0d1117;--s1:#151b24;--s2:#1c2430;--bd:#2b3648;--tx:#e8edf5;--mut:#8b99ad;
+  --acc:#f5a524;--cyan:#38c8e0;--ok:#8fd14f;--bad:#ff5d73;--vio:#a78bfa;
+  --mono:Consolas,ui-monospace,monospace;--r:8px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--tx);font:13px/1.45 "Segoe UI",system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+button{font:inherit;cursor:pointer;background:var(--s2);color:var(--tx);border:1px solid var(--bd);border-radius:6px;padding:5px 10px}
+button:hover{border-color:var(--acc)}
+button.pri{background:var(--acc);color:#14100a;border-color:var(--acc);font-weight:600}
+button.danger{color:var(--bad)}
+button.sm{padding:2px 7px;font-size:12px}
+input,select,textarea{font:inherit;color:var(--tx);background:var(--s2);border:1px solid var(--bd);border-radius:6px;padding:5px 8px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--acc)}
+textarea{resize:vertical;width:100%}
+header{display:flex;align-items:center;gap:10px;padding:8px 14px;background:var(--s1);border-bottom:1px solid var(--bd);flex-wrap:wrap}
+.logo{font-weight:700;letter-spacing:.12em;color:var(--acc);font-size:13px;white-space:nowrap}
+.logo b{color:var(--cyan)}
+nav{display:flex;gap:2px;flex-wrap:wrap}
+nav button{border:none;background:none;color:var(--mut);padding:7px 12px;border-radius:6px;text-transform:uppercase;font-size:11px;letter-spacing:.06em}
+nav button.on{color:var(--acc);background:var(--s2)}
+nav button:hover{color:var(--tx)}
+.hspace{flex:1}
+main{flex:1;overflow:auto;padding:14px}
+h2{font-size:15px;margin-bottom:10px;color:var(--acc);letter-spacing:.05em}
+h3{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);margin:12px 0 6px}
+.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.card{background:var(--s1);border:1px solid var(--bd);border-radius:var(--r);padding:12px}
+.grid{display:grid;gap:10px}
+.cards{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.obj{cursor:default}
+.obj h4{font-size:13px;margin-bottom:4px}
+.obj .meta{color:var(--mut);font-size:11px;margin-bottom:6px}
+.obj .txt{font-size:12px;color:#c6d0de}
+.badge{display:inline-block;font-size:10px;padding:1px 7px;border-radius:10px;border:1px solid var(--bd);color:var(--mut);margin-right:4px;text-transform:uppercase;letter-spacing:.05em}
+.badge.weapon{color:var(--cyan);border-color:var(--cyan)}
+.badge.ability{color:var(--vio);border-color:var(--vio)}
+.badge.item{color:var(--ok);border-color:var(--ok)}
+.badge.profile{color:var(--acc);border-color:var(--acc)}
+.chip{display:inline-flex;align-items:center;gap:4px;background:var(--s2);border:1px solid var(--bd);color:var(--cyan);border-radius:12px;padding:1px 9px;font-size:11px;margin:2px 3px 2px 0;cursor:pointer}
+.chip:hover{border-color:var(--cyan)}
+.chip .x{color:var(--mut);cursor:pointer}
+table{border-collapse:collapse;width:100%;font-size:12px}
+th{color:var(--mut);text-align:left;font-weight:600;padding:6px 8px;border-bottom:1px solid var(--bd);white-space:nowrap}
+td{padding:5px 8px;border-bottom:1px solid #202a38;vertical-align:top}
+tr:hover td{background:#18202c}
+.mono{font-family:var(--mono)}
+.mut{color:var(--mut)}
+.ok{color:var(--ok)}.bad{color:var(--bad)}.acc{color:var(--acc)}.cyan{color:var(--cyan)}
+.kw{background:none;border:none;color:var(--cyan);padding:0;font-size:inherit;text-decoration:underline dotted;text-underline-offset:3px}
+.kw:hover{color:var(--acc)}
+/* character layout */
+.charlay{display:grid;grid-template-columns:300px 260px 1fr;gap:12px;align-items:start}
+@media(max-width:1100px){.charlay{grid-template-columns:1fr 1fr}.charlay .sheetcol{grid-column:1/-1}}
+@media(max-width:760px){.charlay{grid-template-columns:1fr}}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:8px}
+.tabs button{font-size:11px;padding:4px 9px}
+.tabs button.on{border-color:var(--acc);color:var(--acc)}
+.slot{border:1px dashed var(--bd);border-radius:6px;padding:7px 9px;margin-bottom:6px;background:var(--s1);min-height:34px}
+.slot .sl-label{font-size:10px;text-transform:uppercase;letter-spacing:.07em;color:var(--mut)}
+.slot.compat{border-color:var(--ok);background:#16211a}
+.slot.reject{border-color:var(--bad)}
+.slot.blocked{opacity:.55}
+.slot .eqitem{display:flex;align-items:center;gap:6px;margin-top:3px}
+.slot .eqitem .nm{flex:1;cursor:pointer;color:var(--tx)}
+.slot .eqitem .nm:hover{color:var(--acc)}
+.slot.dragover{border-color:var(--acc);background:#241d10}
+.slot.child{margin-left:16px}
+.pal-item{display:flex;align-items:center;gap:6px;padding:5px 8px;border:1px solid var(--bd);border-radius:6px;margin-bottom:5px;background:var(--s1);cursor:grab}
+.pal-item:hover{border-color:var(--acc)}
+.pal-item.sel{border-color:var(--acc);background:#241d10}
+.pal-item .nm{flex:1}
+/* sheet */
+.statgrid{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.stat{background:var(--s2);border:1px solid var(--bd);border-radius:6px;padding:5px 9px;text-align:center;cursor:pointer;min-width:52px}
+.stat:hover{border-color:var(--acc)}
+.stat .k{font-size:10px;color:var(--mut);text-transform:uppercase}
+.stat .v{font-size:16px;font-weight:700;font-family:var(--mono)}
+.stat .d{font-size:10px}
+.stat.up .v{color:var(--ok)}.stat.down .v{color:var(--bad)}
+/* ---------- оконный менеджер ---------- */
+.win{position:fixed;z-index:100;background:var(--s1);border:1px solid var(--bd);border-radius:10px;box-shadow:0 10px 40px #000c;display:flex;flex-direction:column;min-width:280px;min-height:60px;max-width:94vw;resize:both;overflow:hidden;width:380px}
+.win.focused{border-color:var(--acc);box-shadow:0 12px 44px #000e}
+.win-title{display:flex;align-items:center;gap:6px;padding:6px 8px 6px 12px;background:var(--s2);border-bottom:1px solid var(--bd);cursor:move;user-select:none;flex:none}
+.win-title .wt-text{font-size:12px;font-weight:600;color:var(--acc);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+.win-title button{padding:1px 8px;font-size:12px;line-height:1.4}
+.win-body{padding:12px;overflow:auto;font-size:12px;flex:1;min-height:0}
+.win-body h4{color:var(--acc);margin-bottom:5px;font-size:13px}
+.win.minimized{resize:none;height:auto!important;min-height:0}
+.win.minimized .win-body{display:none}
+.win.maximized{left:8px!important;top:52px!important;width:calc(100vw - 16px)!important;height:calc(100vh - 100px)!important;resize:none}
+#winbar{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+#winbar button{padding:1px 8px;font-size:10px;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#winbar button.on{border-color:var(--acc);color:var(--acc)}
+#toasts{position:fixed;right:14px;bottom:14px;z-index:120;display:flex;flex-direction:column;gap:6px}
+.toast{background:var(--s2);border:1px solid var(--acc);border-radius:8px;padding:8px 14px;font-size:12px;box-shadow:0 4px 20px #000a;max-width:340px}
+.toast.bad{border-color:var(--bad)}
+.trace-row{display:flex;gap:8px;padding:3px 0;border-bottom:1px solid #26303f;font-size:12px}
+.trace-row .src{flex:1}
+.trace-row.rej{opacity:.6}
+.empty{color:var(--mut);padding:20px;text-align:center;border:1px dashed var(--bd);border-radius:8px}
+.warnbox{border:1px solid var(--bad);border-radius:6px;padding:8px 10px;margin:6px 0;font-size:12px;color:var(--bad);background:#2a161b}
+.hintbox{border:1px solid var(--bd);border-radius:6px;padding:8px 10px;margin:6px 0;font-size:12px;color:var(--mut)}
+.searchres{padding:7px 9px;border-radius:6px;cursor:pointer;display:flex;gap:8px;align-items:center}
+.searchres:hover,.searchres.on{background:var(--s2)}
+.searchres.on{outline:1px solid var(--acc)}
+/* строки форм редакторов (использовались в разметке, но не были описаны) */
+.frow{display:flex;gap:8px;align-items:center;margin:7px 0;flex-wrap:wrap}
+.frow>label{min-width:110px;color:var(--mut);font-size:12px;flex:none}
+.frow>input[type=text],.frow>input:not([type]),.frow>textarea{flex:1;min-width:120px}
+.modrow{display:flex;gap:5px;align-items:center;flex-wrap:wrap;padding:5px 6px;border:1px solid #202a38;border-radius:6px;margin-bottom:5px;background:#131a24}
+.modrow select,.modrow input{padding:3px 6px;font-size:12px}
+button:disabled{opacity:.4;cursor:default}
+button:disabled:hover{border-color:var(--bd)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:1px solid var(--acc);outline-offset:1px}
+.abpick{display:flex;flex-wrap:wrap;gap:4px 12px;margin:4px 0}
+.abpick label{display:inline-flex;gap:5px;align-items:center;font-size:12px;color:var(--tx);cursor:pointer}
+footer{padding:5px 14px;background:var(--s1);border-top:1px solid var(--bd);color:var(--mut);font-size:11px;display:flex;gap:14px}
+details{margin:6px 0}
+summary{cursor:pointer;color:var(--mut)}
+/* ---------- адаптивность и конструктор карточки ---------- */
+html,body{min-width:0;max-width:100%}
+header,footer{min-width:0}
+main{min-width:0;width:100%}
+.card,.obj,.slot,.pal-item,.win,.win-body,.frow,.modrow{min-width:0}
+input,select,textarea{max-width:100%}
+button{overflow-wrap:anywhere}
+.charlay{grid-template-columns:minmax(240px,300px) minmax(220px,260px) minmax(0,1fr)}
+.charlay>*{min-width:0}
+.table-wrap{width:100%;max-width:100%;overflow:auto;border-radius:6px}
+.table-wrap>table{min-width:520px}
+.table-wrap>.ds-weapons{min-width:0}
+td,th{overflow-wrap:anywhere}
+.win{max-width:calc(100vw - 16px);min-width:min(280px,calc(100vw - 16px))}
+.win-body{overscroll-behavior:contain}
+.win-body .frow>input,.win-body .frow>select{min-width:0}
+.modrow input,.modrow select{min-width:0;max-width:100%}
+#pal{max-height:52vh;overflow:auto;padding-right:2px}
+/* карточка */
+.datasheet{container-type:inline-size;--sheet-accent:#38c8e0;--sheet-head:#1c2430;--sheet-line:#2b3648;background:var(--s1);border:1px solid var(--bd);border-radius:8px;overflow:hidden;color:var(--tx)}
+.datasheet.theme-classic{--sheet-accent:#8fd8d0;--sheet-head:#1f6f68;--sheet-line:#3a827b;background:#173f3c;border-color:#2a716a;color:#f2f7f6}
+.datasheet.theme-classic .mut{color:#b9d4d1}
+.datasheet.theme-classic .kw{color:#a7e8e0}
+.datasheet.theme-classic .chip{background:#1b4a46;border-color:#3a827b;color:#c9f1ec}
+.ds-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--sheet-head);padding:10px 14px;border-bottom:2px solid var(--sheet-accent)}
+.ds-title{font-size:clamp(15px,3cqw,22px);font-weight:800;letter-spacing:.04em;text-transform:uppercase;overflow-wrap:anywhere;min-width:0;flex:1}
+.ds-points{font-family:var(--mono);font-weight:700;color:var(--acc);white-space:nowrap}
+.ds-body{padding:12px 14px;display:flex;flex-direction:column;gap:12px}
+.ds-section{min-width:0}
+.ds-section>h3{margin:0 0 6px;color:var(--sheet-accent);font-size:11px;letter-spacing:.1em;text-transform:uppercase;border-bottom:1px solid var(--sheet-line);padding-bottom:4px}
+.ds-text{font-size:12px;line-height:1.5;overflow-wrap:anywhere;white-space:pre-wrap}
+.statgrid{display:grid;grid-template-columns:repeat(var(--stat-cols,6),minmax(0,1fr));gap:4px;margin:0}
+.statgrid.auto-cols{grid-template-columns:repeat(auto-fit,minmax(min(100%,72px),1fr))}
+.stat{background:var(--s2);border:1px solid var(--sheet-line);border-radius:4px;padding:5px 4px;text-align:center;cursor:pointer;min-width:0;min-height:62px;display:flex;flex-direction:column;justify-content:center;gap:2px;overflow:hidden}
+.theme-classic .stat{background:#1b4a46}
+.stat:hover{border-color:var(--acc)}
+.stat .k{font-size:10px;color:var(--mut);text-transform:uppercase;line-height:1.15;overflow-wrap:anywhere}
+.stat .v{font-size:18px;font-weight:700;font-family:var(--mono);line-height:1.25;width:100%;overflow-wrap:anywhere;white-space:normal}
+.stat .d{font-size:10px;line-height:1.1}
+.stat.up .v{color:var(--ok)}.stat.down .v{color:var(--bad)}
+.dice-value{color:var(--acc);font-weight:700}
+.ds-weapons{width:100%;table-layout:fixed;border-collapse:collapse;font-size:11px}
+.ds-weapons th{background:var(--sheet-head);color:var(--tx);font-size:10px;text-transform:uppercase;padding:5px 4px;border-bottom:1px solid var(--sheet-line);white-space:normal}
+.ds-weapons td{padding:6px 4px;border-bottom:1px solid var(--sheet-line);vertical-align:top;overflow-wrap:anywhere}
+.ds-weapons .w-name{font-weight:600}
+.ds-weapons .w-sub{font-size:10px;color:var(--mut);font-weight:400}
+.ds-weapons .num{font-family:var(--mono);text-align:center}
+.ds-weapons .kw{font-size:11px}
+.ds-abilities{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:8px}
+.ds-ability{font-size:12px;overflow-wrap:anywhere}
+.ds-ability b{color:var(--sheet-accent)}
+.ds-eq{font-size:12px;display:flex;flex-direction:column;gap:3px}
+.ds-eq-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;border-bottom:1px dotted var(--sheet-line);padding:2px 0}
+.ds-toolbar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.ds-toolbar .mut{font-size:11px}
+.order-list{display:flex;flex-direction:column;gap:4px;margin:6px 0}
+.order-row{display:flex;align-items:center;gap:6px;padding:5px 7px;border:1px solid var(--bd);border-radius:6px;background:var(--s2);min-width:0}
+.order-row.off{opacity:.55}
+.order-row label{flex:1;min-width:0;overflow-wrap:anywhere;cursor:pointer}
+.order-row .ord-btns{display:flex;gap:3px}
+.order-row button{padding:1px 7px;font-size:11px}
+.layout-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.layout-grid .card{padding:10px}
+.invalid{border-color:var(--bad)!important;background:#2a161b!important}
+.field-hint{font-size:11px;color:var(--mut);margin:4px 0}
+.dice-result{font-size:13px;line-height:1.7}
+.dice-total{font-size:24px;font-weight:800;color:var(--acc);font-family:var(--mono)}
+@container (max-width:560px){
+ .ds-weapons,.ds-weapons tbody,.ds-weapons tr,.ds-weapons td{display:block;width:100%}
+ .ds-weapons thead{display:none}
+ .ds-weapons tr{border:1px solid var(--sheet-line);border-radius:6px;margin-bottom:6px;padding:5px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}
+ .ds-weapons td{border:none;padding:2px 3px}
+ .ds-weapons td::before{content:attr(data-label);display:block;font-size:9px;color:var(--mut);text-transform:uppercase}
+ .ds-weapons td[data-col="name"],.ds-weapons td[data-col="keywords"]{grid-column:1/-1}
+ .ds-weapons td[data-col="name"]::before{display:none}
+}
+@media(max-width:1100px){.charlay{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.charlay .sheetcol{grid-column:1/-1}}
+@media(max-width:760px){.charlay{grid-template-columns:minmax(0,1fr)}main{padding:10px}.toolbar{gap:6px}.toolbar input,.toolbar select{max-width:100%}}
+@media(max-width:600px){
+ header{padding:6px 8px;gap:6px}.logo{font-size:11px}nav button{padding:5px 7px;font-size:10px}
+ footer{flex-wrap:wrap;gap:6px;padding:5px 8px}footer>span:last-child{display:none}
+ .win{left:8px!important;width:calc(100vw - 16px)!important;max-height:calc(100dvh - 16px)}
+ .win.maximized{top:8px!important;height:calc(100dvh - 16px)!important}
+ .frow>label{min-width:80px}.table-wrap>table{min-width:460px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">RECRUIT<b>FORGE</b> <span class="mut" style="font-weight:400">40k-mod</span></div>
+  <nav id="nav"></nav>
+  <div class="hspace"></div>
+  <button class="sm" id="btn-search" title="Ctrl+K">🔍 Поиск</button>
+  <button class="sm" id="btn-undo" title="Ctrl+Z">↶</button>
+  <button class="sm" id="btn-redo" title="Ctrl+Y">↷</button>
+  <button class="sm" id="btn-export">Экспорт</button>
+  <button class="sm" id="btn-import">Импорт</button>
+  <input type="file" id="file-in" accept=".json" style="display:none">
+</header>
+<main id="main"></main>
+<footer><span id="ft-status">Автосохранение включено</span><div id="winbar"></div><span class="hspace"></span><span>Ctrl+K — поиск · Ctrl+Z/Y — отмена/повтор · Ctrl+S — сохранить · Esc — закрыть</span></footer>
+<div id="toasts"></div>
+<datalist id="rf-dice-values"><option value="D3"><option value="D6"><option value="2D6"><option value="3D6"><option value="D3+1"><option value="D6+1"><option value="2D6+1"><option value="D6-1"><option value="User"><option value="-"><option value="*"></datalist>
+<script>
+"use strict";
+/* ============================================================
+   CORE — чистая логика без DOM (model, migrations, expr, mod,
+   keywords, dolls, roster). Покрыта встроенными тестами (§9 ТЗ).
+   ============================================================ */
+const Core = (() => {
+
+const uid = () => Math.random().toString(36).slice(2, 10);
+const clone = o => JSON.parse(JSON.stringify(o));
+const SHEET_SECTIONS = [['stats','Характеристики'],['loadout','Стартовое снаряжение'],['weapons','Оружие'],['equipment','Экипировка'],['abilities','Способности'],['upgrades','Улучшения'],['keywords','Ключевые слова'],['rolls','Модификаторы бросков']];
+const WEAPON_COLUMNS = [['name','Оружие / режим'],['range','Дальность'],['type','Тип'],['skill','BS/WS'],['A','A'],['S','S'],['AP','AP'],['D','D'],['keywords','Способности']];
+function orderKeys(keys, order){ const all=[...new Set(keys)]; const out=(Array.isArray(order)?order:[]).filter(k=>all.includes(k)); for(const k of all) if(!out.includes(k)) out.push(k); return out; }
+function defaultSheetLayout(){ return { sections:SHEET_SECTIONS.map(([id])=>({id,visible:true})), statOrder:null, weaponColumns:WEAPON_COLUMNS.map(([id])=>id), statColumns:0, theme:'forge', showSources:false, showDelta:true, showPoints:true }; }
+function normalizeSheetLayout(l, statKeys){
+  const d=defaultSheetLayout(); l=(l&&typeof l==='object')?l:{};
+  const ids=SHEET_SECTIONS.map(x=>x[0]); const src=Array.isArray(l.sections)?l.sections:[];
+  const sections=[]; for(const it of src){ const id=typeof it==='string'?it:it?.id; if(ids.includes(id)&&!sections.some(x=>x.id===id)) sections.push({id,visible:typeof it==='object'?it.visible!==false:true}); }
+  for(const id of ids) if(!sections.some(x=>x.id===id)) sections.push({id,visible:true});
+  const wc=WEAPON_COLUMNS.map(x=>x[0]); const cols=Array.isArray(l.weaponColumns)?l.weaponColumns.filter(k=>wc.includes(k)):d.weaponColumns;
+  return { sections, statOrder:Array.isArray(l.statOrder)?[...new Set(l.statOrder.filter(k=>(statKeys||[]).includes(k)))]:null,
+    weaponColumns:[...new Set(Array.isArray(l.weaponColumns)?cols:d.weaponColumns)], statColumns:Math.max(0,Math.min(12,Math.round(+l.statColumns||0))),
+    theme:l.theme==='classic'?'classic':'forge', showSources:!!l.showSources, showDelta:l.showDelta!==false, showPoints:l.showPoints!==false };
+}
+function effectiveSheetLayout(pack,ch){
+  const keys=Object.keys(pack.statDefs||{}); let out=normalizeSheetLayout(pack.sheetLayout,keys);
+  const prof=(pack.objects||[]).find(o=>o.id===ch?.profileId);
+  for(const layer of [prof?.sheetLayout,ch?.sheetLayout]){ if(!layer) continue; const n=normalizeSheetLayout(layer,keys); out={...out,...n,statOrder:n.statOrder||out.statOrder}; }
+  out.statOrder=out.statOrder||orderKeys(keys,null); return out;
+}
+
+/* ---------- DATA-01: миграции ---------- */
+function migrate(pack) {
+  if (!pack || typeof pack !== 'object') throw new Error('Не JSON-пак');
+  if (!pack.schemaVersion) pack.schemaVersion = 1;
+  // v1 — единственная версия; новые поля доливаются без потерь
+  pack.name = pack.name || '40k-mod';
+  pack.statDefs = (pack.statDefs && typeof pack.statDefs==='object') ? pack.statDefs : {};
+  for(const [k,d] of Object.entries(pack.statDefs)){ if(!d||typeof d!=='object') pack.statDefs[k]={label:k}; const x=pack.statDefs[k]; x.label=x.label||k; x.direction=x.direction==='lowerBetter'?'lowerBetter':'higherBetter'; if(x.defaultValue==null && x.min!=null) x.defaultValue=x.min; }
+  pack.sheetLayout = normalizeSheetLayout(pack.sheetLayout || (Array.isArray(pack.statOrder)?{statOrder:pack.statOrder}:null), Object.keys(pack.statDefs));
+  pack.rules = Object.assign({ rollCaps: { hit: 1, wound: 1, save: 1 }, maxDepth: 3 }, pack.rules || {});
+  pack.rules.rollCaps = Object.assign({ hit: 1, wound: 1, save: 1 }, pack.rules.rollCaps || {});
+  for (const k of ['keywords', 'objects', 'dolls', 'characters', 'savedViews']) pack[k] = Array.isArray(pack[k]) ? pack[k] : [];
+  pack.roster = Object.assign({ charIds: [], limits: { points: 1000, maxChars: 10, maxDup: 3 } }, pack.roster || {});
+  pack.roster.charIds = Array.isArray(pack.roster.charIds) ? pack.roster.charIds : [];
+  pack.roster.limits = Object.assign({ points: 1000, maxChars: 10, maxDup: 3 }, pack.roster.limits || {});
+  for (const o of pack.objects) { o.mods = o.mods || []; o.keywords = o.keywords || []; o.deleted = !!o.deleted; if(o.type==='profile' && o.sheetLayout) o.sheetLayout=normalizeSheetLayout(o.sheetLayout,Object.keys(pack.statDefs)); }
+  for (const k of pack.keywords) { k.aliases = k.aliases || []; k.params = k.params || []; k.grants = k.grants || []; }
+  for (const d of pack.dolls) d.zones = Array.isArray(d.zones) ? d.zones : [];
+  for (const c of pack.characters) normalizeChar(c);
+  return pack;
+}
+// приведение персонажа к рабочей форме (импорт/старые сохранения не роняют UI)
+function normalizeChar(c) {
+  c.id = c.id || uid(); c.name = c.name || 'Без имени'; c.sheetLayout = c.sheetLayout || null;
+  c.dolls = Array.isArray(c.dolls) ? c.dolls : [];
+  for (const d of c.dolls) {
+    d.slots = Array.isArray(d.slots) ? d.slots : [];
+    const fix = n => { n.children = Array.isArray(n.children) ? n.children : []; n.accepts = n.accepts || []; n.children.forEach(fix); };
+    d.slots.forEach(fix);
+  }
+  return c;
+}
+
+/* ---------- VALUES: числа, кубические выражения и текстовые метки ---------- */
+function isDice(v){ return !!(v && typeof v === 'object' && v.dice === true && Array.isArray(v.terms)); }
+function diceFromTerms(terms){
+  const clean=[];
+  for(const t of terms||[]){
+    const sign=t.sign<0?-1:1;
+    if(t.sides==null){ const value=Number(t.value||0)*sign; if(value) clean.push({sign:value<0?-1:1,value:Math.abs(value)}); }
+    else { const count=Number(t.count||1)*sign; if(count) clean.push({sign:count<0?-1:1,count:Math.abs(count),sides:Number(t.sides)}); }
+  }
+  // объединяем одинаковые кости, сохраняя порядок первого появления
+  const merged=[];
+  for(const t of clean){
+    const prev=merged.find(x=>x.sides===t.sides && (t.sides==null || x.count!=null));
+    if(t.sides==null){ const c=merged.find(x=>x.sides==null); if(c){c.value=(c.value||0)*c.sign+t.value*t.sign;c.sign=c.value<0?-1:1;c.value=Math.abs(c.value); if(!c.value) merged.splice(merged.indexOf(c),1);} else merged.push({...t}); }
+    else if(prev){ prev.count=prev.count*prev.sign+t.count*t.sign; prev.sign=prev.count<0?-1:1; prev.count=Math.abs(prev.count); if(!prev.count) merged.splice(merged.indexOf(prev),1); }
+    else merged.push({...t});
+  }
+  if(!merged.length) return 0;
+  const text=merged.map((t,i)=>{
+    const sign=t.sign<0?(i?' - ':'-'):(i?' + ':'');
+    return sign+(t.sides==null?t.value:(t.count===1?'':t.count)+'D'+t.sides);
+  }).join('');
+  return {dice:true,terms:merged,text};
+}
+function parseDice(src){
+  const raw=String(src??'').trim();
+  if(!raw) return null;
+  const compact=raw.replace(/\s+/g,'');
+  if(!/^[+-]?(?:\d*[dD]\d+|\d+)(?:[+-](?:\d*[dD]\d+|\d+))*$/.test(compact)) return null;
+  const re=/([+-]?)(?:(\d*)[dD](\d+)|(\d+))/g; const terms=[]; let m;
+  while((m=re.exec(compact))){
+    const sign=m[1]==='-'?-1:1;
+    if(m[3]!=null){ const count=m[2]===''?1:+m[2], sides=+m[3]; if(count<1||count>100||sides<2||sides>1000) throw new Error('Кубики: количество 1–100, грани 2–1000'); terms.push({sign,count,sides}); }
+    else { const value=+m[4]; if(value>10000) throw new Error('Слишком большая константа'); terms.push({sign,value}); }
+  }
+  return diceFromTerms(terms);
+}
+function parseValue(v){
+  if(isDice(v)) return diceFromTerms(v.terms);
+  if(typeof v==='number') return Number.isFinite(v)?v:0;
+  const raw=String(v??'').trim();
+  if(raw==='') return 0;
+  if(/^[+-]?\d+(?:\.\d+)?$/.test(raw)) return +raw;
+  // строгий разбор кубиков; всё остальное — текстовая метка (User, -, *)
+  if(/[dD]\d/.test(raw) || /^[+-]?\d*[dD]/.test(raw)) return parseDice(raw);
+  return raw;
+}
+function valueInfo(v){
+  const val=parseValue(v);
+  if(isDice(val)){
+    let min=0,max=0,sum=0;
+    for(const t of val.terms){ if(t.sides==null){min+=t.sign*t.value;max+=t.sign*t.value;sum+=t.sign*t.value;} else {min+=t.sign*t.count;max+=t.sign*t.count*t.sides;sum+=t.sign*t.count*(t.sides+1)/2;} }
+    return {value:val,display:val.text,min,max,mean:round2(sum),isDice:true,isNumber:false};
+  }
+  if(typeof val==='number') return {value:val,display:String(val),min:val,max:val,mean:val,isDice:false,isNumber:true};
+  return {value:val,display:String(val),min:NaN,max:NaN,mean:NaN,isDice:false,isNumber:false};
+}
+function valueText(v){ return valueInfo(v).display; }
+function looksLikeDiceInput(raw){ return /[dD]\s*\d/.test(String(raw)) || /^[+-]?\s*\d*\s*[dD]/.test(String(raw)); }
+function validateValueInput(raw, allowText=true){
+  const s=String(raw??'').trim();
+  if(!s) return {ok:false,error:'Пустое значение'};
+  if(looksLikeDiceInput(s)){ try{ const d=parseDice(s); if(!d) return {ok:false,error:'Ожидается D3, D6, 3D6, 2D6+1…'}; return {ok:true,value:d}; }catch(e){return {ok:false,error:e.message};} }
+  if(/^[+-]?\d+(?:\.\d+)?$/.test(s)) return {ok:true,value:+s};
+  if(allowText) return {ok:true,value:s};
+  return {ok:false,error:'Нужно число или кубическое выражение'};
+}
+function diceMath(a,b,op){
+  const A=parseValue(a),B=parseValue(b);
+  if(!isDice(A)&&!isDice(B)){
+    if(op==='+')return A+B; if(op==='-')return A-B; if(op==='*')return A*B; if(op==='/')return A/B;
+  }
+  if(op==='/') throw new Error('Деление кубического выражения не поддерживается');
+  if(op==='*'){
+    const d=isDice(A)?A:B, n=isDice(A)?B:A;
+    if(isDice(n)||typeof n!=='number'||!Number.isInteger(n)||Math.abs(n)>100) throw new Error('Кубики можно умножать только на целое число (−100…100)');
+    return diceFromTerms((isDice(A)?A:B).terms.map(t=>({...t,count:t.count!=null?t.count*n:undefined,value:t.value!=null?t.value*n:undefined})));
+  }
+  const terms=[...(isDice(A)?A.terms:[{value:Number(A)||0}])];
+  const sign=op==='-'?-1:1;
+  if(isDice(B)) terms.push(...B.terms.map(t=>({...t,sign:t.sign*sign})));
+  else terms.push({sign,value:Number(B)||0});
+  return diceFromTerms(terms);
+}
+function rollDice(v){
+  const val=parseValue(v); if(!isDice(val)) return {total:typeof val==='number'?val:val,rolls:[],text:valueText(val)};
+  const rnd=new Uint32Array(1); const rolls=[]; let total=0;
+  const rand=n=>{ if(globalThis.crypto?.getRandomValues){crypto.getRandomValues(rnd); return Math.floor(rnd[0]/4294967296*n)+1;} return Math.floor(Math.random()*n)+1; };
+  for(const t of val.terms){
+    if(t.sides==null){ total+=t.sign*t.value; rolls.push({label:String(t.sign*t.value),values:[t.sign*t.value],sum:t.sign*t.value}); }
+    else { const values=[]; let sum=0; for(let i=0;i<t.count;i++){const r=rand(t.sides);values.push(r);sum+=r;} total+=t.sign*sum; rolls.push({label:(t.count===1?'':t.count)+'D'+t.sides,values,sum:t.sign*sum}); }
+  }
+  return {total,rolls,text:val.text};
+}
+
+/* ---------- EXPR: безопасный мини-язык ----------
+   числа, имена статов, + - * / ( ), сравнения >= <= > < = !=,
+   has("Кейворд"), slot("arm#1"), and/or. Без eval. */
+function evalExpr(src, ctx) {
+  if (typeof src === 'number') return src;
+  if (src == null || String(src).trim() === '') return 0;
+  const s = String(src);
+  let i = 0;
+  const skip = () => { while (i < s.length && /\s/.test(s[i])) i++; };
+  function peek() { skip(); return s[i]; }
+  function eat(t) { skip(); if (s.startsWith(t, i)) { i += t.length; return true; } return false; }
+  function primary() {
+    skip();
+    if (eat('(')) { const v = orExpr(); if (!eat(')')) throw new Error('Expr: нет )'); return v; }
+    if (eat('-')) return diceMath(0, primary(), '-');
+    const dm = /^[0-9]*[dD][0-9]+/.exec(s.slice(i));
+    if (dm) { i += dm[0].length; return parseDice(dm[0]); }
+    const m = /^[0-9]+(\.[0-9]+)?/.exec(s.slice(i));
+    if (m) { i += m[0].length; return parseFloat(m[0]); }
+    const idm = /^[A-Za-zА-Яа-яЁё_][\wА-Яа-яЁё#.]*/.exec(s.slice(i));
+    if (idm) {
+      const name = idm[0]; i += name.length; skip();
+      if (eat('(')) {
+        let arg = '';
+        if (peek() === '"' || peek() === "'") { const q = s[i++]; while (i < s.length && s[i] !== q) arg += s[i++]; i++; }
+        else { while (i < s.length && s[i] !== ')') arg += s[i++]; }
+        if (!eat(')')) throw new Error('Expr: нет )');
+        if (name === 'has') return ctx.keywords.has(arg.toLowerCase()) ? 1 : 0;
+        if (name === 'slot') return ctx.slots[arg] ? 1 : 0;
+        throw new Error('Expr: неизвестная функция ' + name);
+      }
+      if (name === 'true') return 1; if (name === 'false') return 0;
+      if (name in ctx.stats) return ctx.stats[name];
+      throw new Error('Expr: неизвестное имя ' + name);
+    }
+    throw new Error('Expr: неожиданный символ в «' + s + '»');
+  }
+  function mul() { let v = primary(); for (;;) { if (eat('*')) v = diceMath(v, primary(), '*'); else if (eat('/')) v = diceMath(v, primary(), '/'); else return v; } }
+  function add() { let v = mul(); for (;;) { if (eat('+')) v = diceMath(v, mul(), '+'); else if (eat('-')) v = diceMath(v, mul(), '-'); else return v; } }
+  function cmp() {
+    let v = add();
+    for (const [t, f] of [['>=', (a, b) => a >= b], ['<=', (a, b) => a <= b], ['!=', (a, b) => a != b], ['>', (a, b) => a > b], ['<', (a, b) => a < b], ['=', (a, b) => a == b]])
+      if (eat(t)) { const r = add(); return f(valueInfo(v).mean, valueInfo(r).mean) ? 1 : 0; }
+    return v;
+  }
+  function eatWord(t) { skip(); if (s.startsWith(t, i) && !/[\wА-Яа-яЁё]/.test(s[i + t.length] || '')) { i += t.length; return true; } return false; }
+  function andExpr() { let v = cmp(); while (eatWord('and') || eat('&&')) v = (v && cmp()) ? 1 : 0; return v; }
+  function orExpr() { let v = andExpr(); while (eatWord('or') || eat('||')) v = (v || andExpr()) ? 1 : 0; return v; }
+  const v = orExpr(); skip();
+  if (i < s.length) throw new Error('Expr: хвост «' + s.slice(i) + '»');
+  return v;
+}
+
+/* ---------- MOD-01..07: движок пересчёта ---------- */
+const LAYER = { set: 1, add: 2, improve: 2, worsen: 2, mul: 3 };
+
+// применение списка модов к одному числовому значению, с трассировкой
+function applyMods(base, mods, def, ctx, warnings) {
+  const dir = def && def.direction === 'lowerBetter' ? -1 : 1;
+  let value = parseValue(base);
+  const trace = [{ source: 'База', op: 'base', value, delta: 0 }];
+  const seen = new Map(); const usable = [];
+  for (const m of mods) {
+    const key = m.sourceId + '|' + m.target, pol = m.stack || 'stack';
+    if (pol === 'unique' && seen.has(key)) { trace.push({ source: m.source, op: m.op, value: m.value, rejected: true, reason: 'unique: уже применён' }); continue; }
+    if (pol === 'highest' && seen.has(key)) {
+      const prev = seen.get(key);
+      let nv=0,pv=0; try{nv=Math.abs(valueInfo(numOf(m.value,ctx)).mean)||0;}catch(e){} try{pv=Math.abs(valueInfo(numOf(prev.value,ctx)).mean)||0;}catch(e){}
+      if (nv <= pv) { trace.push({ source: m.source, op: m.op, value: m.value, rejected: true, reason: 'highest: есть более сильный' }); continue; }
+      prev.rejected = true; prev.reason = 'highest: заменён более сильным';
+    }
+    seen.set(key, m); usable.push(m); trace.push(m);
+  }
+  const order = { set: 1, add: 2, improve: 2, worsen: 2, mul: 3 };
+  const sorted = usable.filter(m => !m.rejected).sort((a, b) => (order[a.op] || 2) - (order[b.op] || 2) || (b.priority || 0) - (a.priority || 0));
+  let setDone = null;
+  for (const m of sorted) {
+    let v;
+    try { v = numOf(m.value, ctx); } catch (e) { m.rejected = true; m.reason = e.message; continue; }
+    if (m.cond) {
+      try { if (!evalExpr(m.cond, ctx)) { m.rejected = true; m.reason = 'условие ложно: ' + m.cond; continue; } }
+      catch (e) { m.rejected = true; m.reason = e.message; continue; }
+    }
+    const before = value;
+    try {
+      if (m.op === 'set') {
+        if (setDone && (m.priority || 0) <= (setDone.priority || 0)) { m.rejected = true; m.reason = 'конфликт SET: приоритет ниже'; if (warnings) warnings.push('Конфликт SET на «' + m.target + '»: ' + m.source); continue; }
+        if (setDone) { setDone.rejected = true; setDone.reason = 'конфликт SET: приоритет ниже'; }
+        setDone = m; value = parseValue(v);
+      } else {
+        if (typeof value !== 'number' && !isDice(value)) { m.rejected=true; m.reason='текстовое значение нельзя изменить числовым модом'; continue; }
+        if (m.op === 'add') value = diceMath(value, v, '+');
+        else if (m.op === 'improve') value = diceMath(value, typeof v==='number'?dir*Math.abs(v):v, '+');
+        else if (m.op === 'worsen') value = diceMath(value, typeof v==='number'?dir*Math.abs(v):v, '-');
+        else if (m.op === 'mul') value = diceMath(value, v, '*');
+      }
+    } catch(e) { m.rejected=true; m.reason=e.message; value=before; continue; }
+    m.delta = isDice(value) || isDice(before) ? valueText(value) : round2(value - before);
+    m.result = value;
+  }
+  if (def && typeof value === 'number') {
+    const min = def.min, max = def.max;
+    if (min != null && value < min) { trace.push({ source: 'Кап поля', op: 'clamp', delta: round2(min - value), reason: 'min ' + min }); value = min; }
+    if (max != null && value > max) { trace.push({ source: 'Кап поля', op: 'clamp', delta: round2(max - value), reason: 'max ' + max }); value = max; }
+  }
+  return { value: typeof value === 'number' ? round2(value) : value, trace };
+}
+const round2 = v => Math.round(v * 100) / 100;
+function numOf(v, ctx) { const r = evalExpr(v, ctx); if (isDice(r)) return r; if (typeof r !== 'number' || !isFinite(r)) throw new Error('не число и не кубики'); return r; }
+
+/* сбор контекста и модов персонажа, полный пересчёт */
+function computeCharacter(pack, ch) {
+  const t0 = performance.now();
+  const profile = pack.objects.find(o => o.id === ch.profileId && !o.deleted);
+  const warnings = [];
+  const stats = {}, traces = {}, base = {};
+  for (const [k, d] of Object.entries(pack.statDefs)) { const raw = profile ? (profile.stats?.[k] ?? d.defaultValue ?? d.min ?? 0) : (d.defaultValue ?? d.min ?? 0); base[k] = parseValue(raw); stats[k] = base[k]; }
+  const kwSet = new Set(); const kwList = []; const abilities = []; const weapons = []; const equipment = [];
+  const slotFilled = {};
+  const allMods = []; // {target,op,value,scope,cond,source,sourceId,priority,stack,zonePath,modeName}
+  const pushMods = (mods, source, sourceId, zonePath, priority, modeName) => {
+    for (const m of mods || []) allMods.push({ ...m, source, sourceId: m.sourceId || sourceId, priority: m.priority ?? priority ?? 0, zonePath, modeName });
+  };
+  const addKw = (name, param, source, zonePath, modeName) => {
+    const def = pack.keywords.find(k => k.name.toLowerCase() === name.toLowerCase() || (k.aliases || []).some(a => a.toLowerCase() === name.toLowerCase()));
+    // гранты применяются на каждое вхождение (два ствола с Rapid Fire = два бонуса)
+    if (def) for (const g of def.grants || []) pushMods(substMods(g.mods || [g], param), 'Кейворд ' + def.name + (param != null ? ' (' + param + ')' : '') + ' @ ' + source, 'kw:' + def.id + '@' + (zonePath || '') + ':' + (modeName || ''), zonePath || '', 0, modeName);
+    const key = name.toLowerCase() + (param != null ? ':' + param : '');
+    if (kwSet.has(key)) return;
+    kwSet.add(key); kwSet.add(name.toLowerCase());
+    kwList.push({ name, param, source });
+    if (def && (def.grants || []).length) abilities.push({ name: def.name + (param != null ? ' (' + param + ')' : ''), text: subX(def.text, param), mods: [], source: 'Кейворд ' + def.name, granted: true });
+  };
+  if (profile) {
+    (profile.keywords || []).forEach(k => addKw(k.name, k.param, profile.name));
+    (profile.abilities || []).forEach(a => { const ab = pack.objects.find(o => o.id === a && o.type === 'ability'); if (ab) abilities.push({ ...ab, source: ab.name }); });
+  }
+  if (profile) pushMods(profile.mods, profile.name, profile.id, '');
+  // обход кукол
+  const visit = (node, path, dollName, depth) => {
+    if (depth > pack.rules.maxDepth + 1) { warnings.push('Превышен лимит глубины: ' + path); return; }
+    slotFilled[path] = !!node.item;
+    if (!node.item) { for (const c of node.children || []) visit(c, path + '.' + c.id, dollName, depth + 1); return; }
+    const obj = pack.objects.find(o => o.id === node.item.itemId && !o.deleted);
+    if (!obj) { warnings.push('Потерян предмет в ' + path); return; }
+    const label = obj.name + ' — ' + pathLabel(pack, path);
+    equipment.push({ path, doll: dollName, obj, ghost: !!node.item.ghost });
+    if (node.item.ghost) return;
+    (obj.keywords || []).forEach(k => addKw(k.name, k.param, label, path));
+    pushMods(obj.mods, label, obj.id + '@' + path, path, obj.priority);
+    for (const aid of obj.grantAbilities || []) { const ab = pack.objects.find(o => o.id === aid && o.type === 'ability' && !o.deleted); if (ab) { abilities.push({ ...ab, source: label, granted: true }); pushMods(ab.mods, ab.name + ' (от ' + label + ')', ab.id + '@' + path, path); } }
+    if (obj.type === 'weapon') {
+      weapons.push({ obj, path, label, doll: dollName });
+      for (const md of obj.modes || []) for (const k of md.keywords || []) addKw(k.name, k.param, label + ' · ' + md.name, path, md.name);
+    }
+    for (const c of node.children || []) visit(c, path + '.' + c.id, dollName, depth + 1);
+  };
+  for (const d of ch.dolls || []) {
+    const tpl = pack.dolls.find(x => x.id === d.dollId);
+    for (const s of d.slots || []) visit(s, s.id, tpl ? tpl.name : d.dollId, 1);
+  }
+  for (const a of abilities) if (!a.granted) pushMods(a.mods, a.name, a.id + '@ab', '');
+  // контекст: условия смотрят на базовые статы + кейворды + слоты (детерминизм)
+  const ctx = { stats: base, keywords: kwSet, slots: slotFilled };
+  // MOD: статы профиля (scope profile или zone, weapon:self исключаем).
+  // Зональный мод предмета действует, только если предмет реально стоит в этой зоне.
+  for (const k of Object.keys(pack.statDefs)) {
+    const mods = allMods.filter(m => m.target === 'stat:' + k && m.scope !== 'weapon:self' &&
+      (!(m.scope || '').startsWith('zone:') || !m.zonePath || zoneHit(m.zonePath, m.scope.slice(5))));
+    const r = applyMods(base[k], mods.map(m => ({ ...m })), pack.statDefs[k], ctx, warnings);
+    stats[k] = r.value; traces[k] = r.trace;
+  }
+  // броски (MOD-03, капы из rules): условия и стек-политики работают как у статов
+  const rolls = {};
+  for (const rk of ['hit', 'wound', 'save']) {
+    const cap = pack.rules.rollCaps[rk] ?? 1;
+    const mods = allMods.filter(m => m.target === 'roll:' + rk).map(m => ({ ...m }));
+    let sum = 0; const tr = [{ source: 'База', op: 'base', value: 0, delta: 0 }];
+    const seen = new Map();
+    for (const m of mods) {
+      if (m.cond) {
+        try { if (!evalExpr(m.cond, ctx)) { m.rejected = true; m.reason = 'условие ложно: ' + m.cond; } }
+        catch (e) { m.rejected = true; m.reason = e.message; }
+      }
+      if (!m.rejected && (m.stack === 'unique' || m.stack === 'highest')) {
+        const key = m.sourceId + '|' + m.target;
+        const prev = seen.get(key);
+        if (prev) {
+          if (m.stack === 'unique') { m.rejected = true; m.reason = 'unique: уже применён'; }
+          else {
+            let nv = 0, pv = 0;
+            try { nv = Math.abs(numOf(m.value, ctx)); } catch (e) { }
+            try { pv = Math.abs(numOf(prev.value, ctx)); } catch (e) { }
+            if (nv <= pv) { m.rejected = true; m.reason = 'highest: есть более сильный'; }
+            else { prev.rejected = true; prev.reason = 'highest: заменён более сильным'; sum -= prev.delta || 0; }
+          }
+        }
+        if (!m.rejected) seen.set(key, m);
+      }
+      let v = 0;
+      if (!m.rejected) {
+        try { v = numOf(m.value, ctx); } catch (e) { m.rejected = true; m.reason = e.message; }
+        if (m.op === 'worsen') v = -Math.abs(v);
+        if (m.op === 'improve') v = Math.abs(v);
+      }
+      if (!m.rejected) sum += v;
+      m.delta = m.rejected ? 0 : v; tr.push(m);
+    }
+    let val = sum;
+    if (val > cap) { tr.push({ source: 'Кап броска', op: 'clamp', delta: cap - val, reason: 'кап +' + cap }); val = cap; }
+    if (val < -cap) { tr.push({ source: 'Кап броска', op: 'clamp', delta: -cap - val, reason: 'кап −' + cap }); val = -cap; }
+    rolls[rk] = { value: val, trace: tr };
+  }
+  // оружие: все режимы + weapon:self и зональные моды предков
+  const weaponRows = weapons.map(w => {
+    const modes = (w.obj.modes && w.obj.modes.length ? w.obj.modes : [w.obj]);
+    return {
+      ...w, modes: modes.map(mode => {
+        const st = {};
+        const modeName = mode.name || '—';
+        for (const f of ['A', 'S', 'AP', 'D']) {
+          const b = parseValue(mode[f] ?? 0);
+          const mods = allMods.filter(m => m.target === 'stat:' + f &&
+            (!m.modeName || m.modeName === modeName) &&
+            (m.scope === 'weapon:self' ? m.zonePath === w.path : (m.scope || '').startsWith('zone:') && zoneHit(w.path, m.scope.slice(5))));
+          const def = { direction: f === 'AP' ? 'lowerBetter' : 'higherBetter', min: f === 'A' ? 1 : undefined };
+          st[f] = applyMods(b, mods.map(m => ({ ...m })), def, ctx, warnings);
+        }
+        return { name: modeName, range: mode.range ?? w.obj.range ?? '—', type: mode.type ?? w.obj.weaponType ?? '', skill: mode.skill ?? w.obj.skill ?? '—', keywords: mode.keywords || w.obj.keywords || [], stats: st };
+      })
+    };
+  });
+  // очки
+  let points = profile?.points || 0;
+  for (const e of equipment) if (!e.ghost) points += e.obj.points || 0;
+  return { stats, base, traces, rolls, keywords: kwList, abilities, weapons: weaponRows, equipment, points, warnings, ms: round2(performance.now() - t0) };
+}
+function subX(text, p) { return String(text || '').replace(/\bX\b/g, p != null ? p : 'X'); }
+function substMods(mods, p) { return mods.map(m => ({ ...m, value: typeof m.value === 'string' ? m.value.replace(/\bX\b/g, p != null ? p : 'X') : m.value })); }
+// зональный скоуп: zone:arm совпадает с arm#N и его поддеревом, но не с armor#1
+function zoneHit(path, z) { return !!path && !!z && (path === z || path.startsWith(z + '#') || path.startsWith(z + '.')); }
+function pathLabel(pack, path) {
+  return path.split('.').map(seg => { const m = /^([a-zа-яё]+)#(\d+)$/i.exec(seg); return m ? ({ arm: 'рука', leg: 'нога', head: 'голова', torso: 'торс', pouch: 'подсумок', implant: 'имплант', weapon: 'оружие', gear: 'снаряжение' }[m[1]] || m[1]) + ' №' + m[2] : seg; }).join(' → ');
+}
+
+/* ---------- DOLL: инвентари ---------- */
+function instSlot(z) { return { id: z.id, label: z.label, accepts: z.accepts || [], capacity: 1, excludeGroup: z.excludeGroup || '', item: null, children: [], _def: z.id }; }
+// Ёмкость N разворачивается в N параллельных слотов с уникальными id (подсумок ×2 = pouch#1, pouch#2)
+function instDoll(dollId, tpl) {
+  const slots = []; const used = new Set(tpl.zones.map(z => z.id)); const num = {};
+  const nextId = kind => { let n = num[kind] || 1; while (used.has(kind + '#' + n)) n++; num[kind] = n + 1; used.add(kind + '#' + n); return kind + '#' + n; };
+  for (const z of tpl.zones) {
+    const cap = Math.max(1, Math.min(12, z.capacity ?? 1));
+    const m = /^([a-zа-яё]+)#\d+$/i.exec(z.id);
+    for (let j = 0; j < cap; j++) {
+      const s = instSlot(z);
+      if (j > 0) { s.id = m ? nextId(m[1]) : z.id + '-' + (j + 1); s.label = (z.label || z.id) + ' ' + (j + 1); }
+      else if (cap > 1) s.label = (z.label || z.id) + ' 1';
+      used.add(s.id); slots.push(s);
+    }
+  }
+  return { dollId, slots };
+}
+function itemKind(o) { return o.type === 'weapon' ? 'weapon' : (o.itemKind || 'gear'); }
+// валидация надевания (DOLL-04/05/08)
+function canEquip(pack, ch, dollIdx, slotPath, obj) {
+  const d = ch.dolls[dollIdx];
+  const { node, parent } = findSlot(d, slotPath);
+  if (!node) return { ok: false, why: 'Слот не найден' };
+  if (node.item && !node.item.ghost) { const o = (pack.objects || []).find(x => x.id === node.item.itemId); return { ok: false, why: 'Слот занят: ' + (o ? o.name : node.item.itemId) }; }
+  if (node.item && node.item.ghost) { const o = (pack.objects || []).find(x => x.id === node.item.itemId); return { ok: false, why: 'Занято двуручным: ' + (o ? o.name : node.item.itemId) + ' (' + node.item.ghost + ')' }; }
+  const kind = itemKind(obj);
+  const kwOk = (obj.keywords || []).some(k => node.accepts.includes('kw:' + k.name));
+  if (node.accepts.length && !node.accepts.includes(kind) && !node.accepts.includes(obj.type) && !kwOk)
+    return { ok: false, why: 'Слот принимает: ' + node.accepts.join(', ') + '; предмет: ' + kind };
+  if (node.excludeGroup) {
+    for (const e of iterItems(d)) {
+      const eo = e.node.item && !e.node.item.ghost ? pack.objects.find(o => o.id === e.node.item.itemId) : null;
+      if (eo && eo.excludeGroup === node.excludeGroup && e.path !== slotPath) return { ok: false, why: 'Группа «' + node.excludeGroup + '» уже занята: ' + eo.name };
+    }
+  }
+  // та же группа на самих слотах (шлем ИЛИ капюшон в одном head-слоте уже покрыт занятостью)
+  const depth = slotPath.split('.').length;
+  if (depth > pack.rules.maxDepth) return { ok: false, why: 'Лимит глубины ' + pack.rules.maxDepth };
+  // DOLL-08 цикл: слот, принимающий конкретно этот же предмет (id:/self), запрещён;
+  // совпадение вида (implant в implant) допустимо и ограничено лимитом глубины
+  if ((obj.grantsSlots || []).some(g => (g.accepts || []).includes('self') || (g.accepts || []).includes('id:' + obj.id)))
+    return { ok: false, why: 'Цикл: предмет породил бы слот, принимающий сам себя' };
+  // двуручное
+  if (obj.twoHanded) {
+    const sib = (parent ? parent.children : d.slots).filter(s => /^arm#\d+$/.test(s.id) && s !== node);
+    const free = sib.find(s => !s.item);
+    if (!sib.length || !free) return { ok: false, why: 'Двуручное: нужна вторая свободная рука' };
+  }
+  return { ok: true };
+}
+function findSlot(d, path) {
+  const segs = path.split('.');
+  let node = d.slots.find(s => s.id === segs[0]), parent = null;
+  for (let i = 1; i < segs.length && node; i++) { parent = node; node = (node.children || []).find(s => s.id === segs[i]); }
+  return { node, parent };
+}
+function* iterItems(d) {
+  const walk = function* (n, path) {
+    if (n.item && !n.item.ghost) yield { node: n, obj: null, path };
+    for (const c of n.children || []) yield* walk(c, path + '.' + c.id);
+  };
+  for (const s of d.slots) yield* walk(s, s.id);
+}
+function equip(pack, ch, dollIdx, slotPath, obj) {
+  const v = canEquip(pack, ch, dollIdx, slotPath, obj);
+  if (!v.ok) return v;
+  const d = ch.dolls[dollIdx];
+  const { node, parent } = findSlot(d, slotPath);
+  node.item = { itemId: obj.id };
+  // grantsSlots (DOLL-07): предмет инстанциирует дочерние слоты; ёмкость = N параллельных слотов
+  const kindCount = {};
+  node.children = [];
+  for (const g of obj.grantsSlots || []) {
+    const k = g.kind || 'slot';
+    const cap = Math.max(1, Math.min(12, g.capacity ?? 1));
+    for (let j = 0; j < cap; j++) {
+      kindCount[k] = (kindCount[k] || 0) + 1;
+      node.children.push({ id: k + '#' + kindCount[k], label: (g.label || k) + (cap > 1 ? ' ' + (j + 1) : ''), accepts: g.accepts || [], capacity: 1, excludeGroup: g.excludeGroup || '', item: null, children: [] });
+    }
+  }
+  if (obj.twoHanded) {
+    const sib = (parent ? parent.children : d.slots).filter(s => /^arm#\d+$/.test(s.id) && s !== node);
+    const free = sib.find(s => !s.item);
+    free.item = { itemId: obj.id, ghost: slotPath };
+  }
+  return { ok: true };
+}
+function unequip(ch, dollIdx, slotPath) {
+  const d = ch.dolls[dollIdx];
+  const { node } = findSlot(d, slotPath);
+  if (!node || !node.item) return;
+  if (node.item.ghost) return unequip(ch, dollIdx, node.item.ghost); // снятие призрака = снятие оригинала
+  // снять призраков, ссылающихся на этот слот или его поддерево (по всему дереву, не только верхний уровень)
+  const clearGhosts = nodes => { for (const s of nodes) { if (s.item && s.item.ghost && (s.item.ghost === slotPath || s.item.ghost.startsWith(slotPath + '.'))) s.item = null; clearGhosts(s.children || []); } };
+  clearGhosts(d.slots);
+  const removed = countItems(node);
+  node.item = null; node.children = []; // поддерево с содержимым — никаких сирот
+  return removed;
+}
+function countItems(node) { let n = node.item && !node.item.ghost ? 1 : 0; for (const c of node.children || []) n += countItems(c); return n; }
+
+/* ---------- ROST ---------- */
+function rosterInfo(pack) {
+  const chars = pack.roster.charIds.map(id => pack.characters.find(c => c.id === id)).filter(Boolean);
+  const rows = chars.map(c => ({ ch: c, calc: computeCharacter(pack, c) }));
+  const total = rows.reduce((s, r) => s + r.calc.points, 0);
+  const issues = [];
+  const L = pack.roster.limits;
+  if (L.points && total > L.points) issues.push('Превышен лимит очков: ' + total + ' / ' + L.points);
+  if (L.maxChars && chars.length > L.maxChars) issues.push('Слишком много персонажей: ' + chars.length + ' / ' + L.maxChars);
+  const cnt = {};
+  chars.forEach(c => cnt[c.profileId] = (cnt[c.profileId] || 0) + 1);
+  for (const [pid, n] of Object.entries(cnt)) if (L.maxDup && n > L.maxDup) { const p = pack.objects.find(o => o.id === pid); issues.push('Дубликаты «' + (p ? p.name : pid) + '»: ' + n + ' / ' + L.maxDup); }
+  return { rows, total, issues };
+}
+
+return { uid, clone, migrate, normalizeChar, evalExpr, SHEET_SECTIONS, WEAPON_COLUMNS, orderKeys, defaultSheetLayout, normalizeSheetLayout, effectiveSheetLayout, applyMods, computeCharacter, instDoll, canEquip, equip, unequip, findSlot, countItems, rosterInfo, itemKind, pathLabel, subX, isDice, parseDice, parseValue, valueInfo, valueText, validateValueInput, looksLikeDiceInput, rollDice };
+})();
+
+/* ============================================================
+   DATA-02: пресет 40k-mod (всё редактируемо через UI)
+   ============================================================ */
+function presetPack() {
+  const statDefs = {
+    M:  { label: 'Движение', direction: 'higherBetter', min: 0, max: 24 },
+    T:  { label: 'Стойкость', direction: 'higherBetter', min: 1, max: 12 },
+    SV: { label: 'Броня', direction: 'lowerBetter', min: 2, max: 7 },
+    W:  { label: 'Раны', direction: 'higherBetter', min: 1, max: 30 },
+    Ld: { label: 'Лидерство', direction: 'lowerBetter', min: 4, max: 10 },
+    OC: { label: 'Контроль', direction: 'higherBetter', min: 0, max: 20 },
+    WS: { label: 'Ближ. бой', direction: 'lowerBetter', min: 2, max: 6 },
+    BS: { label: 'Стрельба', direction: 'lowerBetter', min: 2, max: 6 },
+    INV:{ label: 'Инвул.', direction: 'lowerBetter', min: 2, max: 7 },
+    S:  { label: 'Сила', direction: 'higherBetter', min: 1, max: 20 },
+    STR:{ label: 'Сила (мод)', direction: 'higherBetter', min: 1, max: 20 },
+    A:  { label: 'Атаки', direction: 'higherBetter', min: 0, max: 20, defaultValue: 3 },
+    BASE:{ label: 'База', direction: 'higherBetter', format: 'text', defaultValue: '32mm' },
+  };
+  const statOrder = ['M','WS','BS','S','T','W','A','Ld','SV','BASE','OC','INV','STR'];
+  const kw = (name, aliases, params, text, grants) => ({ id: Core.uid(), name, aliases, params, text, grants: grants || [] });
+  const keywords = [
+    kw('Feel No Pain', ['FNP', 'Не чувствовать боль'], ['X'], 'Каждый раз, когда модель теряет рану, бросьте D6: при результате X+ рана игнорируется.', []),
+    kw('Sustained Hits', ['Sustained', 'Продолжительные попадания'], ['X'], 'Критическое попадание даёт X дополнительных попаданий.', []),
+    kw('Lethal Hits', ['Смертельные попадания'], [], 'Критическое попадание автоматически ранит цель.', []),
+    kw('Devastating Wounds', ['Разрушительные раны'], [], 'Критическая рана наносит смертельные раны, минуя броски брони.', []),
+    kw('Twin-linked', ['Спаренное'], [], 'Перебрасывайте броски раны этим оружием.', []),
+    kw('Rapid Fire', ['Шквальный огонь'], ['X'], 'Дополнительные X атак на половине дистанции.', []),
+    kw('Blast', ['Взрывное'], [], '+1 атака за каждые 5 моделей в целевом отряде.', []),
+    kw('Torrent', ['Поток'], [], 'Оружие попадает автоматически.', []),
+    kw('Hazardous', ['Опасное'], [], 'После стрельбы бросьте D6 за каждое такое оружие: на 1 носитель уничтожается.', []),
+    kw('Anti-X', ['Anti', 'Против'], ['X', 'Y'], 'Критическая рана против целей с кейвордом X при броске Y+.', []),
+    kw('Пробитие', ['Penetration'], ['X'], 'Улучшите пробитие (AP) этого оружия на X.', [{ target: 'stat:AP', op: 'improve', value: 'X', scope: 'weapon:self', stack: 'stack' }]),
+    kw('Пехота', ['Infantry'], [], 'Модель — пехота.', []),
+    kw('Механикус', ['Adeptus Mechanicus'], [], 'Модель принадлежит Механикус.', []),
+    kw('Кибернетика', ['Cybernetica'], [], 'Кибернетический компонент; принимается имплант-слотами.', []),
+  ];
+  const mkMod = (target, op, value, scope, cond) => ({ target, op, value, scope: scope || 'profile', cond: cond || '', stack: 'stack', priority: 0 });
+  const obj = (type, name, extra) => Object.assign({ id: Core.uid(), type, name, folder: '', keywords: [], mods: [], points: 0, text: '', deleted: false }, extra);
+  const objects = [];
+  // профили
+  const pTech = obj('profile', 'Техножрец', { folder: 'Механикус', points: 65, stats: { M: 6, T: 4, SV: 3, W: 4, Ld: 7, OC: 1, WS: 4, BS: 3, INV: 5, S: 4, STR: 4, A: 3, BASE: '32mm' }, keywords: [{ name: 'Пехота' }, { name: 'Механикус' }], text: 'Служитель Омниссии. Носитель [Кибернетика] и священных имплантов.' });
+  const pSkit = obj('profile', 'Скитарий-рейнджер', { folder: 'Механикус', points: 8, stats: { M: 6, T: 3, SV: 4, W: 1, Ld: 7, OC: 2, WS: 4, BS: 3, INV: 6, S: 3, STR: 3, A: 2, BASE: '32mm' }, keywords: [{ name: 'Пехота' }] });
+  const pMarine = obj('profile', 'Десантник', { folder: 'Адептус Астартес', points: 18, stats: { M: 6, T: 4, SV: 3, W: 2, Ld: 6, OC: 1, WS: 3, BS: 3, INV: 6, S: 4, STR: 4, A: 3, BASE: '32mm' }, keywords: [{ name: 'Пехота' }] });
+  objects.push(pTech, pSkit, pMarine);
+  // оружие
+  const wBolt = obj('weapon', 'Болтер', { points: 0, range: 24, skill: '3+', modes: [{ name: 'Стандарт', A: 2, S: 4, AP: 0, D: 1, range: 24, skill: '3+', keywords: [{ name: 'Rapid Fire', param: 1 }] }] });
+  const wPlasma = obj('weapon', 'Плазма-ган', { points: 10, range: 24, skill: '3+', modes: [
+    { name: 'Стандарт', A: 1, S: 7, AP: -2, D: 1, range: 24, skill: '3+', keywords: [{ name: 'Rapid Fire', param: 1 }] },
+    { name: 'Перегрев', A: 1, S: 8, AP: -3, D: 2, range: 24, skill: '3+', keywords: [{ name: 'Hazardous' }, { name: 'Пробитие', param: 1 }] } ] });
+  const wSword = obj('weapon', 'Силовой меч', { points: 5, range: 'ББ', skill: '3+', modes: [{ name: 'Стандарт', A: 3, S: 5, AP: -2, D: 1, skill: '3+', keywords: [] }] });
+  const wHammer = obj('weapon', 'Двуручный молот', { points: 15, twoHanded: true, range: 'ББ', skill: '4+', modes: [{ name: 'Стандарт', A: 2, S: 8, AP: -1, D: 3, skill: '4+', keywords: [{ name: 'Devastating Wounds' }] }] });
+  objects.push(wBolt, wPlasma, wSword, wHammer);
+  // абилки
+  const aStr = obj('ability', 'Благословение Омниссии', { text: '+1 к Силе носителя.', mods: [mkMod('stat:STR', 'add', 1)], tags: ['любая'] });
+  const aHit = obj('ability', 'Наводчик', { text: '+2 к броску попадания (кап применяется).', mods: [mkMod('roll:hit', 'add', 2)] });
+  objects.push(aStr, aHit);
+  // предметы
+  const iHelmet = obj('item', 'Шлем ауспекс', { itemKind: 'armor', points: 5, excludeGroup: 'head', text: '+2 к Броне (SV), только зона головы.', mods: [mkMod('stat:SV', 'add', 2, 'zone:head')] });
+  // Броня: SV меньше=лучше; «+2 Броня» = improve на 2
+  iHelmet.mods = [mkMod('stat:SV', 'improve', 2, 'zone:head')];
+  const iHood = obj('item', 'Капюшон', { itemKind: 'armor', points: 2, excludeGroup: 'head', text: 'Альтернатива шлему (та же группа «head»).', mods: [mkMod('stat:SV', 'improve', 1, 'zone:head')] });
+  const iArm = obj('item', 'Кибер-рука', { itemKind: 'implant', points: 20, keywords: [{ name: 'Кибернетика' }], text: 'SET Сила (мод) = 8. Порождает слот оружия и имплант-слоты этой руки.', mods: [mkMod('stat:STR', 'set', 8)], grantAbilities: [aStr.id],
+    grantsSlots: [ { kind: 'weapon', label: 'Оружие руки', accepts: ['weapon'], capacity: 1 }, { kind: 'implant', label: 'Имплант руки', accepts: ['implant'], capacity: 1 } ] });
+  const iImplant = obj('item', 'Миоусилитель', { itemKind: 'implant', points: 8, keywords: [{ name: 'Кибернетика' }], text: '+1 Сила (мод), только в имплант-слот руки.', mods: [mkMod('stat:STR', 'add', 1, 'zone:arm')] });
+  const iArmor = obj('item', 'Карапакс', { itemKind: 'armor', points: 4, text: 'Улучшает броню на 1.', mods: [mkMod('stat:SV', 'improve', 1)] });
+  objects.push(iHelmet, iHood, iArm, iImplant, iArmor);
+  // куклы (DOLL-02)
+  const dolls = [
+    { id: 'doll-humanoid', name: 'Гуманоид', zones: [
+      { id: 'head#1', label: 'Голова', accepts: ['armor'], capacity: 1, excludeGroup: 'head' },
+      { id: 'torso#1', label: 'Торс', accepts: ['armor'], capacity: 1 },
+      { id: 'arm#1', label: 'Рука 1', accepts: ['weapon', 'implant'], capacity: 1 },
+      { id: 'arm#2', label: 'Рука 2', accepts: ['weapon', 'implant'], capacity: 1 },
+      { id: 'leg#1', label: 'Ноги', accepts: ['armor', 'implant'], capacity: 1 },
+      { id: 'pouch#1', label: 'Подсумки', accepts: ['gear'], capacity: 2 } ] },
+    { id: 'doll-cyber', name: 'Кибернетика', zones: [
+      { id: 'arm#3', label: 'Рука 3 (доп.)', accepts: ['implant'], capacity: 1 },
+      { id: 'implant#1', label: 'Корпусный имплант', accepts: ['implant'], capacity: 1 },
+      { id: 'implant#2', label: 'Нейроимплант', accepts: ['implant'], capacity: 1 } ] },
+    { id: 'doll-gear', name: 'Снаряжение', zones: [
+      { id: 'gear#1', label: 'Подвес', accepts: ['gear'], capacity: 2 },
+      { id: 'gear#2', label: 'Рюкзак', accepts: ['gear', 'weapon'], capacity: 1 } ] },
+  ];
+  // демо-персонаж: техножрец с кибер-рукой №3
+  const ch = { id: Core.uid(), name: 'Магос Каль-7', profileId: pTech.id, dolls: dolls.map(d => Core.instDoll(d.id, d)) };
+  Core.equip({ rules: { maxDepth: 3 } }, ch, 0, 'head#1', iHelmet);
+  Core.equip({ rules: { maxDepth: 3 } }, ch, 0, 'arm#1', wBolt);
+  Core.equip({ rules: { maxDepth: 3 } }, ch, 0, 'torso#1', iArmor);
+  Core.equip({ rules: { maxDepth: 3 } }, ch, 1, 'arm#3', iArm);
+  Core.equip({ rules: { maxDepth: 3 } }, ch, 1, 'arm#3.weapon#1', wSword);
+  Core.equip({ rules: { maxDepth: 3 } }, ch, 1, 'arm#3.implant#1', iImplant);
+  return Core.migrate({ schemaVersion: 1, name: '40k-mod', statDefs, sheetLayout: { ...Core.defaultSheetLayout(), statOrder }, rules: { rollCaps: { hit: 1, wound: 1, save: 1 }, maxDepth: 3 }, keywords, objects, dolls, characters: [ch], roster: { charIds: [ch.id], limits: { points: 200, maxChars: 5, maxDup: 3 } }, savedViews: [] });
+}
+
+/* ============================================================
+   UI — состояние, история, автосохранение (DATA-03)
+   ============================================================ */
+const LS_KEY = 'recruit-forge-v2';
+const UI_KEY = 'recruit-forge-ui';
+let pack, undoStack = [], redoStack = [], page = 'base', curCharId = null, curDoll = 0, selPalItem = null, palQ = '';
+let filters = { q: '', type: '', kw: '', stat: '', statOp: '>=', statVal: '' };
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const safeName = s => String(s || 'export').replace(/[\\/:*?"<>|]+/g, '_').trim() || 'export';
+
+function load() {
+  try { const raw = localStorage.getItem(LS_KEY); if (raw) { pack = Core.migrate(JSON.parse(raw)); } else pack = presetPack(); } catch (e) { console.warn(e); pack = presetPack(); }
+  try {
+    const ui = JSON.parse(localStorage.getItem(UI_KEY) || '{}');
+    if (ui.page && PAGES.some(p => p[0] === ui.page)) page = ui.page;
+    if (ui.curCharId && pack.characters.some(c => c.id === ui.curCharId)) curCharId = ui.curCharId;
+    if (ui.baseView === 'cards' || ui.baseView === 'table') baseView = ui.baseView;
+  } catch (e) { }
+}
+function saveUI() { try { localStorage.setItem(UI_KEY, JSON.stringify({ page, curCharId, baseView })); } catch (e) { } }
+function save() { try { localStorage.setItem(LS_KEY, JSON.stringify(pack)); $('#ft-status').textContent = 'Сохранено ' + new Date().toLocaleTimeString(); } catch (e) { toast('Не удалось сохранить: ' + e.message, true); } }
+function commit(label, fn) {
+  undoStack.push({ label, snap: JSON.stringify(pack) });
+  if (undoStack.length > 100) undoStack.shift();
+  redoStack = [];
+  fn();
+  save(); render();
+}
+function undo() { const u = undoStack.pop(); if (!u) return toast('Нечего отменять'); redoStack.push({ label: u.label, snap: JSON.stringify(pack) }); pack = Core.migrate(JSON.parse(u.snap)); save(); render(); toast('Отменено: ' + u.label); }
+function redo() { const r = redoStack.pop(); if (!r) return toast('Нечего повторять'); undoStack.push({ label: r.label, snap: JSON.stringify(pack) }); pack = Core.migrate(JSON.parse(r.snap)); save(); render(); toast('Повтор: ' + r.label); }
+function toast(msg, bad) { const box = $('#toasts'); while (box.children.length >= 4) box.firstChild.remove(); const t = document.createElement('div'); t.className = 'toast' + (bad ? ' bad' : ''); t.textContent = msg; box.appendChild(t); setTimeout(() => t.remove(), 3500); }
+const alive = () => pack.objects.filter(o => !o.deleted);
+const byId = id => pack.objects.find(o => o.id === id);
+
+/* ---------- KW-02: автолинковка [Кейворд (X)] и по алиасам ---------- */
+function linkText(text) {
+  let html = esc(text || '');
+  html = html.replace(/\[([^\[\]]+?)\s*\(([^()]+)\)\]|\[([^\[\]]+)\]/g, (m, n1, p, n2) => {
+    const name = (n1 || n2 || '').trim(); const param = p ? p.trim() : '';
+    return `<button class="kw" data-kw="${esc(name)}" data-param="${esc(param)}">${esc(name)}${param ? ' (' + esc(param) + ')' : ''}</button>`;
+  });
+  const defs = [...pack.keywords].sort((a, b) => b.name.length - a.name.length);
+  for (const d of defs) for (const nm of [d.name, ...(d.aliases || [])]) {
+    if (nm.length < 4) continue;
+    // без lookbehind: совместимо со старыми Safari (иначе RegExp бросал исключение и рендер падал)
+    const re = new RegExp('(^|[^\\w>«])(' + nm.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')(?![\\w<])', 'gi');
+    html = html.replace(re, (m, pre, g, off) => {
+      // не линковать внутри уже созданных тегов
+      const before = html.slice(0, off); if ((before.match(/<button/g) || []).length > (before.match(/<\/button>/g) || []).length) return m;
+      return pre + `<button class="kw" data-kw="${esc(d.name)}" data-param="">${g}</button>`;
+    });
+  }
+  return html;
+}
+function kwDef(name) { const n = name.toLowerCase(); return pack.keywords.find(k => k.name.toLowerCase() === n || (k.aliases || []).some(a => a.toLowerCase() === n)); }
+function kwChip(k) { return `<button class="chip" data-kw="${esc(k.name)}" data-param="${esc(k.param ?? '')}">${esc(k.name)}${k.param != null && k.param !== '' ? ' (' + esc(k.param) + ')' : ''}</button>`; }
+
+/* ---------- WM: оконный менеджер — перетаскивание, стек, каскад ---------- */
+const WM = {
+  wins: new Map(), z: 100, cascade: 0,
+  open(key, title, html, opts = {}) {
+    let w = this.wins.get(key);
+    if (w) { w.body.innerHTML = html; this.focus(key); this.clamp(w); if (opts.onUpdate) opts.onUpdate(w); return w; }
+    const el = document.createElement('div'); el.className = 'win'; el.dataset.key = key;
+    el.innerHTML = `<div class="win-title"><span class="wt-text">${esc(title)}</span>
+      <button class="sm" data-wmin title="Свернуть">–</button>
+      <button class="sm" data-wmax title="Развернуть">▢</button>
+      <button class="sm danger" data-wclose title="Закрыть">✕</button></div>
+      <div class="win-body">${html}</div>`;
+    document.body.appendChild(el);
+    w = { key, el, body: el.querySelector('.win-body'), titleEl: el.querySelector('.wt-text'), title, min: false, max: false };
+    this.wins.set(key, w);
+    // каскад: каждое новое окно со сдвигом, чтобы не перекрывать предыдущие полностью
+    const n = this.cascade++ % 8;
+    const bw = Math.min(opts.width || 380, innerWidth - 24);
+    el.style.width = bw + 'px';
+    let x = (opts.x ?? 60) + n * 28, y = (opts.y ?? 70) + n * 24;
+    el.style.left = x + 'px'; el.style.top = y + 'px';
+    this.clamp(w); this.focus(key);
+    // фокус по клику
+    el.addEventListener('pointerdown', () => this.focus(key));
+    // перетаскивание за заголовок
+    const bar = el.querySelector('.win-title');
+    bar.addEventListener('pointerdown', e => {
+      if (e.target.closest('button')) return;
+      if (w.max) return;
+      e.preventDefault();
+      const r = el.getBoundingClientRect();
+      const dx = e.clientX - r.left, dy = e.clientY - r.top;
+      const move = ev => { el.style.left = (ev.clientX - dx) + 'px'; el.style.top = (ev.clientY - dy) + 'px'; this.clamp(w); };
+      const up = () => { removeEventListener('pointermove', move); removeEventListener('pointerup', up); };
+      addEventListener('pointermove', move); addEventListener('pointerup', up);
+    });
+    bar.addEventListener('dblclick', e => { if (!e.target.closest('button')) this.toggleMax(key); });
+    el.querySelector('[data-wclose]').onclick = () => this.close(key);
+    el.querySelector('[data-wmin]').onclick = () => this.toggleMin(key);
+    el.querySelector('[data-wmax]').onclick = () => this.toggleMax(key);
+    this.bar();
+    return w;
+  },
+  clamp(w) {
+    const el=w.el; const vw=innerWidth, vh=innerHeight;
+    let r=el.getBoundingClientRect();
+    if(r.width>vw-16){ el.style.width=(vw-16)+'px'; r=el.getBoundingClientRect(); }
+    if(!w.min && r.height>vh-16){ el.style.height=(vh-16)+'px'; r=el.getBoundingClientRect(); }
+    let x=parseFloat(el.style.left)||0, y=parseFloat(el.style.top)||0;
+    x=Math.max(8,Math.min(x,vw-r.width-8)); y=Math.max(8,Math.min(y,vh-r.height-8));
+    el.style.left=x+'px'; el.style.top=y+'px';
+  },
+  focus(key) {
+    const w = this.wins.get(key); if (!w) return;
+    w.el.style.zIndex = ++this.z;
+    for (const x of this.wins.values()) x.el.classList.toggle('focused', x === w);
+    if (w.min) this.toggleMin(key);
+    this.bar();
+  },
+  close(key) { const w = this.wins.get(key); if (!w) return; w.el.remove(); this.wins.delete(key); this.bar(); },
+  closeTop() {
+    let top = null;
+    for (const w of this.wins.values()) if (!top || +w.el.style.zIndex > +top.el.style.zIndex) top = w;
+    if (top) this.close(top.key);
+    return !!top;
+  },
+  toggleMin(key) { const w = this.wins.get(key); w.min = !w.min; w.el.classList.toggle('minimized', w.min); this.bar(); },
+  toggleMax(key) {
+    const w = this.wins.get(key); w.max = !w.max;
+    if (w.max) { w.saved = { l: w.el.style.left, t: w.el.style.top, w: w.el.style.width, h: w.el.style.height }; }
+    else if (w.saved) { w.el.style.left = w.saved.l; w.el.style.top = w.saved.t; w.el.style.width = w.saved.w; w.el.style.height = w.saved.h; }
+    w.el.classList.toggle('maximized', w.max); this.bar();
+  },
+  bar() { // панель открытых окон в футере
+    const b = $('#winbar'); if (!b) return;
+    b.innerHTML = (this.wins.size ? '<button id="wb-tile" title="Разложить окна без наложений">▦</button><button id="wb-closeall" title="Закрыть все окна">✕ все</button>' : '') + [...this.wins.values()].map(w => `<button data-wfocus="${esc(w.key)}" class="${w.el.classList.contains('focused') ? 'on' : ''}" title="${esc(w.title)}">${w.min ? '▸ ' : ''}${esc(w.title)}</button>`).join('');
+    b.querySelectorAll('[data-wfocus]').forEach(btn => btn.onclick = () => this.focus(btn.dataset.wfocus));
+    const tl = b.querySelector('#wb-tile'); if (tl) tl.onclick = () => this.tile();
+    const ca = b.querySelector('#wb-closeall'); if (ca) ca.onclick = () => { for (const k of [...this.wins.keys()]) this.close(k); };
+  },
+  reflow() { for (const w of this.wins.values()) this.clamp(w); },
+  tile() { // раскладка сеткой без наложений
+    const ws = [...this.wins.values()].filter(w => !w.min);
+    const n = ws.length; if (!n) return;
+    const cols = Math.ceil(Math.sqrt(n)), rows = Math.ceil(n / cols);
+    const cw = (innerWidth - 16) / cols, ch = (innerHeight - 100) / rows;
+    ws.forEach((w, i) => {
+      w.max = false; w.el.classList.remove('maximized');
+      w.el.style.left = (8 + (i % cols) * cw) + 'px';
+      w.el.style.top = (52 + Math.floor(i / cols) * ch) + 'px';
+      w.el.style.width = Math.max(280, cw - 8) + 'px';
+      w.el.style.height = Math.max(120, ch - 8) + 'px';
+    });
+  }
+};
+addEventListener('resize', () => WM.reflow());
+function hidePop() { /* совместимость: окна не закрываются кликом мимо — только ✕ или Esc */ }
+
+/* ---------- KW-03: окно кейворда с историей «назад» ---------- */
+const kwHistory = new Map(); // key -> stack
+function openKw(name, param, x, y) {
+  const d = kwDef(name);
+  if (!d) return toast('Кейворд не найден: ' + name, true);
+  const key = 'kw:' + d.name.toLowerCase();
+  const hist = kwHistory.get(key) || [];
+  const last = hist[hist.length - 1];
+  if (!last || last.name !== name || last.param !== param) hist.push({ name, param });
+  kwHistory.set(key, hist);
+  renderKwWin(d, name, param, key, x, y);
+}
+function renderKwWin(d, name, param, key, x, y) {
+  const hist = kwHistory.get(key) || [];
+  const p = param !== '' && param != null ? param : (d.params?.length ? d.params[0] : '');
+  const uses = alive().filter(o => (o.keywords || []).some(k => k.name.toLowerCase() === d.name.toLowerCase()) || (o.modes || []).some(md => (md.keywords || []).some(k => k.name.toLowerCase() === d.name.toLowerCase())) || String(o.text || '').toLowerCase().includes(d.name.toLowerCase()));
+  const html = `
+    ${hist.length > 1 ? '<button class="sm" data-kwback="' + esc(key) + '">← Назад</button>' : ''}
+    <h4>${esc(d.name)}${param !== '' && param != null ? ' (' + esc(param) + ')' : ''}</h4>
+    ${d.aliases?.length ? `<div class="mut">Алиасы: ${esc(d.aliases.join(', '))}</div>` : ''}
+    <div style="margin:6px 0">${linkText(Core.subX(d.text, p))}</div>
+    <div class="mut" style="font-size:11px">Где используется: ${uses.length ? uses.slice(0, 8).map(o => `<button class="kw" data-obj="${o.id}">${esc(o.name)}</button>`).join(', ') : 'нигде'}</div>
+    <div class="prow" style="display:flex;gap:6px;margin-top:8px"><button class="sm" data-kwcard="${esc(d.name)}">Открыть карточку</button></div>`;
+  const w = WM.open(key, 'Кейворд: ' + d.name + (param !== '' && param != null ? ' (' + param + ')' : ''), html, { x: x != null ? x + 12 : undefined, y: y != null ? y + 8 : undefined });
+  w.titleEl.textContent = 'Кейворд: ' + d.name + (param !== '' && param != null ? ' (' + param + ')' : '');
+}
+function openTrace(title, trace, x, y, extra='') {
+  const rows = trace.map(t => `<div class="trace-row${t.rejected ? ' rej' : ''}">
+    <span class="src">${t.objId ? `<button class="kw" data-obj="${t.objId}">${esc(t.source)}</button>` : esc(t.source)}</span>
+    <span class="mono">${esc(t.op)}${t.value != null ? ' ' + esc(Core.valueText(t.value)) : ''}</span>
+    <span class="mono ${t.delta > 0 ? 'ok' : t.delta < 0 ? 'bad' : 'mut'}">${t.delta != null ? (t.delta > 0 ? '+' : '') + t.delta : ''}</span>
+    ${t.rejected || t.reason ? `<span class="bad" style="font-size:11px">${esc(t.reason || 'отклонён')}</span>` : ''}</div>`).join('');
+  return WM.open('trace:' + title, 'Трассировка: ' + title, rows + extra, { x: x != null ? x + 12 : undefined, y: y != null ? y + 8 : undefined, width: 440 });
+}
+function diceRollHtml(value, res){
+  return `<div class="dice-result"><div class="mut">Выражение</div><div class="mono">${esc(res.text)}</div><div class="dice-total">${esc(res.total)}</div>${res.rolls.map(r=>`<div><b>${esc(r.label)}</b>: ${r.values.map(v=>`<span class="mono">${esc(v)}</span>`).join(', ')}${r.values.length>1?` <span class="mut">Σ ${esc(r.sum)}</span>`:''}</div>`).join('')}<div class="frow"><button class="pri sm" data-diceroll="${esc(value)}">🎲 Бросить ещё раз</button></div></div>`;
+}
+function openDiceRoll(value){ const res=Core.rollDice(value); WM.open('dice:'+value, 'Бросок '+value, diceRollHtml(value,res), {width:360}); }
+function openObjCard(id, x, y) {
+  const o = byId(id); if (!o) return;
+  const html = `<h4>${esc(o.name)} <span class="badge ${o.type}">${o.type}</span></h4>
+    <div>${linkText(o.text)}</div>
+    ${(o.keywords || []).map(kwChip).join('')}
+    ${(o.mods || []).length ? '<div class="mut" style="margin-top:6px">' + o.mods.map(m => esc(modLabel(m))).join('<br>') + '</div>' : ''}
+    <div class="prow" style="display:flex;gap:6px;margin-top:8px"><button class="sm" data-editobj="${o.id}">Редактировать</button></div>`;
+  WM.open('obj:' + id, o.name, html, { x: x != null ? x + 12 : undefined, y: y != null ? y + 8 : undefined });
+}
+function modLabel(m) { return `${m.target} → ${m.op} ${Core.valueText(m.value)}${m.scope && m.scope !== 'profile' ? ' [' + m.scope + ']' : ''}${m.cond ? ' если ' + m.cond : ''}`; }
+
+/* ---------- редакторы: каждое открытие — отдельное окно WM ---------- */
+let editorSeq = 0;
+function modal(html, onOpen) {
+  const key = 'editor:' + (++editorSeq);
+  const w = WM.open(key, 'Редактор', html, { width: 780 });
+  w.el.classList.add('editor');
+  const content = w.body;
+  const h3 = content.querySelector('h3');
+  if (h3) { w.title = h3.textContent; w.titleEl.textContent = h3.textContent; WM.bar(); }
+  if (onOpen) onOpen(content);
+  WM.clamp(w);
+  return w;
+}
+function closeModal() { // закрыть самый верхний редактор (клик по кнопке уже сфокусировал его окно)
+  let top = null;
+  for (const w of WM.wins.values()) if (w.key.startsWith('editor:') && (!top || +w.el.style.zIndex > +top.el.style.zIndex)) top = w;
+  if (top) WM.close(top.key);
+}
+
+/* ---------- навигация ---------- */
+const PAGES = [['base', 'База'], ['keywords', 'Кейворды'], ['char', 'Персонаж'], ['dolls', 'Куклы'], ['roster', 'Ростер'], ['settings', 'Пак']];
+function render() {
+  saveUI();
+  const u = $('#btn-undo'), r = $('#btn-redo');
+  u.disabled = !undoStack.length; r.disabled = !redoStack.length;
+  u.title = undoStack.length ? 'Отменить: ' + undoStack[undoStack.length - 1].label + ' (Ctrl+Z)' : 'Нечего отменять';
+  r.title = redoStack.length ? 'Повторить: ' + redoStack[redoStack.length - 1].label + ' (Ctrl+Y)' : 'Нечего повторять';
+  for (const w of WM.wins.values()) {
+    if (w.key.startsWith('obj:')) { const o = byId(w.key.slice(4)); if (!o || o.deleted) WM.close(w.key); else { const html = `<h4>${esc(o.name)} <span class="badge ${o.type}">${o.type}</span></h4><div>${linkText(o.text)}</div>${(o.keywords || []).map(kwChip).join('')}${(o.mods || []).length ? '<div class="mut" style="margin-top:6px">' + o.mods.map(m => esc(modLabel(m))).join('<br>') + '</div>' : ''}<div class="prow" style="display:flex;gap:6px;margin-top:8px"><button class="sm" data-editobj="${o.id}">Редактировать</button></div>`; w.body.innerHTML = html; w.titleEl.textContent = o.name; } }
+  }
+  $('#nav').innerHTML = PAGES.map(([id, t]) => `<button data-page="${id}" class="${page === id ? 'on' : ''}">${t}</button>`).join('');
+  const m = $('#main');
+  ({ base: renderBase, keywords: renderKeywords, char: renderChar, dolls: renderDolls, roster: renderRoster, settings: renderSettings }[page])(m);
+  wrapTables(m); scheduleFit();
+}
+
+/* ============================================================
+   BST — бестиарий/база: поиск, фильтры, карточки/таблица
+   ============================================================ */
+function baseFiltered() {
+  let list = alive();
+  if (filters.type) list = list.filter(o => o.type === filters.type);
+  if (filters.q) { const q = filters.q.toLowerCase(); list = list.filter(o => (o.name + ' ' + (o.text || '') + ' ' + (o.keywords || []).map(k => k.name).join(' ') + ' ' + (o.modes || []).map(m => (m.keywords || []).map(k => k.name).join(' ')).join(' ')).toLowerCase().includes(q)); }
+  if (filters.kw) list = list.filter(o => (o.keywords || []).some(k => k.name === filters.kw) || (o.modes || []).some(m => (m.keywords || []).some(k => k.name === filters.kw)));
+  if (filters.stat && filters.statVal !== '') {
+    const v = parseFloat(filters.statVal);
+    list = list.filter(o => {
+      let val = o.stats?.[filters.stat];
+      if (val == null && o.modes) { const nums=o.modes.map(m=>Core.valueInfo(m[filters.stat]).mean).filter(Number.isFinite); val=nums.length?Math.max(...nums):null; }
+      if (val == null) return false; val=Core.valueInfo(val).mean; if(!Number.isFinite(val)) return false;
+      return { '>=': val >= v, '<=': val <= v, '=': val === v, '>': val > v, '<': val < v }[filters.statOp];
+    });
+  }
+  return list;
+}
+let baseView = 'cards';
+function renderBase(m) {
+  const list = baseFiltered();
+  const statOpts = ['S', 'A', 'AP', 'D', ...Object.keys(pack.statDefs)].filter((v, i, a) => a.indexOf(v) === i);
+  m.innerHTML = `
+  <h2>База / Бестиарий</h2>
+  <div class="toolbar">
+    <input id="f-q" placeholder="Поиск: имя, кейворды, текст…" value="${esc(filters.q)}" style="width:220px">
+    <select id="f-type"><option value="">Все типы</option>${['profile', 'weapon', 'ability', 'item'].map(t => `<option ${filters.type === t ? 'selected' : ''} value="${t}">${{ profile: 'Профили', weapon: 'Оружие', ability: 'Абилки', item: 'Предметы' }[t]}</option>`).join('')}</select>
+    <select id="f-kw"><option value="">Все кейворды</option>${pack.keywords.map(k => `<option ${filters.kw === k.name ? 'selected' : ''}>${esc(k.name)}</option>`).join('')}</select>
+    <select id="f-stat"><option value="">Стат…</option>${statOpts.map(s => `<option ${filters.stat === s ? 'selected' : ''}>${s}</option>`).join('')}</select>
+    <select id="f-op">${['>=', '<=', '=', '>', '<'].map(o => `<option ${filters.statOp === o ? 'selected' : ''}>${o}</option>`).join('')}</select>
+    <input id="f-val" type="number" style="width:64px" value="${esc(filters.statVal)}" placeholder="N">
+    <button class="sm" id="f-reset" title="Сбросить все фильтры">✕ Сброс</button>
+    <button class="sm" id="f-save" title="Сохранённые виды">☆ Вид</button>
+    <select id="f-views"><option value="">Виды…</option>${(pack.savedViews || []).map((v, i) => `<option value="${i}">${esc(v.name)}</option>`).join('')}</select>
+    <span class="hspace"></span>
+    <button class="sm" id="v-toggle">${baseView === 'cards' ? '☰ Таблица' : '▦ Карточки'}</button>
+    <button class="pri" id="add-obj">+ Объект</button>
+  </div>
+  <div class="toolbar">
+    ${['weapon', 'ability', 'profile', 'item', 'implant'].map(t => `<button class="sm" data-master="${t}">Мастер: ${{ weapon: 'Оружие', ability: 'Абилка', profile: 'Профиль', item: 'Предмет', implant: 'Имплант' }[t]}</button>`).join('')}
+    <span class="mut">Найдено: <b id="f-count">${list.length}</b></span>
+  </div>
+  <div id="base-list">${list.length ? (baseView === 'cards' ? `<div class="grid cards">${list.map(objCard).join('')}</div>` : objTable(list)) : '<div class="empty">Ничего не найдено</div>'}</div>`;
+  const upd = () => renderBase(m);
+  const drawList = () => { const l = baseFiltered(); $('#f-count').textContent = l.length; $('#base-list').innerHTML = l.length ? (baseView === 'cards' ? `<div class="grid cards">${l.map(objCard).join('')}</div>` : objTable(l)) : '<div class="empty">Ничего не найдено</div>'; };
+  $('#f-q').oninput = e => { filters.q = e.target.value; drawList(); };
+  $('#f-type').onchange = e => { filters.type = e.target.value; upd(); };
+  $('#f-kw').onchange = e => { filters.kw = e.target.value; upd(); };
+  $('#f-stat').onchange = e => { filters.stat = e.target.value; upd(); };
+  $('#f-op').onchange = e => { filters.statOp = e.target.value; upd(); };
+  $('#f-val').oninput = e => { filters.statVal = e.target.value; drawList(); };
+  $('#f-reset').onclick = () => { filters = { q: '', type: '', kw: '', stat: '', statOp: '>=', statVal: '' }; upd(); };
+  $('#f-save').onclick = () => { const name = prompt('Имя вида:'); if (name) commit('Вид ' + name, () => { pack.savedViews = pack.savedViews || []; pack.savedViews.push({ name, filters: { ...filters } }); }); };
+  $('#f-views').onchange = e => { const v = pack.savedViews?.[e.target.value]; if (v) { filters = { ...v.filters }; upd(); } };
+  $('#v-toggle').onclick = () => { baseView = baseView === 'cards' ? 'table' : 'cards'; upd(); };
+  $('#add-obj').onclick = () => objForm();
+}
+function objCard(o) {
+  const typeRu = { profile: 'Профиль', weapon: 'Оружие', ability: 'Абилка', item: 'Предмет' }[o.type];
+  return `<div class="card obj">
+    <h4><button class="kw" data-obj="${o.id}" style="font-size:13px;text-decoration:none;color:var(--tx)">${esc(o.name)}</button> <span class="badge ${o.type}">${typeRu}</span></h4>
+    <div class="meta">${esc(o.folder || '—')}${o.points ? ' · ' + o.points + ' очк.' : ''}${o.itemKind ? ' · ' + esc(o.itemKind) : ''}${o.twoHanded ? ' · двуручное' : ''}</div>
+    ${o.stats ? `<div class="mono" style="font-size:11px;margin-bottom:4px">${Object.entries(o.stats).map(([k, v]) => esc(k + ' ' + Core.valueText(v))).join(' · ')}</div>` : ''}
+    ${o.modes ? `<div class="mono" style="font-size:11px;margin-bottom:4px">${o.modes.map(md => `${esc(md.name)}: A${esc(Core.valueText(md.A))} S${esc(Core.valueText(md.S))} AP${esc(Core.valueText(md.AP))} D${esc(Core.valueText(md.D))}`).join('<br>')}</div>` : ''}
+    <div class="txt">${linkText(o.text)}</div>
+    <div>${(o.keywords || []).map(kwChip).join('')}</div>
+    ${(o.mods || []).length ? `<details><summary>Модификаторы (${o.mods.length})</summary><div class="mut" style="font-size:11px">${o.mods.map(md => esc(modLabel(md))).join('<br>')}</div></details>` : ''}
+    <div style="margin-top:8px;display:flex;gap:5px">
+      <button class="sm" data-editobj="${o.id}">Править</button>
+      <button class="sm" data-dupobj="${o.id}">⧉ Копия</button>
+      <button class="sm" data-varobj="${o.id}">Вариант</button>
+      <button class="sm danger" data-delobj="${o.id}">✕</button>
+    </div></div>`;
+}
+function objTable(list) {
+  return `<table><tr><th>Имя</th><th>Тип</th><th>Папка</th><th>Очки</th><th>Кейворды</th><th></th></tr>
+  ${list.map(o => `<tr><td><button class="kw" data-obj="${o.id}">${esc(o.name)}</button></td><td>${o.type}</td><td>${esc(o.folder || '')}</td><td>${o.points || 0}</td><td>${(o.keywords || []).map(kwChip).join('')}</td>
+  <td style="white-space:nowrap"><button class="sm" data-editobj="${o.id}">Править</button> <button class="sm" data-dupobj="${o.id}">⧉</button> <button class="sm danger" data-delobj="${o.id}">✕</button></td></tr>`).join('')}</table>`;
+}
+
+/* ---------- TPL: форма объекта (данные отделены от вида) ---------- */
+const TYPE_RU = { profile: 'Профиль', weapon: 'Оружие', ability: 'Абилка', item: 'Предмет' };
+/* общий ряд модификатора — используется редактором объектов и редактором кейвордов */
+function modTargets() { return ['stat:A', 'stat:AP', 'stat:D', 'stat:S', 'stat:STR', ...Object.keys(pack.statDefs).map(k => 'stat:' + k), 'roll:hit', 'roll:wound', 'roll:save'].filter((v, i, a) => a.indexOf(v) === i); }
+const MOD_SCOPES = ['profile', 'weapon:self', 'zone:head', 'zone:torso', 'zone:arm', 'zone:leg', 'zone:pouch', 'zone:implant', 'zone:gear', 'zone:weapon'];
+function modRowHtml(m, i, targets) {
+  const tg = targets.includes(m.target) ? targets : [m.target, ...targets]; // неизвестная цель не теряется при правке
+  const sc = MOD_SCOPES.includes(m.scope) ? MOD_SCOPES : [m.scope || 'profile', ...MOD_SCOPES];
+  return `<div class="modrow" data-mi="${i}">
+    <select class="m-target">${tg.map(t => `<option ${m.target === t ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select>
+    <span class="mut">→</span>
+    <select class="m-op">${['set', 'add', 'mul', 'improve', 'worsen'].map(t => `<option ${m.op === t ? 'selected' : ''}>${t}</option>`).join('')}</select>
+    <input class="m-val" style="width:70px" value="${esc(m.value)}" placeholder="число / D6+1 / Expr">
+    <select class="m-scope">${sc.map(t => `<option ${m.scope === t ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select>
+    <input class="m-cond" style="width:140px" value="${esc(m.cond || '')}" placeholder='условие: has("Пехота")'>
+    <select class="m-stack">${['stack', 'unique', 'highest'].map(t => `<option ${m.stack === t ? 'selected' : ''}>${t}</option>`).join('')}</select>
+    <input class="m-prio" type="number" style="width:48px" value="${m.priority || 0}" title="приоритет SET">
+    <button class="sm danger m-del">✕</button></div>`;
+}
+function readModRowEl(r) {
+  const val = r.querySelector('.m-val').value;
+  return { target: r.querySelector('.m-target').value, op: r.querySelector('.m-op').value, value: val.trim() === '' || isNaN(+val) ? val : +val, scope: r.querySelector('.m-scope').value, cond: r.querySelector('.m-cond').value, stack: r.querySelector('.m-stack').value, priority: +r.querySelector('.m-prio').value || 0 };
+}
+function objForm(existing, presetType, asVariant) {
+  const o = existing ? Core.clone(existing) : { id: Core.uid(), type: presetType || 'weapon', name: '', folder: '', points: 0, text: '', keywords: [], mods: [], deleted: false };
+  if (presetType === 'implant') { o.type = 'item'; o.itemKind = 'implant'; }
+  if (asVariant) { o.id = Core.uid(); o.name = o.name + ' (вариант)'; o.variantOf = existing.id; }
+  const isEdit = !!existing && !asVariant;
+  const targets = modTargets();
+  const modRow = (m, i) => modRowHtml(m, i, targets);
+  const kwEditor = () => `<div id="kw-chips">${o.keywords.map((k, i) => `<span class="chip">${esc(k.name)}${k.param != null && k.param !== '' ? ' (' + esc(k.param) + ')' : ''} <span class="x" data-kwrm="${i}">✕</span></span>`).join('')}</div>
+    <div class="frow"><input list="kw-dict" id="kw-add-name" placeholder="Кейворд…"><input id="kw-add-param" placeholder="X" style="width:50px;flex:none"><button class="sm" id="kw-add">+ Кейворд</button></div>
+    <datalist id="kw-dict">${pack.keywords.map(k => `<option>${esc(k.name)}</option>`).join('')}</datalist>`;
+  modal(`
+    <h3>${isEdit ? 'Правка' : 'Новый'}: ${TYPE_RU[o.type]}${asVariant ? ' (вариант)' : ''}</h3>
+    <div class="frow"><label>Имя</label><input type="text" id="o-name" value="${esc(o.name)}"></div>
+    <div class="frow"><label>Тип</label><select id="o-type">${Object.entries(TYPE_RU).map(([t, r]) => `<option value="${t}" ${o.type === t ? 'selected' : ''}>${r}</option>`).join('')}</select>
+      <label style="min-width:auto">Папка/фракция</label><input type="text" id="o-folder" value="${esc(o.folder)}"><label style="min-width:auto">Очки</label><input type="number" id="o-points" style="width:70px;flex:none" value="${o.points || 0}"></div>
+    <div id="type-fields"></div>
+    <div class="frow" style="align-items:flex-start"><label>Текст правила</label><textarea id="o-text" rows="2">${esc(o.text)}</textarea></div>
+    <h3>Кейворды</h3><div id="kw-editor">${kwEditor()}</div>
+    <h3>Модификаторы <button class="sm" id="mod-add">+ Мод</button></h3><div id="mod-list">${o.mods.map(modRow).join('')}</div>
+    <div class="frow" style="margin-top:12px"><button class="pri" id="o-save">Сохранить</button><button id="o-cancel">Отмена</button>
+    <span class="hspace"></span><span class="mut" id="o-preview-hint">Предпросмотр — на манекене в «Персонаж»</span></div>
+  `, root => {
+    const $ = s => root.querySelector(s);
+    // абилки: профиль носит свои (abilities), оружие/предмет раздают носителя (grantAbilities)
+    const abField = () => {
+      const t = $('#o-type').value;
+      if (t === 'ability') return '';
+      const list = alive().filter(x => x.type === 'ability');
+      if (!list.length) return '';
+      const key = t === 'profile' ? 'abilities' : 'grantAbilities';
+      const sel = new Set(o[key] || []);
+      return `<h3>${t === 'profile' ? 'Абилки профиля' : 'Даёт абилки носителю'}</h3>
+      <div class="abpick">${list.map(a => `<label><input type="checkbox" class="ab-pick" value="${esc(a.id)}" ${sel.has(a.id) ? 'checked' : ''}> ${esc(a.name)}</label>`).join('')}</div>`;
+    };
+    const readAbilities = () => { const boxes = root.querySelectorAll('.ab-pick'); if (!boxes.length || o.type === 'ability') return; const key = o.type === 'profile' ? 'abilities' : 'grantAbilities'; o[key] = [...boxes].filter(i => i.checked).map(i => i.value); };
+    const readStats = () => {
+      const ins = root.querySelectorAll('.p-stat'); if (!ins.length) return true;
+      const next={}; let bad='';
+      ins.forEach(i=>{ const r=Core.validateValueInput(i.value,true); i.classList.toggle('invalid',!r.ok); i.title=r.ok?'':r.error; if(!r.ok&&!bad) bad=(i.dataset.k||'')+': '+r.error; else if(r.ok) next[i.dataset.k]=Core.isDice(r.value)?r.value.text:r.value; });
+      if(bad){ toast(bad,true); return false; } o.stats=next; return true;
+    };
+    const readProfileTexts = () => { if($('#o-loadout')) o.loadout=$('#o-loadout').value; if($('#o-upgrades')) o.upgrades=$('#o-upgrades').value; };
+    const bindValueHints = () => { root.querySelectorAll('.p-stat,.md-f').forEach(i=>{ i.oninput=()=>{ const r=Core.validateValueInput(i.value,true); i.classList.toggle('invalid',!r.ok); i.title=r.ok?'Число, D3/D6/3D6 или текстовая метка':r.error; }; }); };
+    const typeFields = () => {
+      const t = $('#o-type').value; const tf = $('#type-fields');
+      if (t === 'profile') {
+        tf.innerHTML = `<h3>Характеристики</h3><div class="field-hint">Число или кубики: D3, D6, 3D6, 2D6+1. Для текстовых полей (например Base) можно указать 32mm. Порядок и видимость — в «Конструкторе карточки».</div><div class="frow">${Core.orderKeys(Object.keys(pack.statDefs),pack.sheetLayout?.statOrder).map(k => `<label style="min-width:auto" title="${esc(pack.statDefs[k].label||k)}">${esc(k)}</label><input class="p-stat" data-k="${esc(k)}" type="text" list="rf-dice-values" style="width:76px;flex:none" value="${esc(Core.valueText(o.stats?.[k] ?? pack.statDefs[k].defaultValue ?? pack.statDefs[k].min ?? 0))}">`).join('')}</div>
+        <div class="frow" style="align-items:flex-start"><label>Стартовое снаряжение</label><textarea id="o-loadout" rows="2" placeholder="Например: bolt pistol, master-crafted boltgun, Astartes chainsword…">${esc(o.loadout||'')}</textarea></div>
+        <div class="frow" style="align-items:flex-start"><label>Улучшения</label><textarea id="o-upgrades" rows="2" placeholder="Например: Chapter Command: Chapter Master…">${esc(o.upgrades||'')}</textarea></div>`;
+        bindValueHints();
+      }
+      else if (t === 'weapon') {
+        o.modes = o.modes || [{ name: 'Стандарт', A: 1, S: 4, AP: 0, D: 1, range: 24, type: '', skill: '3+', keywords: [] }];
+        tf.innerHTML = `<h3>Режимы оружия</h3><div class="field-hint">A (атаки), S (сила), AP и D (урон) принимают числа и кубики: D3, D6, 3D6, D6+1. «Тип» — например Pistol 1, Rapid Fire 2, Melee, Grenade D6. Способности режима — через запятую, параметр после двоеточия: Rapid Fire:1, Blast.</div><div id="modes">${o.modes.map((md, i) => `<div class="modrow" data-mode="${i}">
+          <input class="md-name" style="width:100px" value="${esc(md.name)}" placeholder="Режим">
+          <label style="min-width:auto" class="mut">Дальн.</label><input class="md-f" data-f="range" style="width:56px;flex:none" value="${esc(md.range ?? '')}">
+          <label style="min-width:auto" class="mut">Тип</label><input class="md-type" style="width:100px;flex:none" value="${esc(md.type||'')}" placeholder="Pistol 1">
+          ${['A', 'S', 'AP', 'D'].map(f => `<label style="min-width:auto" class="mut">${f}</label><input class="md-f" data-f="${f}" type="text" list="rf-dice-values" style="width:64px;flex:none" value="${esc(Core.valueText(md[f]))}">`).join('')}
+          <label class="mut" style="min-width:auto">BS/WS</label><input class="md-skill" style="width:48px;flex:none" value="${esc(md.skill)}">
+          <label class="mut" style="min-width:auto">Способности</label><input class="md-kw" style="width:180px;flex:1;min-width:120px" value="${esc((md.keywords||[]).map(k=>k.name+(k.param!=null&&k.param!==''?':'+k.param:'')).join(', '))}">
+          <button class="sm danger md-del">✕</button></div>`).join('')}</div><button class="sm" id="mode-add">+ Режим</button>
+          <div class="frow" style="margin-top:8px"><label><input type="checkbox" id="o-2h" ${o.twoHanded ? 'checked' : ''}> Двуручное (обе руки)</label></div>`;
+        bindValueHints();
+        $('#mode-add').onclick = () => { readModes(); readAbilities(); o.modes.push({ name: 'Режим ' + (o.modes.length + 1), A: 1, S: 4, AP: 0, D: 1, range: 24, type:'', skill: '3+', keywords: [] }); typeFields(); };
+        tf.querySelectorAll('.md-del').forEach(b => b.onclick = e => { readModes(); readAbilities(); o.modes.splice(+e.target.closest('[data-mode]').dataset.mode, 1); typeFields(); });
+      }
+      else if (t === 'item') tf.innerHTML = `<div class="frow"><label>Вид предмета</label><select id="o-kind">${['armor', 'implant', 'cyberlimb', 'gear'].map(k => `<option ${o.itemKind === k ? 'selected' : ''} value="${k}">${{ armor: 'Броня', implant: 'Имплант', cyberlimb: 'Кибер-конечность', gear: 'Обмундирование' }[k]}</option>`).join('')}</select>
+        <label style="min-width:auto">excludeGroup</label><input id="o-excl" style="width:90px;flex:none" value="${esc(o.excludeGroup || '')}"></div>
+        <div class="frow"><label>Порождает слоты</label><input id="o-grants" style="flex:1" value="${esc((o.grantsSlots || []).map(g => g.kind + ':' + g.accepts.join('|')).join(', '))}" placeholder="weapon:weapon, implant:implant"></div>`;
+      else tf.innerHTML = '';
+      tf.innerHTML += abField();
+    };
+    const readModes = () => {
+      if (!$('#modes')) return true;
+      let bad=''; const next=[];
+      root.querySelectorAll('[data-mode]').forEach(r=>{
+        const md={ name:r.querySelector('.md-name').value, skill:r.querySelector('.md-skill').value, type:r.querySelector('.md-type')?.value||'', keywords:[] };
+        const kwRaw=r.querySelector('.md-kw')?.value||''; md.keywords=kwRaw.split(',').map(x=>x.trim()).filter(Boolean).map(x=>{ const idx=x.indexOf(':'); return idx>=0?{name:x.slice(0,idx).trim(),param:x.slice(idx+1).trim()}:{name:x}; });
+        r.querySelectorAll('.md-f').forEach(inp=>{ const f=inp.dataset.f, v=inp.value; if(f==='range'){ md[f]=/^[+-]?\d+(?:\.\d+)?$/.test(v.trim())?+v:v; return; } const res=Core.validateValueInput(v,true); inp.classList.toggle('invalid',!res.ok); inp.title=res.ok?'':res.error; if(!res.ok){ if(!bad) bad=f+': '+res.error; } else md[f]=Core.isDice(res.value)?res.value.text:res.value; });
+        next.push(md);
+      });
+      if(bad){ toast(bad,true); return false; } o.modes=next; o.twoHanded=$('#o-2h')?.checked; return true;
+    };
+    const readMods = () => { o.mods = [...root.querySelectorAll('.modrow[data-mi]')].map(readModRowEl); };
+    const reKw = () => { $('#kw-editor').innerHTML = kwEditor(); bindKw(); };
+    const bindKw = () => {
+      $('#kw-add').onclick = () => { const n = $('#kw-add-name').value.trim(); if (!n) return; o.keywords.push({ name: n, param: $('#kw-add-param').value || undefined }); reKw(); };
+      root.querySelectorAll('[data-kwrm]').forEach(x => x.onclick = () => { o.keywords.splice(+x.dataset.kwrm, 1); reKw(); });
+    };
+    typeFields(); bindKw();
+    $('#o-type').onchange = () => { readMods(); readAbilities(); readStats(); readProfileTexts(); o.type = $('#o-type').value; typeFields(); };
+    $('#mod-add').onclick = () => { readMods(); o.mods.push({ target: 'stat:STR', op: 'add', value: 1, scope: 'profile', cond: '', stack: 'stack', priority: 0 }); $('#mod-list').innerHTML = o.mods.map(modRow).join(''); bindMods(); };
+    const bindMods = () => root.querySelectorAll('.m-del').forEach(b => b.onclick = e => { readMods(); o.mods.splice(+e.target.closest('[data-mi]').dataset.mi, 1); $('#mod-list').innerHTML = o.mods.map(modRow).join(''); bindMods(); });
+    bindMods();
+    $('#o-cancel').onclick = closeModal;
+    $('#o-save').onclick = () => {
+      readMods(); readAbilities(); readProfileTexts();
+      if(!readStats() || !readModes()) return;
+      o.name = $('#o-name').value.trim() || 'Без имени'; o.type = $('#o-type').value; o.folder = $('#o-folder').value; o.points = +$('#o-points').value || 0; o.text = $('#o-text').value;
+      if (o.type === 'item') {
+        o.itemKind = $('#o-kind').value; o.excludeGroup = $('#o-excl').value.trim();
+        o.grantsSlots = $('#o-grants').value.split(',').map(s => s.trim()).filter(Boolean).map(s => { const [kind, acc] = s.split(':'); return { kind, label: kind, accepts: (acc || kind).split('|'), capacity: 1 }; });
+      }
+      commit((isEdit ? 'Правка ' : 'Создан ') + o.name, () => { const i = pack.objects.findIndex(x => x.id === o.id); if (i >= 0) pack.objects[i] = o; else pack.objects.push(o); });
+      closeModal(); toast('Сохранено: ' + o.name);
+    };
+  });
+}
+
+/* ============================================================
+   KW — страница словаря
+   ============================================================ */
+function renderKeywords(m) {
+  m.innerHTML = `<h2>Словарь кейвордов</h2>
+  <div class="toolbar"><input id="kw-q" placeholder="Поиск…" style="width:220px"><span class="hspace"></span><button class="pri" id="kw-new">+ Кейворд</button></div>
+  <div class="grid cards" id="kw-list"></div>`;
+  const draw = q => {
+    const list = pack.keywords.filter(k => !q || (k.name + ' ' + (k.aliases || []).join(' ') + ' ' + k.text).toLowerCase().includes(q.toLowerCase()));
+    $('#kw-list').innerHTML = list.map(k => {
+      const uses = alive().filter(o => (o.keywords || []).some(x => x.name.toLowerCase() === k.name.toLowerCase()) || (o.modes || []).some(md => (md.keywords || []).some(x => x.name.toLowerCase() === k.name.toLowerCase())));
+      return `<div class="card"><h4 class="acc">${esc(k.name)}${k.params?.length ? ' <span class="mut">(' + k.params.join(', ') + ')</span>' : ''}</h4>
+      <div class="mut" style="font-size:11px">${esc((k.aliases || []).join(', '))}</div>
+      <div style="margin:6px 0;font-size:12px">${linkText(Core.subX(k.text, k.params?.length ? 'X' : ''))}</div>
+      <div class="mut" style="font-size:11px">Используется: ${uses.length ? uses.map(o => `<button class="kw" data-obj="${o.id}">${esc(o.name)}</button>`).join(', ') : '—'}</div>
+      <div style="margin-top:8px"><button class="sm" data-kwedit="${k.id}">Править</button> <button class="sm danger" data-kwdel="${k.id}">✕</button></div></div>`;
+    }).join('') || '<div class="empty">Пусто</div>';
+  };
+  draw('');
+  $('#kw-q').oninput = e => draw(e.target.value);
+  $('#kw-new').onclick = () => kwForm();
+}
+function kwForm(kw) {
+  const k = kw ? Core.clone(kw) : { id: Core.uid(), name: '', aliases: [], params: [], text: '', grants: [] };
+  // гранты храним плоским списком модов (эквивалентно g.mods из старых паков)
+  k.grants = (k.grants || []).flatMap(g => g.mods || [g]).map(g => ({ target: g.target || 'stat:A', op: g.op || 'add', value: g.value ?? 1, scope: g.scope || 'weapon:self', cond: g.cond || '', stack: g.stack || 'stack', priority: g.priority || 0 }));
+  const targets = modTargets();
+  const grantRows = () => k.grants.map((m, i) => modRowHtml(m, i, targets)).join('');
+  modal(`<h3>${kw ? 'Правка' : 'Новый'} кейворд</h3>
+    <div class="frow"><label>Имя</label><input id="k-name" value="${esc(k.name)}"></div>
+    <div class="frow"><label>Алиасы</label><input id="k-alias" value="${esc((k.aliases || []).join(', '))}" placeholder="через запятую"></div>
+    <div class="frow"><label>Параметры</label><input id="k-params" value="${esc((k.params || []).join(', '))}" placeholder="X, Y"></div>
+    <div class="frow" style="align-items:flex-start"><label>Текст правила</label><textarea id="k-text" rows="3">${esc(k.text)}</textarea></div>
+    <div class="hintbox">В тексте используйте X — подставится параметр. Ссылки: [Имя кейворда].</div>
+    <h3>Гранты — модификаторы <button class="sm" id="kg-add">+ Мод</button></h3>
+    <div id="kg-list">${grantRows()}</div>
+    <div class="hintbox">Грант применяется за каждое вхождение кейворда (два ствола с Rapid Fire = два бонуса). X в значении — параметр; scope weapon:self — только это оружие.</div>
+    <div class="frow"><button class="pri" id="k-save">Сохранить</button><button id="k-cancel">Отмена</button></div>`, root => {
+    const $ = s => root.querySelector(s);
+    const readGrants = () => { k.grants = [...root.querySelectorAll('#kg-list .modrow[data-mi]')].map(readModRowEl); };
+    const rebind = () => { $('#kg-list').innerHTML = grantRows(); root.querySelectorAll('#kg-list .m-del').forEach(b => b.onclick = e => { readGrants(); k.grants.splice(+e.target.closest('[data-mi]').dataset.mi, 1); rebind(); }); };
+    rebind();
+    $('#kg-add').onclick = () => { readGrants(); k.grants.push({ target: 'stat:A', op: 'add', value: 'X', scope: 'weapon:self', cond: '', stack: 'stack', priority: 0 }); rebind(); };
+    $('#k-cancel').onclick = closeModal;
+    $('#k-save').onclick = () => {
+      k.name = $('#k-name').value.trim(); if (!k.name) return toast('Нужно имя', true);
+      k.aliases = $('#k-alias').value.split(',').map(s => s.trim()).filter(Boolean);
+      k.params = $('#k-params').value.split(',').map(s => s.trim()).filter(Boolean);
+      k.text = $('#k-text').value;
+      readGrants();
+      commit('Кейворд ' + k.name, () => { const i = pack.keywords.findIndex(x => x.id === k.id); if (i >= 0) pack.keywords[i] = k; else pack.keywords.push(k); });
+      closeModal();
+    };
+  });
+}
+
+/* ============================================================
+   CHAR + DOLL + SHEET — редактор персонажа
+   ============================================================ */
+function renderChar(m) {
+  if (!pack.characters.length) { m.innerHTML = '<h2>Персонаж</h2><div class="empty">Нет персонажей. <button class="pri" id="ch-new0">Создать</button></div>'; $('#ch-new0').onclick = newChar; return; }
+  if (!curCharId || !pack.characters.find(c => c.id === curCharId)) curCharId = pack.characters[0].id;
+  const ch = pack.characters.find(c => c.id === curCharId);
+  if (curDoll >= ch.dolls.length) curDoll = 0;
+  const calc = Core.computeCharacter(pack, ch);
+  const palItems = alive().filter(o => (o.type === 'weapon' || o.type === 'item') && (!palQ || o.name.toLowerCase().includes(palQ.toLowerCase())));
+  m.innerHTML = `
+  <div class="toolbar">
+    <h2 style="margin:0">Персонаж</h2>
+    <select id="ch-sel">${pack.characters.map(c => `<option value="${c.id}" ${c.id === ch.id ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}</select>
+    <input id="ch-name" value="${esc(ch.name)}" style="width:160px">
+    <select id="ch-profile">${alive().filter(o => o.type === 'profile').map(o => `<option value="${o.id}" ${o.id === ch.profileId ? 'selected' : ''}>${esc(o.name)}</option>`).join('')}</select>
+    <button class="sm" id="ch-new">+ Новый</button>
+    <button class="sm danger" id="ch-del">✕ Удалить</button>
+    <span class="hspace"></span>
+    <button class="sm" id="ch-exp-json">JSON</button>
+    <button class="sm" id="ch-exp-png">PNG</button>
+  </div>
+  ${calc.warnings.length ? calc.warnings.map(w => `<div class="warnbox">⚠ ${esc(w)}</div>`).join('') : ''}
+  <div class="charlay">
+    <div class="card">
+      <h3 style="margin-top:0">Куклы-инвентари</h3>
+      <div class="tabs">${ch.dolls.map((d, i) => { const t = pack.dolls.find(x => x.id === d.dollId); return `<button data-doll="${i}" class="${i === curDoll ? 'on' : ''}">${esc(t ? t.name : d.dollId)}</button>`; }).join('')}
+        <select id="doll-add"><option value="">+ кукла…</option>${pack.dolls.filter(t => !ch.dolls.some(d => d.dollId === t.id)).map(t => `<option value="${t.id}">${esc(t.name)}</option>`).join('')}</select></div>
+      <div id="slots">${renderSlots(ch, curDoll)}</div>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">Палитра предметов</h3>
+      <div class="hintbox">Перетащите в слот или кликните предмет, затем слот.</div>
+      <input id="pal-q" placeholder="Фильтр…" value="${esc(palQ)}" style="width:100%;margin-bottom:8px">
+      <div id="pal">${palItems.map(o => `<div class="pal-item ${selPalItem === o.id ? 'sel' : ''}" draggable="true" data-pal="${o.id}"><span class="badge ${o.type}">${o.type === 'weapon' ? 'ОР' : 'ПР'}</span><span class="nm">${esc(o.name)}</span><span class="mut">${o.points || 0}</span></div>`).join('')}</div>
+    </div>
+    <div class="card sheetcol" id="sheet">${renderSheet(ch, calc)}</div>
+  </div>`;
+  $('#ch-sel').onchange = e => { curCharId = e.target.value; curDoll = 0; render(); };
+  $('#ch-name').onchange = e => commit('Имя персонажа', () => ch.name = e.target.value);
+  $('#ch-profile').onchange = e => commit('Профиль персонажа', () => ch.profileId = e.target.value);
+  $('#ch-new').onclick = newChar;
+  $('#ch-del').onclick = () => { if (!confirm('Удалить персонажа «' + ch.name + '»?')) return; commit('Удаление персонажа', () => { pack.characters = pack.characters.filter(c => c.id !== ch.id); pack.roster.charIds = pack.roster.charIds.filter(id => id !== ch.id); curCharId = null; }); };
+  $('#ch-exp-json').onclick = () => download(safeName(ch.name) + '.json', JSON.stringify({ kind: 'character', character: ch, objects: referencedObjects(ch), schemaVersion: pack.schemaVersion }, null, 2));
+  $('#ch-exp-png').onclick = () => exportPNG(ch, calc);
+  $('#doll-add').onchange = e => { const t = pack.dolls.find(x => x.id === e.target.value); if (t) commit('Добавлена кукла ' + t.name, () => { ch.dolls.push(Core.instDoll(t.id, t)); curDoll = ch.dolls.length - 1; }); };
+  $('#pal-q').oninput = e => { palQ = e.target.value; const q = palQ.toLowerCase(); document.querySelectorAll('[data-pal]').forEach(el => el.style.display = byId(el.dataset.pal).name.toLowerCase().includes(q) ? '' : 'none'); };
+  $('#sheet-layout').onclick = () => layoutForm(ch);
+  bindCharEvents(ch);
+  scheduleFit();
+}
+function newChar() {
+  const name = prompt('Имя персонажа:', 'Новый рекрут'); if (!name) return;
+  const prof = alive().find(o => o.type === 'profile');
+  commit('Новый персонаж', () => {
+    const ch = { id: Core.uid(), name, profileId: prof?.id, dolls: pack.dolls.slice(0, 1).map(t => Core.instDoll(t.id, t)) };
+    pack.characters.push(ch); curCharId = ch.id; curDoll = 0;
+  });
+}
+function renderSlots(ch, di) {
+  const d = ch.dolls[di]; if (!d) return '';
+  const draw = (node, path, depth) => {
+    const obj = node.item ? byId(node.item.itemId) : null;
+    const ghost = node.item?.ghost;
+    let compat = '';
+    if (selPalItem) { const v = Core.canEquip(pack, ch, di, path, byId(selPalItem)); compat = v.ok ? ' compat' : ' reject'; }
+    return `<div class="slot${depth ? ' child' : ''}${compat}${ghost ? ' blocked' : ''}" data-slot="${esc(path)}" title="${selPalItem ? esc(Core.canEquip(pack, ch, di, path, byId(selPalItem)).why || 'Совместимо') : ''}">
+      <div class="sl-label">${esc(node.label || node.id)} <span class="mut mono">${esc(path)}</span></div>
+      ${ghost ? `<div class="mut" style="font-size:11px">занято двуручным: ${esc(obj?.name || '')} (${esc(ghost)}) <button class="sm" data-unequip="${esc(path)}">снять</button></div>`
+        : obj ? `<div class="eqitem"><span class="nm" data-obj="${obj.id}">${esc(obj.name)}</span><span class="mut">${obj.points || 0} очк.</span><button class="sm danger" data-unequip="${esc(path)}">✕</button></div>`
+        : `<div class="mut" style="font-size:11px">пусто · принимает: ${esc((node.accepts || []).join(', ') || 'всё')}</div>`}
+    </div>${(node.children || []).map(c => draw(c, path + '.' + c.id, depth + 1)).join('')}`;
+  };
+  return d.slots.map(s => draw(s, s.id, 0)).join('');
+}
+function bindCharEvents(ch) {
+  document.querySelectorAll('[data-doll]').forEach(b => b.onclick = () => { curDoll = +b.dataset.doll; render(); });
+  document.querySelectorAll('[data-pal]').forEach(el => {
+    el.ondragstart = e => { e.dataTransfer.setData('text/plain', el.dataset.pal); selPalItem = el.dataset.pal; highlightSlots(ch); };
+    el.ondragend = () => { selPalItem = null; render(); };
+    el.onclick = () => { selPalItem = selPalItem === el.dataset.pal ? null : el.dataset.pal; render(); };
+  });
+  document.querySelectorAll('[data-slot]').forEach(el => {
+    const path = el.dataset.slot;
+    el.ondragover = e => { e.preventDefault(); el.classList.add('dragover'); };
+    el.ondragleave = () => el.classList.remove('dragover');
+    el.ondrop = e => { e.preventDefault(); const id = e.dataTransfer.getData('text/plain') || selPalItem; selPalItem = null; tryEquip(ch, curDoll, path, id); };
+    el.onclick = e => {
+      if (e.target.closest('button') || e.target.closest('[data-obj]')) return;
+      if (selPalItem) { const id = selPalItem; selPalItem = null; tryEquip(ch, curDoll, path, id); }
+    };
+  });
+  document.querySelectorAll('[data-unequip]').forEach(b => b.onclick = e => {
+    e.stopPropagation();
+    const path = b.dataset.unequip;
+    const { node } = Core.findSlot(ch.dolls[curDoll], path);
+    const n = Core.countItems(node);
+    if (n > 1 && !confirm('Снятие удалит вложенные предметы (' + (n - 1) + ' шт). Продолжить?')) return;
+    commit('Снято ' + path, () => Core.unequip(ch, curDoll, path));
+  });
+}
+function highlightSlots(ch) {
+  document.querySelectorAll('[data-slot]').forEach(el => {
+    const v = Core.canEquip(pack, ch, curDoll, el.dataset.slot, byId(selPalItem));
+    el.classList.toggle('compat', v.ok); el.classList.toggle('reject', !v.ok); el.title = v.ok ? 'Совместимо' : v.why;
+  });
+}
+function tryEquip(ch, di, path, objId) {
+  const obj = byId(objId); if (!obj) return;
+  const v = Core.canEquip(pack, ch, di, path, obj);
+  if (!v.ok) { toast('Нельзя надеть: ' + v.why, true); render(); return; }
+  commit('Надето ' + obj.name, () => Core.equip(pack, ch, di, path, obj));
+  toast(obj.name + ' → ' + Core.pathLabel(pack, path));
+}
+
+/* ---------- SHEET ---------- */
+function statSuffix(k, info, def){
+  if(def && def.suffix) return String(def.suffix);
+  if(info.isNumber && ['SV','WS','BS','INV','Ld'].includes(k) && info.value>0 && info.value<7) return '+';
+  return '';
+}
+function weaponTableHtml(calc, L){
+  if(!calc.weapons.length) return '';
+  const labels=Object.fromEntries(Core.WEAPON_COLUMNS);
+  const widths={name:22,range:10,type:10,skill:8,A:7,S:7,AP:7,D:7,keywords:22};
+  const short={range:'Дальн.',type:'Тип',skill:'BS/WS'};
+  const cols=L.weaponColumns.filter(c=>labels[c]); if(!cols.length) return '';
+  const total=cols.reduce((a,c)=>a+(widths[c]||10),0)||1;
+  const head=cols.map(c=>`<th>${esc(short[c]||labels[c])}</th>`).join('');
+  const rows=calc.weapons.map(w=>w.modes.map(md=>{
+    const cells=cols.map(c=>{
+      let inner='', cls='';
+      if(c==='name'){ inner=`<button class="kw w-name" data-obj="${w.obj.id}">${esc(w.obj.name)}</button>${w.modes.length>1?`<div class="w-sub">${esc(md.name)}</div>`:''}${L.showSources?`<div class="w-sub">${esc(Core.pathLabel(pack,w.path))}</div>`:''}`; }
+      else if(c==='keywords'){ inner=md.keywords.map(kwChip).join('')||'<span class="mut">—</span>'; }
+      else if(['A','S','AP','D'].includes(c)){ const info=Core.valueInfo(md.stats[c].value); cls='num'; inner=`<button class="kw mono ${info.isDice?'dice-value':''}" data-wtrace="${esc(w.path)}|${esc(md.name)}|${c}" title="Трассировка${info.isDice?' · кубическое значение':''}">${esc(info.display)}</button>`; }
+      else { cls=['range','skill'].includes(c)?'num':''; inner=esc(c==='range'?Core.valueText(md.range):c==='type'?(md.type||'—'):(md.skill||'—')); }
+      return `<td data-col="${c}" data-label="${esc(short[c]||labels[c])}" class="${cls}">${inner}</td>`;
+    }).join('');
+    return `<tr>${cells}</tr>`;
+  }).join('')).join('');
+  return `<div class="table-wrap"><table class="ds-weapons"><colgroup>${cols.map(c=>`<col style="width:${(widths[c]||10)/total*100}%">`).join('')}</colgroup><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+function renderSheet(ch, calc) {
+  const prof = byId(ch.profileId);
+  const L = Core.effectiveSheetLayout(pack, ch);
+  const statHtml = L.statOrder.filter(k=>pack.statDefs[k]).map(k => {
+    const def=pack.statDefs[k], info=Core.valueInfo(calc.stats[k]), base=Core.valueInfo(calc.base[k]);
+    const d = info.isNumber && base.isNumber ? Math.round((info.value-base.value)*100)/100 : 0;
+    const dir = def.direction === 'lowerBetter' ? -1 : 1;
+    const cls = d === 0 ? '' : d * dir > 0 ? ' up' : ' down';
+    const display=info.display+statSuffix(k,info,def);
+    return `<div class="stat${cls}" data-trace="${esc(k)}" title="${esc(def.label||k)}: ${esc(display)} — клик для трассировки"><div class="k">${esc(k)}</div><div class="v ${info.isDice?'dice-value':''}" data-fit>${esc(display)}</div>${L.showDelta && d!==0 ? `<div class="d ${d*dir>0?'ok':'bad'}">${d>0?'+':''}${d}</div>` : ''}</div>`;
+  }).join('');
+  const rollHtml = Object.entries(calc.rolls).filter(([, r]) => r.value !== 0 || r.trace.length > 1).map(([k, r]) => `<button class="chip" data-roll="${k}">${{ hit: 'Попадание', wound: 'Рана', save: 'Спас' }[k]}: ${r.value > 0 ? '+' : ''}${r.value}</button>`).join('');
+  const eq=calc.equipment.filter(e=>!e.ghost);
+  const sections={
+    stats: statHtml?`<div class="statgrid ${L.statColumns?'':'auto-cols'}" style="--stat-cols:${L.statColumns||6}">${statHtml}</div>`:'',
+    loadout: prof?.loadout?`<div class="ds-text">${linkText(prof.loadout)}</div>`:'',
+    weapons: weaponTableHtml(calc,L),
+    equipment: eq.length?`<div class="ds-eq">${eq.map(e=>`<div class="ds-eq-row"><span><button class="kw" data-obj="${e.obj.id}">${esc(e.obj.name)}</button>${L.showSources?` <span class="mut">${esc(e.doll)} · ${esc(Core.pathLabel(pack,e.path))}</span>`:''}</span><span class="mono mut">${e.obj.points||0} очк.</span></div>`).join('')}</div>`:'',
+    abilities: calc.abilities.length?`<div class="ds-abilities">${calc.abilities.map(a=>`<div class="ds-ability"><b>${esc(a.name)}</b>${L.showSources?` <span class="mut" style="font-size:10px">(${esc(a.source)})</span>`:''}<div>${linkText(a.text)}</div></div>`).join('')}</div>`:'',
+    upgrades: prof?.upgrades?`<div class="ds-text">${linkText(prof.upgrades)}</div>`:'',
+    keywords: calc.keywords.length?`<div>${calc.keywords.map(kwChip).join('')}</div>`:'',
+    rolls: rollHtml?`<div>${rollHtml}</div>`:''
+  };
+  const titles=Object.fromEntries(Core.SHEET_SECTIONS);
+  const body=L.sections.filter(s=>s.visible && sections[s.id]).map(s=>`<section class="ds-section" data-section="${s.id}">${s.id==='stats'?'':`<h3>${esc(titles[s.id]||s.id)}</h3>`}${sections[s.id]}</section>`).join('');
+  return `<div class="ds-toolbar"><button class="sm" id="sheet-layout">⚙ Конструктор карточки</button><span class="mut">Автоподгонка включена · порядок и состав настраиваются</span></div>
+  <div class="datasheet ${L.theme==='classic'?'theme-classic':''}" id="datasheet">
+    <div class="ds-head"><div class="ds-title" data-fit>${esc(ch.name)}</div><span class="mut">${esc(prof?.name||'—')}</span>${L.showPoints?`<span class="ds-points">${calc.points} очк.</span>`:''}</div>
+    <div class="ds-body">${body||'<div class="mut">Все разделы скрыты — откройте конструктор карточки.</div>'}</div>
+  </div>`;
+}
+/* автоуменьшение длинных значений внутри ячеек; перенос остаётся запасным вариантом */
+let sheetRO=null;
+function fitSheet(root){
+  if(!root) return;
+  root.querySelectorAll('[data-fit]').forEach(el=>{
+    el.style.fontSize=''; el.style.whiteSpace=''; el.style.overflowWrap='';
+    let size=parseFloat(getComputedStyle(el).fontSize)||18;
+    const available=el.clientWidth;
+    if(!available) return;
+    while(el.scrollWidth>available+1 && size>8){ size-=0.5; el.style.fontSize=size+'px'; }
+    if(el.scrollWidth>available+1){ el.style.whiteSpace='normal'; el.style.overflowWrap='anywhere'; }
+  });
+}
+function scheduleFit(){
+  requestAnimationFrame(()=>{
+    const sheet=document.querySelector('#datasheet'); fitSheet(sheet);
+    if(sheetRO) sheetRO.disconnect();
+    if(sheet && typeof ResizeObserver!=='undefined'){ sheetRO=new ResizeObserver(()=>fitSheet(sheet)); sheetRO.observe(sheet); }
+  });
+}
+function wrapTables(root){
+  root.querySelectorAll('table').forEach(t=>{ if(t.parentElement?.classList.contains('table-wrap')) return; const w=document.createElement('div'); w.className='table-wrap'; t.before(w); w.appendChild(t); });
+}
+/* ---------- конструктор порядка и состава карточки ---------- */
+function orderListHtml(kind, items, selected){
+  const ids=items.map(x=>x[0]); const sel=selected==null?ids:selected.filter(k=>ids.includes(k));
+  const ordered=[...sel,...ids.filter(k=>!sel.includes(k))];
+  return `<div class="order-list" data-kind="${kind}">${ordered.map(id=>{ const label=(items.find(x=>x[0]===id)||[id,id])[1]; const on=sel.includes(id); return `<div class="order-row ${on?'':'off'}" data-id="${esc(id)}"><input type="checkbox" class="ord-on" ${on?'checked':''}><label>${esc(label)} <span class="mut mono" style="font-size:10px">${esc(id)}</span></label><span class="ord-btns"><button type="button" class="sm ord-move" data-dir="-1" title="Выше">↑</button><button type="button" class="sm ord-move" data-dir="1" title="Ниже">↓</button></span></div>`; }).join('')}</div>`;
+}
+function bindOrderLists(root){
+  root.querySelectorAll('.ord-on').forEach(cb=>cb.onchange=()=>cb.closest('.order-row').classList.toggle('off',!cb.checked));
+  root.querySelectorAll('.ord-move').forEach(b=>b.onclick=()=>{ const row=b.closest('.order-row'), list=row.parentElement, dir=+b.dataset.dir; if(dir<0 && row.previousElementSibling) list.insertBefore(row,row.previousElementSibling); else if(dir>0 && row.nextElementSibling) list.insertBefore(row.nextElementSibling,row); });
+}
+function readOrderList(root,kind){ return [...root.querySelectorAll(`.order-list[data-kind="${kind}"] .order-row`)].filter(r=>r.querySelector('.ord-on').checked).map(r=>r.dataset.id); }
+function layoutForm(ch, initialTarget){
+  const prof=byId(ch.profileId);
+  modal(`<h3>Конструктор карточки</h3><div id="layout-root"></div>`, root=>{
+    const host=root.querySelector('#layout-root'); let target=initialTarget||'char';
+    const current=()=> target==='pack'?pack.sheetLayout:target==='profile'?(prof?.sheetLayout||Core.effectiveSheetLayout(pack,ch)):(ch.sheetLayout||Core.effectiveSheetLayout(pack,ch));
+    const draw=()=>{
+      const L=Core.normalizeSheetLayout(current(),Object.keys(pack.statDefs));
+      const statItems=Core.orderKeys(Object.keys(pack.statDefs),L.statOrder).map(k=>[k,pack.statDefs[k].label||k]);
+      host.innerHTML=`
+      <div class="frow"><label>Сохранить в</label><select id="lay-target"><option value="char" ${target==='char'?'selected':''}>Этот персонаж</option><option value="profile" ${target==='profile'?'selected':''} ${prof?'':'disabled'}>Профиль (по умолчанию)</option><option value="pack" ${target==='pack'?'selected':''}>Пак (глобально)</option></select></div>
+      <div class="frow"><label>Тема</label><select id="lay-theme"><option value="forge" ${L.theme==='forge'?'selected':''}>Тёмная Forge</option><option value="classic" ${L.theme==='classic'?'selected':''}>Классическая бирюзовая</option></select>
+        <label style="min-width:auto">Колонок статов</label><input id="lay-cols" type="number" min="0" max="12" style="width:64px" value="${L.statColumns}" title="0 — автоматически"></div>
+      <div class="frow"><label><input type="checkbox" id="lay-sources" ${L.showSources?'checked':''}> Источники</label><label><input type="checkbox" id="lay-delta" ${L.showDelta?'checked':''}> Дельты модов</label><label><input type="checkbox" id="lay-points" ${L.showPoints?'checked':''}> Очки</label></div>
+      <div class="field-hint">Галочка — показывать раздел/поле; ↑/↓ — порядок на листе. Скрытые характеристики сохраняются в данных. 0 колонок = автоподбор по ширине.</div>
+      <div class="layout-grid">
+        <div class="card"><h3 style="margin-top:0">Разделы листа</h3>${orderListHtml('sections',Core.SHEET_SECTIONS,L.sections.filter(x=>x.visible).map(x=>x.id))}</div>
+        <div class="card"><h3 style="margin-top:0">Характеристики</h3>${orderListHtml('stats',statItems,L.statOrder)}</div>
+        <div class="card"><h3 style="margin-top:0">Колонки оружия</h3>${orderListHtml('wcols',Core.WEAPON_COLUMNS,L.weaponColumns)}</div>
+      </div>
+      <div class="frow" style="margin-top:12px"><button class="pri" id="lay-save">Применить</button><button id="lay-reset">Сбросить этот уровень</button><button id="lay-cancel">Отмена</button></div>`;
+      bindOrderLists(host);
+      host.querySelector('#lay-target').onchange=e=>{target=e.target.value;draw();};
+      host.querySelector('#lay-cancel').onclick=closeModal;
+      host.querySelector('#lay-reset').onclick=()=>{ commit('Сброс вида карточки',()=>{ if(target==='char') ch.sheetLayout=null; else if(target==='profile'&&prof) delete prof.sheetLayout; else pack.sheetLayout=Core.defaultSheetLayout(); }); closeModal(); };
+      host.querySelector('#lay-save').onclick=()=>{
+        const cols=Math.max(0,Math.min(12,Math.round(+host.querySelector('#lay-cols').value||0)));
+        const layout={ sections:readOrderList(host,'sections').map(id=>({id,visible:true})), statOrder:readOrderList(host,'stats'), weaponColumns:readOrderList(host,'wcols'), statColumns:cols, theme:host.querySelector('#lay-theme').value, showSources:host.querySelector('#lay-sources').checked, showDelta:host.querySelector('#lay-delta').checked, showPoints:host.querySelector('#lay-points').checked };
+        // невидимые разделы тоже сохраняем в конце, чтобы их можно было вернуть
+        const seen=new Set(layout.sections.map(x=>x.id)); for(const [id] of Core.SHEET_SECTIONS) if(!seen.has(id)) layout.sections.push({id,visible:false});
+        commit('Вид карточки',()=>{ if(target==='char') ch.sheetLayout=layout; else if(target==='profile'&&prof) prof.sheetLayout=layout; else pack.sheetLayout=layout; });
+        closeModal(); toast('Карточка обновлена');
+      };
+    };
+    draw();
+  });
+}
+
+/* ============================================================
+   DOLLS — редактор шаблонов кукол
+   ============================================================ */
+function renderDolls(m) {
+  m.innerHTML = `<h2>Шаблоны кукол</h2>
+  <div class="toolbar"><button class="pri" id="doll-new">+ Кукла</button><span class="mut">Лимит глубины вложенности: ${pack.rules.maxDepth}</span></div>
+  <div class="grid cards">${pack.dolls.map(d => `<div class="card"><h4 class="acc">${esc(d.name)}</h4>
+    <table><tr><th>Слот</th><th>Принимает</th><th>Ёмк.</th><th>Группа</th></tr>
+    ${d.zones.map(z => `<tr><td>${esc(z.label)} <span class="mut mono">${esc(z.id)}</span></td><td>${esc((z.accepts || []).join(', '))}</td><td>${z.capacity ?? 1}</td><td>${esc(z.excludeGroup || '')}</td></tr>`).join('')}</table>
+    <div style="margin-top:8px"><button class="sm" data-dolledit="${d.id}">Править</button> <button class="sm danger" data-dolldel="${d.id}">✕</button></div></div>`).join('')}</div>`;
+  $('#doll-new').onclick = () => dollForm();
+}
+function dollForm(d) {
+  const t = d ? Core.clone(d) : { id: 'doll-' + Core.uid(), name: '', zones: [] };
+  const zoneRow = (z, i) => `<div class="modrow" data-zi="${i}">
+    <input class="z-id" style="width:80px" value="${esc(z.id)}" placeholder="arm#4">
+    <input class="z-label" style="width:110px" value="${esc(z.label)}" placeholder="Название">
+    <input class="z-acc" style="width:150px" value="${esc((z.accepts || []).join(', '))}" placeholder="weapon, implant">
+    <input class="z-cap" type="number" style="width:48px" value="${z.capacity ?? 1}">
+    <input class="z-excl" style="width:80px" value="${esc(z.excludeGroup || '')}" placeholder="exclude">
+    <button class="sm danger z-del">✕</button></div>`;
+  modal(`<h3>${d ? 'Правка' : 'Новая'} кукла</h3>
+    <div class="frow"><label>Имя</label><input id="d-name" value="${esc(t.name)}"></div>
+    <h3>Слоты <button class="sm" id="z-add">+ Слот</button></h3><div id="z-list">${t.zones.map(zoneRow).join('')}</div>
+    <div class="hintbox">id слота — латиницей с #N (arm#3). accepts: weapon, armor, implant, gear или kw:Кейворд. Ёмкость N создаёт N параллельных слотов (подсумок ×2 = два слота).</div>
+    <div class="frow"><button class="pri" id="d-save">Сохранить</button><button id="d-cancel">Отмена</button></div>`, root => {
+    const $ = s => root.querySelector(s);
+    const read = () => { t.zones = [...root.querySelectorAll('[data-zi]')].map(r => ({ id: r.querySelector('.z-id').value.trim(), label: r.querySelector('.z-label').value, accepts: r.querySelector('.z-acc').value.split(',').map(s => s.trim()).filter(Boolean), capacity: +r.querySelector('.z-cap').value || 1, excludeGroup: r.querySelector('.z-excl').value.trim() })); };
+    const rebind = () => { $('#z-list').innerHTML = t.zones.map(zoneRow).join(''); root.querySelectorAll('.z-del').forEach(b => b.onclick = e => { read(); t.zones.splice(+e.target.closest('[data-zi]').dataset.zi, 1); rebind(); }); };
+    rebind();
+    $('#z-add').onclick = () => { read(); t.zones.push({ id: 'slot#' + (t.zones.length + 1), label: 'Слот', accepts: ['gear'], capacity: 1, excludeGroup: '' }); rebind(); };
+    $('#d-cancel').onclick = closeModal;
+    $('#d-save').onclick = () => {
+      read(); t.name = $('#d-name').value.trim() || 'Кукла';
+      if (t.zones.some(z => !z.id)) return toast('У каждого слота нужен id', true);
+      commit('Кукла ' + t.name, () => { const i = pack.dolls.findIndex(x => x.id === t.id); if (i >= 0) pack.dolls[i] = t; else pack.dolls.push(t); });
+      closeModal();
+    };
+  });
+}
+
+/* ============================================================
+   ROST — ростер
+   ============================================================ */
+function renderRoster(m) {
+  const info = Core.rosterInfo(pack);
+  const L = pack.roster.limits;
+  m.innerHTML = `<h2>Ростер</h2>
+  <div class="toolbar">
+    <label class="mut">Лимит очков</label><input id="r-points" type="number" style="width:80px" value="${L.points}">
+    <label class="mut">Макс. персонажей</label><input id="r-chars" type="number" style="width:60px" value="${L.maxChars}">
+    <label class="mut">Макс. дубликатов</label><input id="r-dup" type="number" style="width:60px" value="${L.maxDup}">
+    <span class="hspace"></span><button class="sm" id="r-exp">Экспорт ростера JSON</button>
+  </div>
+  ${info.issues.map(i => `<div class="warnbox">⚠ ${esc(i)}</div>`).join('')}
+  <div class="card" style="margin-bottom:10px;display:flex;gap:14px;align-items:center"><b class="acc" style="font-size:18px">${info.total} / ${L.points} очк.</b><span class="mut">${info.rows.length} персонажей</span>${!info.issues.length ? '<span class="ok">✓ Ростер валиден</span>' : ''}</div>
+  <table><tr><th>Персонаж</th><th>Профиль</th><th>Очки</th><th>Кейворды</th><th></th></tr>
+  ${info.rows.map(r => `<tr><td><button class="kw" data-gotochar="${r.ch.id}">${esc(r.ch.name)}</button></td><td>${esc(byId(r.ch.profileId)?.name || '—')}</td><td class="mono">${r.calc.points}</td><td>${r.calc.keywords.slice(0, 6).map(kwChip).join('')}</td><td><button class="sm danger" data-rmroster="${r.ch.id}">Убрать</button></td></tr>`).join('')}</table>
+  <h3>Добавить в ростер</h3>
+  <div class="toolbar">${pack.characters.filter(c => !pack.roster.charIds.includes(c.id)).map(c => `<button class="sm" data-addroster="${c.id}">+ ${esc(c.name)}</button>`).join('') || '<span class="mut">Все персонажи уже в ростере</span>'}
+  <button class="sm" id="r-addall">+ Все</button></div>`;
+  $('#r-points').onchange = e => commit('Лимит очков', () => L.points = +e.target.value);
+  $('#r-chars').onchange = e => commit('Лимит персонажей', () => L.maxChars = +e.target.value);
+  $('#r-dup').onchange = e => commit('Лимит дубликатов', () => L.maxDup = +e.target.value);
+  $('#r-exp').onclick = () => download('roster.json', JSON.stringify({ kind: 'roster', schemaVersion: pack.schemaVersion, roster: pack.roster, characters: pack.roster.charIds.map(id => pack.characters.find(c => c.id === id)).filter(Boolean), objects: alive() }, null, 2));
+  $('#r-addall').onclick = () => commit('Все в ростер', () => pack.roster.charIds = pack.characters.map(c => c.id));
+}
+
+/* ============================================================
+   SETTINGS — пак, правила, корзина, тесты
+   ============================================================ */
+function renderSettings(m) {
+  const trash = pack.objects.filter(o => o.deleted);
+  m.innerHTML = `<h2>Пак системы</h2>
+  <div class="card" style="margin-bottom:10px"><h3 style="margin-top:0">Правила (MOD-06, DOLL-08)</h3>
+    <div class="frow"><label class="mut">Имя пака</label><input id="s-name" value="${esc(pack.name || '40k-mod')}" style="width:160px">
+    <label class="mut">Кап попадание ±</label><input id="s-hit" type="number" style="width:60px" value="${pack.rules.rollCaps.hit}">
+    <label class="mut">Кап рана ±</label><input id="s-wound" type="number" style="width:60px" value="${pack.rules.rollCaps.wound}">
+    <label class="mut">Кап спас ±</label><input id="s-save" type="number" style="width:60px" value="${pack.rules.rollCaps.save}">
+    <label class="mut">Глубина кукол</label><input id="s-depth" type="number" style="width:60px" value="${pack.rules.maxDepth}"></div></div>
+  <div class="card" style="margin-bottom:10px"><h3 style="margin-top:0">Характеристики (DATA-02) <button class="sm" id="sd-new">+ Характеристика</button> <button class="sm" id="s-layout">⚙ Карточка по умолчанию</button></h3>
+    <div class="field-hint">Порядок строк = порядок на листе по умолчанию. Значения по умолчанию, суффикс и формат задаются в редакторе характеристики.</div>
+    <table><tr><th>Порядок</th><th>Код</th><th>Название</th><th>Направление</th><th>По умолчанию</th><th>Min</th><th>Max</th><th></th></tr>
+    ${Core.orderKeys(Object.keys(pack.statDefs),pack.sheetLayout.statOrder).map((k, idx, arr) => { const d=pack.statDefs[k]; return `<tr><td style="white-space:nowrap"><button class="sm" data-sdmove="${esc(k)}" data-dir="-1" ${idx===0?'disabled':''}>↑</button> <button class="sm" data-sdmove="${esc(k)}" data-dir="1" ${idx===arr.length-1?'disabled':''}>↓</button></td><td class="mono">${esc(k)}</td><td>${esc(d.label)}</td><td>${d.direction === 'lowerBetter' ? 'меньше = лучше' : 'больше = лучше'}</td><td class="mono">${esc(Core.valueText(d.defaultValue ?? d.min ?? '—'))}</td><td>${d.min ?? '—'}</td><td>${d.max ?? '—'}</td>
+    <td style="white-space:nowrap"><button class="sm" data-sdedit="${esc(k)}">Править</button> <button class="sm danger" data-sddel="${esc(k)}">✕</button></td></tr>`; }).join('')}</table></div>
+  <div class="toolbar">
+    <button id="s-exp-pack">Экспорт пака</button>
+    <button id="s-reset" class="danger">Сброс к пресету 40k-mod</button>
+    <button id="s-test">▶ Прогнать тесты (§9 ТЗ)</button>
+  </div>
+  <h3>Корзина (DATA-03) — ${trash.length}</h3>
+  ${trash.length ? `<table>${trash.map(o => `<tr><td>${esc(o.name)}</td><td>${o.type}</td><td><button class="sm" data-restore="${o.id}">Восстановить</button> <button class="sm danger" data-purge="${o.id}">Удалить навсегда</button></td></tr>`).join('')}</table>` : '<div class="mut">Пусто</div>'}
+  <div id="test-out"></div>`;
+  $('#s-name').onchange = e => commit('Имя пака', () => pack.name = e.target.value.trim() || '40k-mod');
+  $('#s-hit').onchange = e => commit('Кап hit', () => pack.rules.rollCaps.hit = +e.target.value);
+  $('#s-wound').onchange = e => commit('Кап wound', () => pack.rules.rollCaps.wound = +e.target.value);
+  $('#s-save').onchange = e => commit('Кап save', () => pack.rules.rollCaps.save = +e.target.value);
+  $('#s-depth').onchange = e => commit('Глубина', () => pack.rules.maxDepth = Math.max(1, +e.target.value));
+  $('#sd-new').onclick = () => statForm();
+  $('#s-layout').onclick = () => layoutForm(pack.characters.find(c=>c.id===curCharId)||pack.characters[0]||{profileId:null},'pack');
+  $('#s-exp-pack').onclick = () => download('40k-mod-pack.json', JSON.stringify(pack, null, 2));
+  $('#s-reset').onclick = () => { if (confirm('Заменить всё пресетом? Текущее будет в истории отмены.')) commit('Сброс к пресету', () => { pack = presetPack(); curCharId = null; }); };
+  $('#s-test').onclick = () => { const res = runTests(); $('#test-out').innerHTML = `<h3>Тесты: ${res.pass}/${res.total}</h3>` + res.rows.map(r => `<div class="trace-row"><span class="src">${esc(r.name)}</span><span class="${r.ok ? 'ok' : 'bad'}">${r.ok ? 'PASS' : 'FAIL: ' + esc(r.err || '')}</span></div>`).join(''); };
+}
+
+/* ---------- редактор характеристик (statDefs) ---------- */
+function statForm(key) {
+  const isEdit = key != null;
+  const d = isEdit ? { ...pack.statDefs[key] } : { label: '', direction: 'higherBetter', min: 0, max: 99, defaultValue: 0, format: 'number', suffix: '' };
+  modal(`<h3>${isEdit ? 'Правка' : 'Новая'} характеристика</h3>
+    <div class="frow"><label>Код</label><input id="sd-code" value="${esc(key || '')}" ${isEdit ? 'disabled' : ''} placeholder="STR" style="width:90px;flex:none"><span class="mut">латиница/цифры — используется в формулах Expr</span></div>
+    <div class="frow"><label>Название</label><input id="sd-label" value="${esc(d.label)}"></div>
+    <div class="frow"><label>Направление</label><select id="sd-dir"><option value="higherBetter" ${d.direction !== 'lowerBetter' ? 'selected' : ''}>больше = лучше</option><option value="lowerBetter" ${d.direction === 'lowerBetter' ? 'selected' : ''}>меньше = лучше</option></select></div>
+    <div class="frow"><label>Формат</label><select id="sd-format"><option value="number" ${d.format!=='text'&&d.format!=='dice'?'selected':''}>Число</option><option value="dice" ${d.format==='dice'?'selected':''}>Число / кубики</option><option value="text" ${d.format==='text'?'selected':''}>Текст (например 32mm)</option></select>
+      <label style="min-width:auto">Суффикс</label><input id="sd-suffix" style="width:60px;flex:none" value="${esc(d.suffix||'')}" placeholder="+"></div>
+    <div class="frow"><label>По умолчанию</label><input id="sd-default" type="text" list="rf-dice-values" style="width:110px;flex:none" value="${esc(Core.valueText(d.defaultValue ?? d.min ?? 0))}"><span class="mut">число, D3/D6/3D6 или текст</span></div>
+    <div class="frow"><label>Min</label><input id="sd-min" type="number" style="width:70px;flex:none" value="${d.min ?? ''}"><label style="min-width:auto">Max</label><input id="sd-max" type="number" style="width:70px;flex:none" value="${d.max ?? ''}"><span class="mut">пусто — без ограничения; к кубикам кап не применяется</span></div>
+    <div class="frow"><button class="pri" id="sd-save">Сохранить</button><button id="sd-cancel">Отмена</button></div>`, root => {
+    const $ = s => root.querySelector(s);
+    $('#sd-cancel').onclick = closeModal;
+    $('#sd-save').onclick = () => {
+      const code = isEdit ? key : $('#sd-code').value.trim();
+      if (!/^[A-Za-z][A-Za-z0-9_]*$/.test(code)) return toast('Код: латиница/цифры, начиная с буквы', true);
+      if (!isEdit && pack.statDefs[code]) return toast('Код уже существует: ' + code, true);
+      const dv=Core.validateValueInput($('#sd-default').value, $('#sd-format').value==='text');
+      if(!dv.ok) return toast('Значение по умолчанию: '+dv.error,true);
+      const nd = { label: $('#sd-label').value.trim() || code, direction: $('#sd-dir').value, format:$('#sd-format').value, suffix:$('#sd-suffix').value, defaultValue:Core.isDice(dv.value)?dv.value.text:dv.value };
+      const mn = $('#sd-min').value, mx = $('#sd-max').value;
+      if (mn !== '') nd.min = +mn;
+      if (mx !== '') nd.max = +mx;
+      if (nd.min != null && nd.max != null && nd.min > nd.max) return toast('Min больше Max', true);
+      commit('Характеристика ' + code, () => { pack.statDefs[code] = nd; if(!isEdit) pack.sheetLayout.statOrder=Core.orderKeys(Object.keys(pack.statDefs),pack.sheetLayout.statOrder); });
+      closeModal();
+    };
+  });
+}
+
+/* ---------- DATA-04: экспорт/импорт ---------- */
+function download(name, text) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'application/json' })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }
+function referencedObjects(ch) {
+  const ids = new Set([ch.profileId]);
+  const walk = n => { if (n.item) ids.add(n.item.itemId); (n.children || []).forEach(walk); };
+  ch.dolls.forEach(d => d.slots.forEach(walk));
+  for (const id of [...ids]) { const o = byId(id); (o?.grantAbilities || []).forEach(a => ids.add(a)); }
+  return pack.objects.filter(o => ids.has(o.id));
+}
+function importJSON(data) {
+  try {
+    if (data.kind === 'character' && data.character) {
+      commit('Импорт персонажа', () => {
+        for (const o of data.objects || []) if (!byId(o.id)) pack.objects.push(o);
+        const c = Core.normalizeChar(Core.clone(data.character));
+        if (pack.characters.find(x => x.id === c.id)) { c.id = Core.uid(); c.name += ' (импорт)'; } // не теряем импорт при совпадении id
+        pack.characters.push(c);
+        curCharId = c.id;
+      });
+      page = 'char'; render(); toast('Персонаж импортирован');
+    } else if (data.kind === 'roster' && data.roster) {
+      commit('Импорт ростера', () => {
+        for (const o of data.objects || []) if (!byId(o.id)) pack.objects.push(o);
+        for (const c of data.characters || []) if (!pack.characters.find(x => x.id === c.id)) pack.characters.push(c);
+        pack.roster = data.roster;
+      });
+      page = 'roster'; render(); toast('Ростер импортирован');
+    } else if (data.objects && data.statDefs) {
+      commit('Импорт пака', () => { pack = Core.migrate(data); curCharId = null; });
+      render(); toast('Пак импортирован (schemaVersion ' + pack.schemaVersion + ')');
+    } else toast('Неизвестный формат JSON', true);
+  } catch (e) { toast('Ошибка импорта: ' + e.message, true); }
+}
+
+/* ---------- SHEET-05: экспорт PNG (высота по содержимому, перенос длинных строк) ---------- */
+function exportPNG(ch, calc) {
+  const W=1000, PAD=28, GAP=6, SCALE=2;
+  const L=Core.effectiveSheetLayout(pack,ch), prof=byId(ch.profileId);
+  const classic=L.theme==='classic';
+  const C={bg:classic?'#173f3c':'#0d1117',panel:classic?'#1b4a46':'#151b24',head:classic?'#1f6f68':'#1c2430',line:classic?'#3a827b':'#2b3648',tx:classic?'#f2f7f6':'#e8edf5',mut:classic?'#b9d4d1':'#8b99ad',acc:classic?'#8fd8d0':'#f5a524',cyan:classic?'#a7e8e0':'#38c8e0'};
+  const blocks=[]; const text=(t,font,color,lh=18)=>blocks.push({kind:'text',t:String(t),font,color,lh});
+  const heading=t=>text(t,'bold 13px Segoe UI',C.acc,22);
+  text(ch.name,'bold 26px Segoe UI',C.acc,34);
+  text((prof?.name||'')+(L.showPoints?' · '+calc.points+' очков':''),'14px Segoe UI',C.mut,22);
+  const statKeys=L.statOrder.filter(k=>pack.statDefs[k]);
+  const labels=Object.fromEntries(Core.WEAPON_COLUMNS);
+  for(const sec of L.sections){
+    if(!sec.visible) continue;
+    if(sec.id==='stats' && statKeys.length) blocks.push({kind:'stats',keys:statKeys});
+    else if(sec.id==='loadout' && prof?.loadout){ heading('СТАРТОВОЕ СНАРЯЖЕНИЕ'); text(prof.loadout,'13px Segoe UI',C.tx,19); }
+    else if(sec.id==='weapons' && calc.weapons.length){ heading('ОРУЖИЕ');
+      for(const w of calc.weapons) for(const md of w.modes){
+        const parts=L.weaponColumns.filter(c=>c!=='name'&&c!=='keywords').map(c=>{
+          const v=['A','S','AP','D'].includes(c)?Core.valueText(md.stats[c].value):c==='range'?Core.valueText(md.range):c==='type'?(md.type||'—'):(md.skill||'—');
+          return (labels[c]||c)+': '+v;
+        });
+        text(w.obj.name+(w.modes.length>1?' · '+md.name:'')+' — '+parts.join(' · '),'13px Consolas',C.tx,19);
+        if(md.keywords.length && L.weaponColumns.includes('keywords')) text('  '+md.keywords.map(k=>k.name+(k.param!=null&&k.param!==''?' ('+k.param+')':'')).join(', '),'12px Segoe UI',C.cyan,17);
+        if(L.showSources) text('  '+Core.pathLabel(pack,w.path),'11px Segoe UI',C.mut,15);
+      }
+    }
+    else if(sec.id==='equipment'){ const eq=calc.equipment.filter(e=>!e.ghost); if(eq.length){ heading('ЭКИПИРОВКА'); for(const e of eq) text(e.obj.name+' — '+e.doll+': '+Core.pathLabel(pack,e.path)+' · '+(e.obj.points||0)+' очк.','12px Segoe UI',C.tx,17); } }
+    else if(sec.id==='abilities' && calc.abilities.length){ heading('СПОСОБНОСТИ'); for(const a of calc.abilities) text(a.name+' — '+String(a.text||'').replace(/\s+/g,' '),'12px Segoe UI',C.tx,17); }
+    else if(sec.id==='upgrades' && prof?.upgrades){ heading('УЛУЧШЕНИЯ'); text(prof.upgrades,'13px Segoe UI',C.tx,19); }
+    else if(sec.id==='keywords' && calc.keywords.length){ heading('КЛЮЧЕВЫЕ СЛОВА'); text(calc.keywords.map(k=>k.name+(k.param!=null&&k.param!==''?' ('+k.param+')':'')).join(' · '),'13px Segoe UI',C.cyan,19); }
+    else if(sec.id==='rolls'){ const rolls=Object.entries(calc.rolls).filter(([,r])=>r.value!==0||r.trace.length>1); if(rolls.length){ heading('МОДИФИКАТОРЫ БРОСКОВ'); text(rolls.map(([k,r])=>({hit:'Попадание',wound:'Рана',save:'Спас'}[k])+': '+(r.value>0?'+':'')+r.value).join(' · '),'13px Segoe UI',C.cyan,19); } }
+  }
+  if(calc.warnings.length){ for(const w of calc.warnings) text('⚠ '+w,'12px Segoe UI','#ff5d73',17); }
+  const mc=document.createElement('canvas').getContext('2d');
+  const wrap=(t,font,maxW)=>{ mc.font=font; const out=[]; for(const raw of String(t).split('\n')){ let cur=''; for(const word of raw.split(' ')){ const cand=cur?cur+' '+word:word; if(mc.measureText(cand).width<=maxW){cur=cand;continue;} if(cur){out.push(cur);cur='';} if(mc.measureText(word).width<=maxW){cur=word;continue;} let piece=''; for(const ch2 of word){ if(mc.measureText(piece+ch2).width>maxW&&piece){out.push(piece);piece=ch2;} else piece+=ch2; } cur=piece; } out.push(cur); } return out; };
+  const cols=L.statColumns||Math.max(1,Math.min(statKeys.length,Math.floor((W-PAD*2+GAP)/90)));
+  const cellW=(W-PAD*2-GAP*(cols-1))/cols, cellH=66;
+  const statRows=Math.ceil(statKeys.length/cols);
+  let H=PAD; const layout=[];
+  for(const b of blocks){ if(b.kind==='stats'){ b.h=statRows*(cellH+GAP); b.cols=cols; b.cellW=cellW; layout.push(b); H+=b.h; } else { b.lines=wrap(b.t,b.font,W-PAD*2); layout.push(b); H+=b.lines.length*b.lh; } H+=4; }
+  H=Math.max(360,H+PAD);
+  const c=document.createElement('canvas'); c.width=W*SCALE; c.height=Math.ceil(H)*SCALE;
+  const x=c.getContext('2d'); x.scale(SCALE,SCALE); x.fillStyle=C.bg; x.fillRect(0,0,W,H);
+  let y=PAD;
+  const fitFont=(t,base,maxW)=>{ let size=base; x.font='bold '+size+'px Consolas'; while(x.measureText(t).width>maxW&&size>8){size-=0.5;x.font='bold '+size+'px Consolas';} return size; };
+  for(const b of layout){
+    if(b.kind==='stats'){
+      b.keys.forEach((k,i)=>{ const col=i%b.cols,row=Math.floor(i/b.cols), px=PAD+col*(b.cellW+GAP), py=y+row*(cellH+GAP);
+        x.fillStyle=C.panel; x.fillRect(px,py,b.cellW,cellH); x.strokeStyle=C.line; x.strokeRect(px,py,b.cellW,cellH);
+        x.fillStyle=C.mut; x.font='11px Segoe UI'; x.fillText(k,px+6,py+16);
+        const info=Core.valueInfo(calc.stats[k]); const display=info.display+statSuffix(k,info,pack.statDefs[k]);
+        const fs=fitFont(display,20,b.cellW-12); x.fillStyle=info.isDice?C.acc:C.tx; x.font='bold '+fs+'px Consolas'; x.fillText(display,px+6,py+44);
+        const base=Core.valueInfo(calc.base[k]); if(L.showDelta&&info.isNumber&&base.isNumber&&info.value!==base.value){ const d=Math.round((info.value-base.value)*100)/100; x.fillStyle=C.cyan; x.font='10px Segoe UI'; x.fillText((d>0?'+':'')+d,px+6,py+59); }
+      });
+      y+=b.h+4; continue;
+    }
+    x.font=b.font; x.fillStyle=b.color;
+    for(const ln of b.lines){ x.fillText(ln,PAD,y+b.lh-5); y+=b.lh; }
+    y+=4;
+  }
+  const a=document.createElement('a'); a.href=c.toDataURL('image/png'); a.download=safeName(ch.name)+'.png'; a.click();
+}
+
+document.addEventListener('click', e => {
+  const t = e.target;
+  const hit = sel => t.closest(sel);
+  let el;
+  if (el = hit('[data-page]')) { page = el.dataset.page; hidePop(); render(); return; }
+  if (el = hit('[data-kw]')) { e.stopPropagation(); openKw(el.dataset.kw, el.dataset.param, e.clientX, e.clientY); return; }
+  if (el = hit('[data-kwcard]')) { page = 'keywords'; hidePop(); render(); return; }
+  if (el = hit('[data-obj]')) { e.stopPropagation(); openObjCard(el.dataset.obj, e.clientX, e.clientY); return; }
+  if (el = hit('[data-editobj]')) { hidePop(); objForm(byId(el.dataset.editobj)); return; }
+  if (el = hit('[data-dupobj]')) { const o = byId(el.dataset.dupobj); commit('Копия ' + o.name, () => { const c = Core.clone(o); c.id = Core.uid(); c.name += ' (копия)'; pack.objects.push(c); }); return; }
+  if (el = hit('[data-varobj]')) { objForm(byId(el.dataset.varobj), null, true); return; }
+  if (el = hit('[data-delobj]')) { const o = byId(el.dataset.delobj); commit('В корзину ' + o.name, () => o.deleted = true); toast(o.name + ' → корзина (Пак → Корзина)'); return; }
+  if (el = hit('[data-master]')) { objForm(null, el.dataset.master); return; }
+  if (el = hit('[data-trace]')) {
+    const ch = pack.characters.find(c => c.id === curCharId); const calc = Core.computeCharacter(pack, ch);
+    const k = el.dataset.trace; const val=calc.stats[k]; const extra=Core.isDice(val)?`<div class="frow"><button class="pri sm" data-diceroll="${esc(Core.valueText(val))}">🎲 Бросить ${esc(Core.valueText(val))}</button></div>`:''; openTrace('Почему ' + k + ' = ' + Core.valueText(val), calc.traces[k], e.clientX, e.clientY, extra); return;
+  }
+  if (el = hit('[data-roll]')) {
+    const ch = pack.characters.find(c => c.id === curCharId); const calc = Core.computeCharacter(pack, ch);
+    const k = el.dataset.roll; openTrace('Бросок ' + k + ': ' + (calc.rolls[k].value > 0 ? '+' : '') + calc.rolls[k].value, calc.rolls[k].trace, e.clientX, e.clientY); return;
+  }
+  if (el = hit('[data-wtrace]')) {
+    const ch = pack.characters.find(c => c.id === curCharId); const calc = Core.computeCharacter(pack, ch);
+    const [path, mode, f] = el.dataset.wtrace.split('|');
+    const w = calc.weapons.find(w => w.path === path); const md = w?.modes.find(m => m.name === mode);
+    if (md) { const val=md.stats[f].value; const extra=Core.isDice(val)?`<div class="frow"><button class="pri sm" data-diceroll="${esc(Core.valueText(val))}">🎲 Бросить ${esc(Core.valueText(val))}</button></div>`:''; openTrace(w.obj.name + ' · ' + mode + ' · ' + f, md.stats[f].trace, e.clientX, e.clientY, extra); } return;
+  }
+  if (el = hit('[data-kwedit]')) { kwForm(pack.keywords.find(k => k.id === el.dataset.kwedit)); return; }
+  if (el = hit('[data-kwdel]')) {
+    const k = pack.keywords.find(x => x.id === el.dataset.kwdel); if (!k) return;
+    const uses = alive().filter(o => (o.keywords || []).some(x => x.name.toLowerCase() === k.name.toLowerCase()) || (o.modes || []).some(md => (md.keywords || []).some(x => x.name.toLowerCase() === k.name.toLowerCase()))).length;
+    if (!confirm('Удалить кейворд «' + k.name + '»?' + (uses ? ' Используется в ' + uses + ' объектах — они потеряют его гранты.' : ''))) return;
+    commit('Удалён кейворд ' + k.name, () => pack.keywords = pack.keywords.filter(x => x.id !== k.id)); return;
+  }
+  if (el = hit('[data-sdmove]')) { const order=Core.orderKeys(Object.keys(pack.statDefs),pack.sheetLayout.statOrder); const i=order.indexOf(el.dataset.sdmove), j=i+ +el.dataset.dir; if(i>=0&&j>=0&&j<order.length){ [order[i],order[j]]=[order[j],order[i]]; commit('Порядок характеристик',()=>pack.sheetLayout.statOrder=order); } return; }
+  if (el = hit('[data-sdedit]')) { statForm(el.dataset.sdedit); return; }
+  if (el = hit('[data-sddel]')) { const k = el.dataset.sddel; if (confirm('Удалить характеристику «' + k + '»? Значения в профилях останутся в данных, но перестанут учитываться.')) commit('Удалена характеристика ' + k, () => delete pack.statDefs[k]); return; }
+  if (el = hit('[data-dolledit]')) { dollForm(pack.dolls.find(d => d.id === el.dataset.dolledit)); return; }
+  if (el = hit('[data-dolldel]')) { if (confirm('Удалить шаблон куклы?')) commit('Удалена кукла', () => pack.dolls = pack.dolls.filter(d => d.id !== el.dataset.dolldel)); return; }
+  if (el = hit('[data-addroster]')) { commit('В ростер', () => pack.roster.charIds.push(el.dataset.addroster)); return; }
+  if (el = hit('[data-rmroster]')) { commit('Из ростера', () => pack.roster.charIds = pack.roster.charIds.filter(id => id !== el.dataset.rmroster)); return; }
+  if (el = hit('[data-gotochar]')) { curCharId = el.dataset.gotochar; page = 'char'; render(); return; }
+  if (el = hit('[data-restore]')) { commit('Восстановлено', () => byId(el.dataset.restore).deleted = false); return; }
+  if (el = hit('[data-purge]')) { if (confirm('Удалить навсегда?')) commit('Удалено навсегда', () => pack.objects = pack.objects.filter(o => o.id !== el.dataset.purge)); return; }
+  if (el = hit('[data-diceroll]')) { openDiceRoll(el.dataset.diceroll); return; }
+  if (el = hit('[data-kwback]')) {
+    const key = el.dataset.kwback; const hist = kwHistory.get(key) || [];
+    hist.pop(); const prev = hist[hist.length - 1];
+    if (prev) { const d = kwDef(prev.name); if (d) renderKwWin(d, prev.name, prev.param, key); }
+    return;
+  }
+});
+$('#btn-undo').onclick = undo; $('#btn-redo').onclick = redo;
+$('#btn-export').onclick = () => download('40k-mod-pack.json', JSON.stringify(pack, null, 2));
+$('#btn-import').onclick = () => $('#file-in').click();
+$('#file-in').onchange = e => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { try { importJSON(JSON.parse(r.result)); } catch (err) { toast('Bad JSON: ' + err.message, true); } }; r.readAsText(f); e.target.value = ''; };
+$('#btn-search').onclick = openSearch;
+
+/* ---------- KW-06: Ctrl+K ---------- */
+function openSearch() {
+  const w = WM.open('search', 'Поиск (Ctrl+K)', `<h3>Поиск (Ctrl+K)</h3><input id="gs-q" style="width:100%" placeholder="Объекты, кейворды, персонажи…"><div class="mut" style="font-size:11px;margin-top:4px">↑/↓ — выбор · Enter — открыть · Esc — закрыть</div><div id="gs-res" style="margin-top:8px;max-height:50vh;overflow:auto"></div>`, { width: 560 });
+  const root = w.body;
+  const $ = s => root.querySelector(s);
+  const inp = $('#gs-q'); inp.focus();
+  let selIdx = 0;
+  const rows = () => [...root.querySelectorAll('.searchres')];
+  const mark = () => { const rs = rows(); selIdx = Math.max(0, Math.min(selIdx, rs.length - 1)); rs.forEach((r, i) => r.classList.toggle('on', i === selIdx)); if (rs[selIdx] && rs[selIdx].scrollIntoView) rs[selIdx].scrollIntoView({ block: 'nearest' }); };
+  const draw = () => {
+    const q = inp.value.toLowerCase(); if (!q) { $('#gs-res').innerHTML = ''; return; }
+    const res = [];
+    alive().filter(o => (o.name + ' ' + (o.text || '')).toLowerCase().includes(q)).slice(0, 8).forEach(o => res.push(`<div class="searchres" data-sobj="${esc(o.id)}"><span class="badge ${o.type}">${o.type}</span>${esc(o.name)}</div>`));
+    pack.keywords.filter(k => (k.name + ' ' + (k.aliases || []).join(' ')).toLowerCase().includes(q)).slice(0, 5).forEach(k => res.push(`<div class="searchres" data-skw="${esc(k.name)}"><span class="badge">KW</span>${esc(k.name)}</div>`));
+    pack.characters.filter(c => c.name.toLowerCase().includes(q)).slice(0, 5).forEach(c => res.push(`<div class="searchres" data-schar="${esc(c.id)}"><span class="badge profile">CH</span>${esc(c.name)}</div>`));
+    $('#gs-res').innerHTML = res.join('') || '<div class="mut">Ничего</div>';
+    root.querySelectorAll('[data-sobj]').forEach(el => el.onclick = ev => { WM.close('search'); openObjCard(el.dataset.sobj, ev.clientX || 200, ev.clientY || 200); });
+    root.querySelectorAll('[data-skw]').forEach(el => el.onclick = ev => { WM.close('search'); openKw(el.dataset.skw, '', ev.clientX || 200, ev.clientY || 200); });
+    root.querySelectorAll('[data-schar]').forEach(el => el.onclick = () => { WM.close('search'); curCharId = el.dataset.schar; page = 'char'; render(); });
+    selIdx = 0; mark();
+  };
+  inp.oninput = draw;
+  inp.onkeydown = ev => {
+    const rs = rows();
+    if (ev.key === 'ArrowDown') { ev.preventDefault(); selIdx = Math.min(rs.length - 1, selIdx + 1); mark(); }
+    else if (ev.key === 'ArrowUp') { ev.preventDefault(); selIdx = Math.max(0, selIdx - 1); mark(); }
+    else if (ev.key === 'Enter' && rs[selIdx]) { ev.preventDefault(); rs[selIdx].click(); }
+  };
+}
+document.addEventListener('keydown', e => {
+  const ctrl = e.ctrlKey || e.metaKey;
+  if (ctrl && e.key.toLowerCase() === 'k') { e.preventDefault(); openSearch(); }
+  else if (ctrl && e.key.toLowerCase() === 's') { e.preventDefault(); save(); toast('Сохранено в браузере'); }
+  else if (ctrl && e.key.toLowerCase() === 'z' && !e.target.matches('input,textarea')) { e.preventDefault(); e.shiftKey ? redo() : undo(); }
+  else if (ctrl && e.key.toLowerCase() === 'y' && !e.target.matches('input,textarea')) { e.preventDefault(); redo(); }
+  else if (e.key === 'Escape') { WM.closeTop(); }
+});
+
+/* ============================================================
+   Встроенные тесты — приёмочные сценарии §9 ТЗ
+   ============================================================ */
+function runTests() {
+  const rows = [];
+  const T = (name, fn) => { try { fn(); rows.push({ name, ok: true }); } catch (err) { rows.push({ name, ok: false, err: err.message }); } };
+  const assert = (c, msg) => { if (!c) throw new Error(msg || 'assert'); };
+  const P = presetPack();
+  const O = n => P.objects.find(o => o.name === n);
+  const mkCh = () => ({ id: 'c' + Core.uid(), name: 'T', profileId: O('Техножрец').id, dolls: P.dolls.map(d => Core.instDoll(d.id, d)) });
+
+  T('MOD: слои SET→ADD (кибер-рука SET STR 8 + абилка +1 = 9)', () => {
+    const ch = mkCh();
+    Core.equip(P, ch, 1, 'arm#3', O('Кибер-рука'));
+    const c = Core.computeCharacter(P, ch);
+    assert(c.stats.STR === 9, 'STR=' + c.stats.STR);
+  });
+  T('MOD: improve учитывает direction (SV 3+ → 2+ шлемом, кап min 2)', () => {
+    const ch = mkCh();
+    Core.equip(P, ch, 0, 'head#1', O('Шлем ауспекс'));
+    const c = Core.computeCharacter(P, ch);
+    assert(c.stats.SV === 2, 'SV=' + c.stats.SV);
+    assert(c.traces.SV.some(t => String(t.source).includes('Шлем')), 'нет шлема в трассировке');
+  });
+  T('MOD: кап броска ±1 (+2 → +1, трасса показывает кап)', () => {
+    const ch = mkCh();
+    const prof = O('Техножрец'); prof.abilities = [O('Наводчик').id];
+    const c = Core.computeCharacter(P, ch);
+    assert(c.rolls.hit.value === 1, 'hit=' + c.rolls.hit.value);
+    assert(c.rolls.hit.trace.some(t => t.op === 'clamp'), 'нет clamp в трассе');
+  });
+  T('DOLL: двуручное занимает обе руки, вторая недоступна', () => {
+    const ch = mkCh();
+    assert(Core.equip(P, ch, 0, 'arm#1', O('Двуручный молот')).ok);
+    const v = Core.canEquip(P, ch, 0, 'arm#2', O('Болтер'));
+    assert(!v.ok && v.why.includes('двуручным'), v.why);
+  });
+  T('DOLL: excludeGroup — шлем ИЛИ капюшон', () => {
+    const ch = mkCh();
+    Core.equip(P, ch, 0, 'head#1', O('Шлем ауспекс'));
+    // второй head-слот в той же кукле не нужен: проверяем через запасной слот
+    ch.dolls[0].slots.push({ id: 'head#2', label: 'Голова 2', accepts: ['armor'], capacity: 1, excludeGroup: 'head', item: null, children: [] });
+    const v = Core.canEquip(P, ch, 0, 'head#2', O('Капюшон'));
+    assert(!v.ok && v.why.includes('Группа'), v.why);
+  });
+  T('DOLL: grantsSlots — кибер-рука №3 → оружие и имплант, снятие чистит поддерево', () => {
+    const ch = mkCh();
+    Core.equip(P, ch, 1, 'arm#3', O('Кибер-рука'));
+    assert(ch.dolls[1].slots.find(s => s.id === 'arm#3').children.length === 2, 'нет дочерних слотов');
+    assert(Core.equip(P, ch, 1, 'arm#3.weapon#1', O('Силовой меч')).ok);
+    assert(Core.equip(P, ch, 1, 'arm#3.implant#1', O('Миоусилитель')).ok);
+    let c = Core.computeCharacter(P, ch);
+    assert(c.weapons.some(w => w.path === 'arm#3.weapon#1'), 'оружие не в листе');
+    assert(c.stats.STR === 10, 'имплант не применился: STR=' + c.stats.STR); // 8 set +1 абилка +1 имплант
+    const removed = Core.unequip(ch, 1, 'arm#3');
+    assert(removed === 3, 'removed=' + removed);
+    c = Core.computeCharacter(P, ch);
+    assert(!c.weapons.length && c.stats.STR === 4, 'сироты после снятия');
+  });
+  T('DOLL: отказ по accepts с причиной', () => {
+    const ch = mkCh();
+    const v = Core.canEquip(P, ch, 0, 'head#1', O('Болтер'));
+    assert(!v.ok && v.why.includes('принимает'), v.why);
+  });
+  T('KW: параметр X подставляется (Пробитие (2) усиливает AP режима)', () => {
+    const ch = mkCh();
+    const plasma = Core.clone(O('Плазма-ган'));
+    plasma.id = Core.uid();
+    plasma.modes[1].keywords = [{ name: 'Пробитие', param: 2 }];
+    P.objects.push(plasma);
+    Core.equip(P, ch, 0, 'arm#1', plasma);
+    const c = Core.computeCharacter(P, ch);
+    const mode = c.weapons[0].modes[1];
+    assert(mode.stats.AP.value === -5, 'AP=' + mode.stats.AP.value); // -3 improve 2
+  });
+  T('EXPR: условия и формулы', () => {
+    const ctx = { stats: { S: 7 }, keywords: new Set(['пехота']), slots: { 'arm#1': true } };
+    assert(Core.evalExpr('S >= 7 and has("Пехота")', ctx) === 1);
+    assert(Core.evalExpr('slot("arm#1") * 2 + 1', ctx) === 3);
+    let threw = false; try { Core.evalExpr('alert(1)', ctx); } catch (e) { threw = true; }
+    assert(threw, 'неизвестные имена должны падать');
+  });
+  T('MOD: weapon:self не течёт в другие стволы и статы', () => {
+    const ch = mkCh();
+    const w = Core.clone(O('Болтер')); w.id = Core.uid(); w.mods = [{ target: 'stat:S', op: 'add', value: 3, scope: 'weapon:self', stack: 'stack' }];
+    P.objects.push(w);
+    Core.equip(P, ch, 0, 'arm#1', w);
+    Core.equip(P, ch, 0, 'arm#2', O('Болтер'));
+    const c = Core.computeCharacter(P, ch);
+    const own = c.weapons.find(x => x.path === 'arm#1'), other = c.weapons.find(x => x.path === 'arm#2');
+    assert(own.modes[0].stats.S.value === 7, 'own S=' + own.modes[0].stats.S.value);
+    assert(other.modes[0].stats.S.value === 4, 'other S=' + other.modes[0].stats.S.value);
+    assert(c.stats.S === 4, 'утечка в профиль');
+  });
+  T('BST: «плазма» + S≥7 находит плазма-ган', () => {
+    const q = 'плазма';
+    const found = P.objects.filter(o => !o.deleted && o.name.toLowerCase().includes(q) && (o.modes || []).some(m => m.S >= 7));
+    assert(found.some(o => o.name === 'Плазма-ган'));
+  });
+  T('ROST: 3 персонажа, сумма и превышение лимита', () => {
+    const p2 = presetPack();
+    const prof = p2.objects.find(o => o.name === 'Скитарий-рейнджер');
+    for (let i = 0; i < 3; i++) { const c = { id: 'r' + i, name: 'R' + i, profileId: prof.id, dolls: [] }; p2.characters.push(c); p2.roster.charIds.push(c.id); }
+    p2.roster.limits.points = 20;
+    const info = Core.rosterInfo(p2);
+    assert(info.total >= 24, 'total=' + info.total);
+    assert(info.issues.some(i => i.includes('лимита очков') || i.includes('лимит очков')), 'нет предупреждения');
+  });
+  T('DATA: миграция старого пака без потерь', () => {
+    const old = { objects: [{ id: 'x', type: 'weapon', name: 'Старое' }] };
+    const p = Core.migrate(old);
+    assert(p.schemaVersion === 1 && p.objects[0].name === 'Старое' && Array.isArray(p.keywords) && p.rules.maxDepth === 3);
+  });
+  T('NFR: пересчёт 200 объектов < 50 мс', () => {
+    const p2 = presetPack();
+    const base = p2.objects.find(o => o.name === 'Миоусилитель');
+    for (let i = 0; i < 200; i++) { const c = Core.clone(base); c.id = 'perf' + i; p2.objects.push(c); }
+    const ch = p2.characters[0];
+    const t0 = performance.now();
+    for (let i = 0; i < 10; i++) Core.computeCharacter(p2, ch);
+    const ms = (performance.now() - t0) / 10;
+    assert(ms < 50, ms.toFixed(1) + ' мс');
+  });
+  T('MOD: zone:arm не матчит armor#1 (сегментное сравнение зон)', () => {
+    const ch = mkCh();
+    ch.dolls[0].slots.push({ id: 'armor#1', label: 'Бронепластина', accepts: ['implant'], capacity: 1, excludeGroup: '', item: null, children: [] });
+    Core.equip(P, ch, 0, 'armor#1', O('Миоусилитель'));
+    const c = Core.computeCharacter(P, ch);
+    assert(c.stats.STR === 4, 'zone:arm протёк в armor#1: STR=' + c.stats.STR);
+  });
+  T('MOD: условие у броска учитывается (has ложно → мод отклонён)', () => {
+    const ch = mkCh();
+    const ab = Core.clone(O('Наводчик')); ab.id = Core.uid();
+    ab.mods = [{ target: 'roll:hit', op: 'add', value: 1, cond: 'has("Кибернетика")', stack: 'stack' }];
+    P.objects.push(ab); O('Техножрец').abilities = [ab.id];
+    let c = Core.computeCharacter(P, ch);
+    assert(c.rolls.hit.value === 0, 'hit=' + c.rolls.hit.value);
+    Core.equip(P, ch, 1, 'arm#3', O('Кибер-рука'));
+    c = Core.computeCharacter(P, ch);
+    assert(c.rolls.hit.value === 1, 'hit=' + c.rolls.hit.value);
+  });
+  T('DOLL: ёмкость 2 = два параллельных слота подсумков', () => {
+    const ch = mkCh();
+    const pouch = ch.dolls[0].slots.filter(s => /^pouch#/.test(s.id));
+    assert(pouch.length === 2, 'pouch=' + pouch.length);
+    const g = { id: Core.uid(), type: 'item', name: 'Граната', itemKind: 'gear', keywords: [], mods: [], points: 1 };
+    P.objects.push(g);
+    assert(Core.equip(P, ch, 0, pouch[0].id, g).ok);
+    assert(Core.equip(P, ch, 0, pouch[1].id, g).ok);
+    const c = Core.computeCharacter(P, ch);
+    assert(c.equipment.filter(e => e.obj.id === g.id).length === 2, 'гранаты не обе');
+  });
+  T('DOLL: снятие двуручного из вложенной руки чистит призрак-сосед', () => {
+    const ch = mkCh();
+    const hand = { id: Core.uid(), type: 'item', name: 'Кисть-манипулятор', itemKind: 'implant', keywords: [{ name: 'Кибернетика' }], mods: [], points: 0, grantsSlots: [{ kind: 'arm', label: 'Кисть', accepts: ['weapon'], capacity: 2 }] };
+    P.objects.push(hand);
+    Core.equip(P, ch, 1, 'implant#1', hand);
+    assert(Core.equip(P, ch, 1, 'implant#1.arm#1', O('Двуручный молот')).ok);
+    const kids = () => ch.dolls[1].slots.find(s => s.id === 'implant#1').children;
+    assert(kids().find(s => s.id === 'arm#2').item.ghost, 'нет призрака');
+    Core.unequip(ch, 1, 'implant#1.arm#1');
+    assert(!kids().find(s => s.id === 'arm#2').item, 'призрак остался');
+  });
+  T('DICE: разбор D3, D6, 3D6 и арифметики', () => {
+    assert(Core.valueText('D3')==='D3'); assert(Core.valueText('3D6')==='3D6');
+    assert(Core.valueText('2D6+1')==='2D6 + 1'); assert(Core.valueInfo('3D6').min===3 && Core.valueInfo('3D6').max===18);
+    assert(Core.valueText('D6+D3')==='D6 + D3'); assert(Core.valueText('D6-1')==='D6 - 1');
+    let threw=false; try{Core.parseDice('0D6');}catch(e){threw=true;} assert(threw,'0D6 должен быть отклонён');
+  });
+  T('DICE: модификаторы сохраняют кубическое выражение', () => {
+    const ctx={stats:{},keywords:new Set(),slots:{}};
+    const r=Core.applyMods('D3',[{target:'stat:D',op:'add',value:1,source:'test',sourceId:'t',stack:'stack'}],{},ctx,[]);
+    assert(Core.valueText(r.value)==='D3 + 1', Core.valueText(r.value));
+    const r2=Core.applyMods(2,[{target:'stat:A',op:'add',value:'D6',source:'test',sourceId:'t',stack:'stack'}],{},ctx,[]);
+    assert(Core.valueText(r2.value)==='2 + D6', Core.valueText(r2.value));
+    const r3=Core.applyMods('D6',[{target:'stat:S',op:'mul',value:2,source:'test',sourceId:'t',stack:'stack'}],{},ctx,[]);
+    assert(Core.valueText(r3.value)==='2D6', Core.valueText(r3.value));
+  });
+  T('DICE: оружие D6 в уроне и 3D6 в атаках', () => {
+    const p=presetPack(); const w=p.objects.find(o=>o.name==='Болтер'); w.modes[0].D='D6'; w.modes[0].A='3D6';
+    const c=Core.computeCharacter(p,p.characters[0]); const md=c.weapons.find(x=>x.obj.id===w.id).modes[0];
+    assert(Core.valueText(md.stats.D.value)==='D6'); assert(Core.valueText(md.stats.A.value)==='3D6');
+  });
+  T('LAYOUT: порядок и скрытие характеристик сохраняются миграцией', () => {
+    const p=presetPack(); p.sheetLayout.statOrder=['W','M']; p.sheetLayout.sections=[{id:'weapons',visible:true},{id:'stats',visible:false}];
+    const p2=Core.migrate(JSON.parse(JSON.stringify(p)));
+    assert(p2.sheetLayout.statOrder[0]==='W' && p2.sheetLayout.statOrder[1]==='M');
+    assert(p2.sheetLayout.sections[0].id==='weapons' && p2.sheetLayout.sections.find(x=>x.id==='stats').visible===false);
+    const L=Core.effectiveSheetLayout(p2,p2.characters[0]); assert(L.statOrder[0]==='W');
+  });
+  T('VALUES: текстовые метки и валидация ввода', () => {
+    assert(Core.valueText('User')==='User'); assert(Core.valueText('32mm')==='32mm');
+    assert(Core.validateValueInput('D6+2',true).ok); assert(!Core.validateValueInput('D0',true).ok); assert(!Core.validateValueInput('',true).ok);
+  });
+  return { rows, pass: rows.filter(r => r.ok).length, total: rows.length };
+}
+
+/* ---------- init ---------- */
+load();
+curCharId = pack.characters[0]?.id || null;
+render();
+console.log('Recruit Forge tests:', runTests());
+</script>
+</body>
+</html>

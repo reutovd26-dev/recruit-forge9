@@ -1,0 +1,11 @@
+const fs=require('fs'),vm=require('vm');
+const h=fs.readFileSync('recruit-forge.html','utf8');
+const script=h.match(/<script>([\s\S]*)<\/script>/)[1];
+const core=script.slice(script.indexOf('const Core ='),script.indexOf('/* ============================================================\n   UI'));
+const ctx={console,performance,Math,JSON,Set,Map,Number,String,Object,Array,Date,RegExp,Error,isFinite,isNaN,parseInt,parseFloat};
+vm.createContext(ctx);
+const tests=script.slice(script.indexOf('function runTests()'),script.indexOf('/* ---------- init ---------- */'));
+vm.runInContext(core+'\n'+tests+'\nthis.Core=Core;this.presetPack=presetPack;this.runTests=runTests;',ctx);
+const r=ctx.runTests();
+console.log(JSON.stringify(r,null,2));
+if(r.pass!==r.total)process.exit(1);
